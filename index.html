@@ -137,6 +137,7 @@ nav button{padding-left:2px;padding-right:2px;white-space:nowrap}
 .cosg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:12px 0}.cosg button{background:var(--pan2);border:2px solid var(--line);border-radius:12px;padding:6px 4px;display:grid;justify-items:center;line-height:1.3;font-size:14px;font-weight:700}.cosg svg{width:64px;height:64px}.cosg small{font-weight:400}.cosv .mecard{margin:0;border-radius:12px}
 .mdr{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}.mdr>div:first-child{flex:1;min-width:0}.mdr small{display:block}.mdr p{margin:2px 0}.mdr .acts{width:96px;margin:0;flex:none}.bad{color:light-dark(#b3261e,#ff9d8f)}
 .gmb .bl,.mng .bl{width:100%;height:100%;display:grid;place-items:center}.gmb i,.mng i{display:block}.cosg .bl{display:grid;justify-items:center;gap:2px}
+.acts>button:has(.opd){align-items:flex-start}.opd{font-style:normal;color:var(--mut,inherit);display:block;margin-top:4px;padding-top:4px;border-top:1px dashed var(--line)}
 </style></head><body><div id="app"></div><div id="toast" role="status"></div>
 <script>
 /* ================= 資料：屬性、道具、裝備、魔物、地圖 =================
@@ -619,16 +620,6 @@ for(const k in PET){const n=PET[k][0];ITEM[n]=[Math.round(20+MON[k].lv*9),'t',`�
 const petLv=p=>1+Math.min(9,Math.floor((p.i||0)/60)),petI=p=>['還很陌生','有點熟了','普通朋友','有點親密','非常親密'][Math.min(4,Math.floor((p.i||0)/110))];
 
 /* ---------- 新角色 ---------- 每個人從不同的城、帶不同的東西開始，沒有開場劇情 */
-const FROM={
- bell:{n:'鐵匠的孩子',at:'bell',it:{蘋果:8,小治療藥水:5},st:{vit:3},z:300,d:'家裡開鐵匠鋪，你從小幫忙拉風箱。你想去看看爸爸打的劍都被帶到什麼地方，所以出門了。'},
- pier:{n:'練武場的學徒',at:'crown',it:{小治療藥水:8},g:'木劍',st:{str:3},z:120,d:'你在王都的練武場掃了兩年地，也偷學了兩年劍。昨天教練把木劍丟給你，說：「去外面打吧。」'},
- well:{n:'沙漠的挑水人',at:'gold',it:{煙霧彈:5,小治療藥水:3},st:{agi:2,luk:1},z:600,d:'每天從綠洲挑十二趟水。你聽商隊說，外面有下不完的雨，你想親眼看看。'},
- crack:{n:'金沙城的街頭小孩',at:'gold',it:{止血草:12},g:'短劍',st:{agi:3},z:40,d:'沒有爸媽，靠跑得快長大。最近跑不掉的次數變多了，該學點真本事。'},
- mossk:{n:'獵人的孩子',at:'leaf',it:{止血草:10,野豬肉:3},st:{dex:3},z:150,d:'你在青葉村長大，會認腳印，會烤肉。森林裡的魔物越來越多，你想變強，保護村子。'},
- stair:{n:'星塔的清潔工',at:'star',it:{小魔力藥水:2,蘋果:5},g:'木杖',st:{int:3},z:180,d:'你每天打掃魔法塔的教室，聽了一整年的課。有一天你跟著唸了一句，掃把著火了。'},
- ship:{n:'藍灣港的搬貨工',at:'bay',it:{魚肉:5,小治療藥水:4},st:{str:1,vit:2},z:450,d:'你搬過全王國的貨，自己卻沒有離開過這座港口。這次你把自己也搬上路。'},
- sleep:{n:'失去記憶的人',at:'crown',it:{空瓶:3,破舊日記:1},st:{luk:5},z:77,d:'你在王都外面的果園裡醒來，想不起自己是誰。口袋裡只有三個空瓶，和一本破舊的日記。'}};
-const FROLD={capital:'bell',soldier:'pier',caravan:'well',thiefk:'crack',hunterf:'mossk',mage:'stair',sailor:'ship',amnesia:'sleep'};
 /* ---------- 種族 ----------
    外觀和種族合成一個數字：look = 種族 × 6 + 外型（0-2 男、3-5 女）＋ LB × 第幾套時裝 */
 const RK=['salt','horn','fin','moss','ember','tail','dwarf','undead'],LB=RK.length*6; /* 種族只能往後面加；加了要在 main.js 轉換舊存檔的 look */
@@ -643,13 +634,14 @@ const RC={
  undead:{n:'不死族',w:'醒過來就不想再睡的種族',d:'皮膚灰灰的，身上有縫線，旁邊飄著小小的鬼火。不怕黑，也不太會痛。',fx:()=>({reg:1,q_毒:100,q_暗:30,q_光:-25}),t:'每回合回血 1%、不會中毒、暗屬性傷害 -30%，但光屬性傷害 +25%。坐下休息一次就全滿',ck:['vit','luk']}};
 const rcOf=l=>RK[Math.floor((l||0)%LB/6)],mkLook=(r,k)=>RK.indexOf(r)*6+k;
 
-function newHero(n,from,look){const f=FROM[from];const h={v:1,n,from,look:look||0,job:'nv',bl:1,jl:1,xp:0,jxp:0,pt:12,sp:0,z:f.z,st:{str:5,agi:5,vit:5,int:5,dex:5,luk:5},sk:{aid:1,stone:1},hp:1,mp:1,items:{},gear:[],eq:{},cards:{},kills:{},at:f.at,home:f.at,fl:{},pets:[],pet:-1,rest:0,combo:0,medal:0,ap:0,kp:0,bag0:1};
+/* 出身的資料在 origin.js；op 是第幾段開場 */
+function newHero(n,from,look,op=0){const f=FROM[from],O=f.op[op];const h={v:1,n,from,look:look||0,job:'nv',bl:1,jl:1,xp:0,jxp:0,pt:12,sp:0,z:f.z,st:{str:5,agi:5,vit:5,int:5,dex:5,luk:5},sk:{aid:1,stone:1},hp:1,mp:1,items:{},gear:[],eq:{},cards:{},kills:{},at:O.at,home:O.home,fl:{op},pets:[],pet:-1,rest:0,combo:0,medal:0,ap:0,kp:0,bag0:1};
  for(const k in f.st)h.st[k]+=f.st[k];for(const k in f.it)h.items[k]=f.it[k];h.eq.w=mkGear('新手小刀');h.eq.a=mkGear('棉襯衫');if(f.g)h.gear.push(mkGear(f.g));const c=calc(h);h.hp=c.mhp;h.mp=c.msp;return h}
 
 /* ---------- 能力 ---------- */
 const MAGE=['mg','wz','sa','ac','pr'];
 function calc(h,o={}){const L=h.bl,fx={},ad=x=>{for(const k in x)if(typeof x[k]==='number')fx[k]=(fx[k]||0)+x[k];else fx[k]=x[k]};
- ad(RC[rcOf(h.look)].fx(h));if(h.fl&&h.fl.heard)ad({xp:5});const names=[];for(const s in h.eq){const e=h.eq[s];if(!e||!GEAR[e.n])continue;names.push(e.n);ad(gFx(e))}for(const s in SETS)if(SETS[s].p.every(n=>names.includes(n)))ad(SETS[s].fx);
+ ad(RC[rcOf(h.look)].fx(h));if(!h.npc&&FROM[h.from])ad(FROM[h.from].fx);if(h.fl&&h.fl.heard)ad({xp:5});const names=[];for(const s in h.eq){const e=h.eq[s];if(!e||!GEAR[e.n])continue;names.push(e.n);ad(gFx(e))}for(const s in SETS)if(SETS[s].p.every(n=>names.includes(n)))ad(SETS[s].fx);
  for(const k in h.sk)if(SK[k]&&SK[k].fx&&h.sk[k])ad(SK[k].fx(h.sk[k]));const p=h.pets&&h.pets[h.pet];if(p&&PET[p.id]){const m=.4+petLv(p)*.1;const f=PET[p.id][1],g={};for(const k in f)g[k]=Math.max(1,Math.round(f[k]*m));ad(g)}if(h.bf&&h.bf.until>Date.now())ad(h.bf.fx);if(typeof bookFx==='function'&&!h.npc)ad(bookFx(h));if(typeof fortFx==='function'&&!h.npc)ad(fortFx());if(typeof lfFx==='function'&&!h.npc&&G)ad(lfFx());
  const s={};ST.forEach(k=>s[k]=h.st[k]+(fx[k]||0));const w=h.eq.w,g=w?GEAR[w.n]:null,ty=g?g.ty:'空手',bow=ty==='弓'||ty==='琴',J=JOB[h.job];
  if(ty==='腕刃'){fx.atk=(fx.atk||0)+(fx.katk||0);fx.crit=(fx.crit||0)+(fx.kcrit||0)}if(ty!=='腕刃'&&ty!=='匕')fx.dbl=0;if(!h.eq.s)fx.block=0;
@@ -912,6 +904,7 @@ function bestMap(h){const p=h.bl;return Object.keys(MAP).map(k=>[k,Math.abs(MAP[
 function pathTo(to){const q=[[G.at]],s={[G.at]:1};while(q.length){const p=q.shift(),k=p[p.length-1];if(k===to)return p;for(const n of Object.values(place(k).x))if(!s[n]){s[n]=1;q.push([...p,n])}}return [G.at,to]}
 function travel(to){const p=pathTo(to);if(p.length>2)MSG=[];arrive(to);if(p.length>2)say(`一路走過${p.slice(1,-1).map(mapN).join('、')}，到了。`,'sys');render()}
 function todo(){const h=H(),o=[],p=place(G.at),b=bestMap(h),far=pathTo(b).length-1;
+ {const O=opOf(h);if(O&&O.at===G.at)o.push({hot:1,t:O.t,s:'出門前的一件小事，不管它也可以',f:opGo})}
  if(h.fl.rcp)o.push({hot:1,t:'選你的種族和長相',s:'可以免費選一次',f:rcpGo});
  if(h.job==='nv'&&h.jl>=10)o.push({hot:1,t:'可以轉職了',s:'六種職業選一種，回答三題就行',f:go('me','job')});else if(!isSecond(h.job)&&h.job!=='nv'&&h.jl>=40)o.push({hot:1,t:'可以走進階職業了',s:`${JOB[h.job].up.map(k=>JOB[k].n).join('、')}，四條路選一條`,f:go('me','job')});
  if(h.pt>0)o.push({hot:h.pt>8,t:`分配 ${h.pt} 點能力`,s:'也可以按一下，照職業自動配',f:go('me','st')});if(h.sp>0&&chain(h).some(j=>skList(j).some(k=>(h.sk[k]||0)<SK[k].mx&&reqOK(h,k))))o.push({t:`學技能，還有 ${h.sp} 點`,s:'',f:go('me','sk')});
@@ -947,7 +940,7 @@ function vTown(){const t=TOWN[G.at],T=todo();return vTitle(t.n,t.sub,t.bio)+`<se
  ${vLife()}<h2>走在街上的人</h2><div class="acts two">${(FOLK[G.at]||[]).map((f,i)=>btn(f.n,()=>talk(G.at,i),{s:f.d})).join('')}</div>${advList(G.at)}${vFeed()}<h2>出城</h2>${compass(t.x)}</section>`}
 function vField(){const m=MAP[G.at],h=H(),c=calc(h),fe=festOf()[G.at],b=bossUp(G.at),r=G.run||(G.run={st:0,tr:0,ex:0}),d=m.av-h.bl;const trk=b&&r.tr>=(MVP[b]?4:3);const bn=m.b?MON[m.b].n:'';const nx=m.b&&!b?Math.ceil((G.boss[m.b]-Date.now())/6e4):0;
  return vTitle(m.n,`魔物 ${m.lo} 到 ${m.hi} 級・${d>9?'<b>對你來說很危險</b>':d>3?'有點難':d<-12?'對你來說太簡單，經驗變少':'適合你'}`,m.bio,`<div class="mrow">${m.L.slice(0,5).map(x=>`<span>${sprite(x[0])}</span>`).join('')}</div>`)+`<section>${fe?`<p class="note">今天這裡${fe[0]}。</p>`:''}${msgs()}${mateBar()}
- ${h.fl.rcp?`<div class="acts">${btn('選你的種族和長相',rcpGo,{c:'sy',s:'可以免費選一次'})}</div>`:''}<div class="acts two">${btn('找魔物打',()=>{MSG=[];hunt()},{c:'pri',s:r.st?`連戰 ${r.st} 場，經驗 +${Math.min(50,r.st*2)}%`:'一場一場打'})}${btn(AUTO?'停下來':'自動一直打',()=>{AUTO=AUTO?0:1;if(AUTO){MSG=[];autoTick()}render()},{s:AUTO?'正在自動打':'累了會自己坐下'})}${btn('在附近探索',explore,{s:'靠能力擲骰'})}${btn('坐下休息',()=>sit(),{s:`${Math.round(h.hp/c.mhp*100)}% 生命`})}</div>
+ ${opOf(h)&&opOf(h).at===G.at?`<div class="acts">${btn(opOf(h).t,opGo,{c:'gold',s:'出門前的一件小事，不管它也可以'})}</div>`:''}${h.bl<6&&d>9?`<div class="acts">${btn(`先離開，去${TOWN[h.home].n}`,()=>travel(h.home),{s:'這裡的魔物現在還打不過'})}</div>`:''}${h.fl.rcp?`<div class="acts">${btn('選你的種族和長相',rcpGo,{c:'sy',s:'可以免費選一次'})}</div>`:''}<div class="acts two">${btn('找魔物打',()=>{MSG=[];hunt()},{c:'pri',s:r.st?`連戰 ${r.st} 場，經驗 +${Math.min(50,r.st*2)}%`:'一場一場打'})}${btn(AUTO?'停下來':'自動一直打',()=>{AUTO=AUTO?0:1;if(AUTO){MSG=[];autoTick()}render()},{s:AUTO?'正在自動打':'累了會自己坐下'})}${btn('在附近探索',explore,{s:'靠能力擲骰'})}${btn('坐下休息',()=>sit(),{s:`${Math.round(h.hp/c.mhp*100)}% 生命`})}</div>
  ${trk?`<div class="acts">${btn(`去找${bn}`,()=>bossFight(),{c:'boss',s:`${MON[b].lv} 級${MVP[b]?' 首領':' 小頭目'}，你找到牠的蹤跡了`,ic:sprite(b)})}</div>`:m.b?`<p class="sm">${b?`有人說在這裡看過${bn}。再打 ${Math.max(1,Math.ceil((MVP[b]?4:3)-r.tr))} 場就能找到蹤跡。`:`${bn}剛被打倒，大約 ${nx} 分鐘後回來。`}</p>`:''}
  ${advList(G.at)}${syBtn(G.at)}<p class="lead">${m.d}</p><h2>往哪裡走</h2>${compass(m.x)}<div class="acts two">${FSPOT[G.at]?btn('釣魚',go('now','fish'),{s:`${wthr(G.at)}天・${isNight()?'晚上':'白天'}`}):''}${btn('在這裡離線掛機',go('now','idle'),{s:'關掉遊戲也會繼續，最長 24 小時'})}${btn('回城卷軸回城',()=>{it('回城卷軸',-1);arrive(h.home)},{s:`回${TOWN[h.home].n}・有 ${cnt('回城卷軸')} 個`,dis:!cnt('回城卷軸')})}</div></section>`}
 const stBad=s=>Object.keys(s).filter(k=>STX[k]).map(k=>`<i>${STX[k]}</i>`).join('');
@@ -972,7 +965,7 @@ function vMe(){const h=H(),c=calc(h),s=SUB||'st';let b='';
  <details><summary>經驗可以從哪裡來</summary><p class="sm">連續打不回城，每場多 2%，最多 50%。第一次打倒的魔物多給三倍。每天三個地方豐收。離開一陣子再回來，會有一段休息加成。懸賞、收集品委託、競技場、試煉之塔、每座城的故事、障礙賽、顧客訂單、派團員出去，也都有經驗。</p></details>`}
  if(s==='sk')b=`<p class="sm">剩 <b>${h.sp}</b> 點技能</p>`+chain(h).slice().reverse().map(j=>`<h2>${JOB[j].n}</h2><div class="sks">${skList(j).map(k=>{const S=SK[k],l=h.sk[k]||0,r=reqOK(h,k);return `<div class="${l?'has':''}"><b>${S.n}</b><span>${l} / ${S.mx}</span><small>${S.d}${S.t==='pas'?'（一直有效）':`（${skc(k,Math.max(1,l))} 魔力）`}${!r?` 先把${SK[S.req[0]].n}學到 ${S.req[1]} 級。`:''}</small>${btn('＋',()=>{h.sp--;h.sk[k]=l+1;save();render()},{dis:h.sp<1||l>=S.mx||!r,al:S.n+'加一級'})}</div>`}).join('')}</div>`).join('')+(chain(h).length>1?`<div class="acts">${btn('洗掉技能重新點',()=>{h.z-=h.bl*50;let n=0;for(const k in h.sk)if(!['aid','stone'].includes(k)){n+=h.sk[k];delete h.sk[k]}h.sp+=n;save();render()},{s:`${h.bl*50} 金幣`,dis:h.z<h.bl*50,c:'ghost'})}</div>`:'');
  if(s==='job')b=vJob();if(s==='pet')b=vPet();
- return `<div class="mecard">${hero(h.job,h.look)}<div><h1>${esc(h.n)}</h1><p>${JOB[h.job].n}　${JOB[h.job].d}</p><p class="sm"><b>${RC[rcOf(h.look)].n}</b>，${RC[rcOf(h.look)].w}。${RC[rcOf(h.look)].t}。</p><p class="sm">${FROM[h.from].n}。${FROM[h.from].d}</p></div></div><section>${tabs([['st','能力'],['sk','技能'],['job','轉職'],['pet','寵物']],s)}${b}</section>`}
+ return `<div class="mecard">${hero(h.job,h.look)}<div><h1>${esc(h.n)}</h1><p>${JOB[h.job].n}　${JOB[h.job].d}</p><p class="sm"><b>${RC[rcOf(h.look)].n}</b>，${RC[rcOf(h.look)].w}。${RC[rcOf(h.look)].t}。</p><p class="sm">${FROM[h.from].n}。${FROM[h.from].d}本事：${fxT(FROM[h.from].fx)}。</p></div></div><section>${tabs([['st','能力'],['sk','技能'],['job','轉職'],['pet','寵物']],s)}${b}</section>`}
 /* ---------- 背包 ---------- */
 let SEL=null;
 function wear(o){const h=H(),g=GEAR[o.n];if(canWear(h,o))return;const s=g.s;h.gear=h.gear.filter(x=>x!==o);if(h.eq[s])h.gear.push(h.eq[s]);h.eq[s]=o;if(s==='w'&&TWOH.split(' ').includes(g.ty)&&h.eq.s){h.gear.push(h.eq.s);h.eq.s=null}if(s==='s'&&h.eq.w&&TWOH.split(' ').includes(GEAR[h.eq.w.n].ty)){h.gear.push(h.eq.w);h.eq.w=null}const c=calc(h);h.hp=Math.min(h.hp,c.mhp);h.mp=Math.min(h.mp,c.msp)}
@@ -1006,13 +999,13 @@ const trT=m=>m.tr.map(t=>TRT[t]||(t[0]==='法'?`會用${t.slice(1)}屬性魔法`
 /* ---------- 創角 ---------- */
 const NW={s:0,n:'',r:'salt',l:3};
 const NAMES='艾倫 莉亞 諾爾 米菈 凱恩 露露 雷歐 小滿 阿福 芙蘭 奇奇 羅伊 安娜 布丁'.split(' ');
-function begin(from,n,look){G={v:5,rv:2,h:newHero(n||pick(NAMES),from,look==null?mkLook(NW.r,NW.l):look),at:FROM[from].at,boss:{},tro:{},day:0,bounty:[],dl:{},fast:0,idle:null,last:null,seen:Date.now(),stall:null,fort:null,comp:null,trade:{}};H().fl['t_'+G.at]=1;daily();MSG=[];say(FROM[from].d);V='now';SUB='';booted=1;heroPre(H());save();render();scrollTo(0,0)}
+function begin(from,n,look,op){if(op==null)op=Math.floor(R01()*FROM[from].op.length);const O=FROM[from].op[op];G={v:5,rv:2,h:newHero(n||pick(NAMES),from,look==null?mkLook(NW.r,NW.l):look,op),at:O.at,boss:{},tro:{},day:0,bounty:[],dl:{},fast:0,idle:null,last:null,seen:Date.now(),stall:null,fort:null,comp:null,trade:{}};H().fl[(TOWN[G.at]?'t_':'m_')+G.at]=1;if(MAP[G.at])G.run={st:0,tr:0,ex:0};daily();MSG=[];say(O.d);V='now';SUB='';booted=1;heroPre(H());save();render();scrollTo(0,0)}
 /* 種族和長相：創角、舊角色補選共用 */
 const vRace=(r,l,set,job)=>`<div class="rcs">${RK.map(k=>btn(`${hero(job,mkLook(k,l),'',1)}<span>${RC[k].n}</span>`,()=>set(k,l),{c:r===k?'on':'',al:RC[k].n})).join('')}</div><div class="rcd">${hero(job,mkLook(r,l))}<div><b>${RC[r].n}</b><small>${RC[r].w}</small><p>${RC[r].d}</p><p class="rct">${RC[r].t}。${RC[r].ck.map(k=>STN[k]).join('、')}檢定 +2</p></div></div><div class="looks">${[0,1,2,3,4,5].map(i=>btn(hero(job,mkLook(r,i),'',1),()=>set(r,i),{c:l===i?'on':'',al:`長相 ${i+1}`})).join('')}</div>`;
 function rcpGo(){const h=H();PLAY={k:'rcp',r:rcOf(h.look),l:h.look%6};render();scrollTo(0,0)}
 PLAYV.rcp=()=>{const p=PLAY;return `<section class="top"><h1>你是哪裡人？</h1><p class="sm">只改種族和長相，等級、職業、裝備都不會動。選好以後就不能再換。</p>${vRace(p.r,p.l,(r,l)=>{p.r=r;p.l=l;render()},H().job)}<div class="acts two">${btn('就是這個',()=>{const h=H();h.look=mkLook(p.r,p.l)+LB*cosN();delete h.fl.rcp;PLAY=null;MSG=[];say(`你是${RC[p.r].n}。想一想，好像從一開始就是。`,'lv');heroPre(h);save();render();scrollTo(0,0)},{c:'pri'})}${btn('先不選',()=>{PLAY=null;render()},{c:'ghost'})}</div></section>`};
 function vNew(){const keep=()=>{const e=$('nn');if(e)NW.n=e.value};return `<div class="hero title">${scene('plain')}<div class="mrow big"><span>${sprite('slime')}</span><span>${sprite('hare')}</span><span>${hero('nv',mkLook(NW.r,NW.l))}</span><span>${sprite('chick')}</span><span>${sprite('tanuki')}</span></div></div><main><section class="new"><h1>噹噹王國</h1><p class="lead">一百年前，五位勇者封印了魔王。現在封印變弱，魔物又出現了。你是噹噹王國的新手冒險者，要去哪裡、做什麼，都由你決定。擲骰子打怪、轉職、收集記憶碎片、擺攤、賭一把、佔一座城堡，關掉遊戲也會掛機。不想打怪，也可以打麻將、釣魚、種田、玩機制問答，還能揪朋友一起。每座城都有人需要幫忙，想幫再幫，沒有非走不可的劇情。</p>
- <div class="acts">${btn('隨機一個角色，馬上開始',()=>begin(pick(Object.keys(FROM)),pick(NAMES),Math.floor(R01()*LB)),{c:'pri'})}</div><h2>或是自己選：種族和長相</h2>${vRace(NW.r,NW.l,(r,l)=>{keep();NW.r=r;NW.l=l;render()},'nv')}<div class="nm"><label for="nn">名字</label><input id="nn" maxlength="10" value="${esc(NW.n)}" placeholder="不填就隨便取一個"></div><h2>你從哪裡來</h2><p class="sm">決定你從哪座城開始、身上有什麼。按下去就開始，職業之後再選。</p><div class="acts two">${Object.entries(FROM).map(([k,f])=>btn(f.n,()=>begin(k,esc2($('nn').value)),{s:`${TOWN[f.at].n}・${Object.entries(f.st).map(([a,v])=>`${STN[a]} +${v}`).join('、')}・${f.z} 金幣<br>${f.d}`})).join('')}</div><h2>已經有角色了？</h2><p class="sm">把備份碼貼上來，就能接著玩。備份碼在「圖鑑」的「說明」裡做。</p>${vBkIn()}</section></main>`}
+ <div class="acts">${btn('隨機一個角色，馬上開始',()=>begin(pick(Object.keys(FROM)),pick(NAMES),Math.floor(R01()*LB)),{c:'pri'})}</div><h2>或是自己選：種族和長相</h2>${vRace(NW.r,NW.l,(r,l)=>{keep();NW.r=r;NW.l=l;render()},'nv')}<div class="nm"><label for="nn">名字</label><input id="nn" maxlength="10" value="${esc(NW.n)}" placeholder="不填就隨便取一個"></div>${vFrom(keep)}<h2>已經有角色了？</h2><p class="sm">把備份碼貼上來，就能接著玩。備份碼在「圖鑑」的「說明」裡做。</p>${vBkIn()}</section></main>`}
 const esc2=s=>String(s||'').replace(/[<>&"'`\u0000-\u001f\u200b-\u200f\u2028-\u202e]/g,'').trim().slice(0,10);
 
 /* ================= 每座城的故事 =================
@@ -1380,6 +1373,265 @@ FAC.track={n:'障礙賽道',at:'bell',bio:'canal',s:()=>G.tt?`最快 ${G.tt} 秒
 PLAYV.tt=()=>{const p=PLAY,S=TTS[p.i];const rk=()=>[['你',p.s],...p.R].sort((a,b)=>a[1]-b[1]);const bd=()=>`<ol class="rank">${rk().map(r=>`<li class="${r[0]==='你'?'me':''}">${r[0]}　${r[1]} 秒</li>`).join('')}</ol>`;
  if(!S){const pos=rk().findIndex(r=>r[0]==='你')+1;if(!p.done){p.done=1;const n=G.dl.tt=(G.dl.tt||0)+1;p.md=n<=3?[8,5,3,2,1,1][pos-1]:0;H().medal+=p.md;if(!G.tt||p.s<G.tt)G.tt=p.s;gainXP(need(H().bl)*(n<=3?.07:.01)*(1.3-pos*.12),null);save()}return vTitle(`第 ${pos} 名`,`${p.s} 秒`,'canal')+`<section>${msgs()}${bd()}<p class="lead">${pos===1?'彩帶從天上飄下來，大家都在歡呼！':pos<4?'你站上台子，台子有點晃。':'馬裡面的兩個人跑過來跟你握手。'}獎牌 +${p.md}。</p><div class="acts">${btn('好',()=>{PLAY=null;MSG=[];render()},{c:'pri'})}</div></section>`}
  return vTitle(`第 ${p.i+1} 關：${S[0]}`,`目前 ${p.s} 秒`,'canal')+`<section>${msgs()}<p class="lead">${S[1]}</p><div class="acts">${S[2].map(([t,s,dc,tm])=>btn(t,()=>{const D=dc+Math.floor(H().bl/9),r=check(s,D);MSG=[];p.s+=tm+(r.ok?0:8);say(r.txt,'dice');say(r.ok?`${t}，${tm} 秒。`:`沒成功，花了 ${tm+8} 秒。`,r.ok?'':'bad');p.R.forEach((q,i)=>{q[1]+=pick([5,7,8,10,12,14])+(i===3?-1:i===4?2:0)});p.i++;render()},{s:`${STN[s]}檢定 ${dc+Math.floor(H().bl/9)}・${tm} 秒`})).join('')}</div>${p.i?bd():''}</section>`};
+
+/* ================= 出身和開場 =================
+   三十二種出身，每種兩段開場。前八個的代號是舊存檔在用的，不要改。
+   * 代號|名稱|屬性|金幣|道具|武器|小本事|介紹
+   > 地點|開場時看到的|待辦上的標題|按進去以後的情況
+   - 選項|檢定 難度|成功的話|成功得到|失敗的話|失敗的代價　　（檢定留空＝一定成功）
+   得失：z金幣 i:道具*數量 g:裝備 x經驗(一級的百分比) p:寵物 hp補滿 d扣血% m獎牌 b:半小時的加成=數字 w:搬到別的地方 f:打一場 */
+const FROM={};
+`* bell|鐵匠的孩子|vit3|300|蘋果*8,小治療藥水*5||refine2|家裡開鐵匠鋪，你從小幫忙拉風箱。你想看看爸爸打的劍，都被帶去了什麼地方。
+> bell|今天是你出門的日子。爸爸從早上開始就不說話，一直在敲同一塊鐵。|跟爸爸說再見|鋪子裡很熱，爸爸背對著你。桌上放著一把沒有開鋒的短劍。
+- 幫他把劍打完|vit 10|你們一人一下，敲到中午。他把劍推給你：「拿去，丟了就不要回來。」|g:短劍 x20|你敲歪了一下，劍尖彎了。他笑了，這是他今天第一次笑。他塞了一袋礦石給你。|i:鐵礦石*2
+- 直接抱他一下||他愣了很久，拍拍你的頭，手上全是煤灰。路費多了一點。|z120
+> fort|你替爸爸送一批馬蹄鐵到關卡，回程的橋斷了。天快黑了，附近有狼叫。|想辦法離開斷橋|橋下是河，對岸有一點火光，後面的草叢在動。
+- 游過去|vit 11|水很冷，你還是上岸了。烤火的旅人分你一碗湯，還帶你走回銀冠城。|hp i:小治療藥水*3 w:crown|你被沖到下游，爬上岸的時候，已經看得到銀冠城的城牆了。|d30 w:crown
+- 沿著河找路|luk 11|你找到一條採藥人走的小路，路邊長滿止血草。|i:止血草*8 w:crown|你繞了一整夜，走到銀冠城的時候鞋子破了。|d15 w:crown
+* pier|練武場的學徒|str3|120|小治療藥水*8|木劍|atkp2|你在王都的練武場掃了兩年地，也偷學了兩年劍。
+> crown|昨天教練把木劍丟給你，說：「去外面打吧。」今天早上，練武場門口站著一個人。|門口有人等你|是教練最得意的學生。他說：「掃地的也想當冒險者？先贏我一次。」
+- 接受挑戰|str 11|你一劍打掉他的帽子。他撿起來，很有風度地請你吃了一頓。|x35 hp|你坐在地上，他伸手拉你起來：「還不錯，比我第一次好。」|x15 d20
+- 說你趕時間||他有點失望，還是祝你一路順風，塞給你兩瓶藥水。|i:小治療藥水*2
+> orchard|教練要你「砍十個會動的東西」再回去。果園裡，樹後面剛好有東西在動。|看看樹後面|三隻史萊姆圍著一籃蘋果，籃子的主人爬在樹上不敢下來。
+- 拔劍衝過去||你大喊一聲，衝了出去。|f:slime*2|
+- 丟石頭引開牠們|dex 10|石頭打中遠處的鐵桶，牠們全部跳過去看。樹上的人把整籃蘋果送給你。|i:蘋果*12 x15|石頭打中了樹上的人。他有點生氣，但是史萊姆也跑了。|x8
+* well|沙漠的挑水人|agi2,luk1|600|煙霧彈*5,小治療藥水*3||q_火8|每天從綠洲挑十二趟水。你聽商隊說，外面有下不完的雨，你想親眼看看。
+> gold|商隊的隊長願意帶你出沙漠，條件是你要找到他跑掉的駱駝。|找跑掉的駱駝|腳印分成兩邊，一邊往市集，一邊往城外。
+- 去市集找|int 10|駱駝把頭埋在賣瓜的攤子裡。隊長笑著付了瓜錢，也付了你工錢。|z200|駱駝不在這裡，不過賣瓜的阿姨請你吃了一片瓜。|hp
+- 學駱駝叫|luk 11|三隻駱駝同時跑過來，其中一隻是隊長的，另外兩隻的主人也給了你謝禮。|z320|來的不是駱駝，是一個很生氣的人，說你吵到他睡覺。|x10
+> canyon|沙暴把你和商隊吹散了。你醒來的時候，水袋是滿的，人在紅土峽谷。|找路回金沙城|太陽很大，兩邊都是一樣的紅色岩壁。
+- 跟著禿鷹走|luk 10|禿鷹停在一輛翻倒的馬車上，車主還活著。他讓你騎馬帶他回城。|z260 w:gold|禿鷹跟著你走。你決定不要停下來，一路走回城裡。|d25 w:gold
+- 等晚上看星星|int 10|你認得挑水時天天看到的那顆星，順著它走，天亮就到家了。|x25 w:gold|你認錯星星了，多走了半天。|d15 w:gold
+* crack|金沙城的街頭小孩|agi3|40|止血草*12|短劍|zeny6|沒有爸媽，靠跑得快長大。最近跑不掉的次數變多了，該學點真本事。
+> gold|你坐在屋頂上數今天的收穫。下面兩個衛兵抬頭看著你，手上拿著一張紙。|屋頂下的衛兵|紙上畫的人跟你有一點像，鼻子畫得太大了。
+- 從另一邊跳下去|agi 11|你落在賣布的棚子上，彈了兩下，站得好好的。口袋裡還多了一條緞帶。|i:舊緞帶*2 x25|棚子破了。你賠了一點錢，衛兵倒是忘了要抓你。|z-30 d10
+- 下去問他們要幹嘛||原來是有人托他們送東西給你：一小袋錢，沒有寫名字。|z150
+> bay|你躲進貨箱裡睡覺，醒來聽到海鷗叫。箱子蓋打開，一整排搬貨工看著你。|解釋你為什麼在箱子裡|工頭把你拎出來。箱子上寫著「易碎品」。
+- 說你就是易碎品|luk 10|整個碼頭都笑了。工頭給你一碗魚湯，還有半天的工錢。|hp z140|沒有人笑。工頭叫你搬完這一排再走。|x15
+- 轉身就跑|agi 11|你跳過三個箱子、一隻狗和一個船長，消失在市場裡。|x30|狗跑得比你快。牠只是想玩，把你撲倒舔了一臉。|x10
+* mossk|獵人的孩子|dex3|150|止血草*10,野豬肉*3||hit1|你在青葉村長大，會認腳印，會烤肉。森林裡的魔物越來越多，你想保護村子。
+> leaf|昨天晚上，大樹的樹根動了。早上村裡少了一隻羊，地上有一排奇怪的腳印。|追那排腳印|腳印一腳深、一腳淺，走進樹林裡。
+- 仔細看腳印|dex 10|是兩隻腳的東西背著羊走。你找到牠放在樹洞裡的羊，還有一張弓。|g:弓 x15|腳印到河邊就不見了。羊自己走回來，看起來吃得很飽。|x10
+- 先問村裡的老人|int 10|老奶奶說，那是羊自己穿著木鞋走路，每年春天都這樣。她給你一包藥草。|i:止血草*6 i:解毒草*3|老人說了兩個小時，全部是他年輕時候的事。你記住了一點點。|x12
+> bigwood|你在林子裡守了三天，等一頭很大的野豬。今天早上，牠就睡在你的帳篷旁邊。|處理睡著的野豬|牠打呼的聲音很大，獠牙上掛著一個包包。
+- 偷偷拿走包包|agi 10|你屏住呼吸，把包包拿了下來。裡面有旅人的錢和一封道謝用的信。|z180 i:舊信*1|包包的扣環響了一聲。野豬睜開一隻眼睛，把你頂上了樹。|d30
+- 餵牠吃蘑菇|luk 10|牠吃完以後，用鼻子推了一堆蘑菇給你，慢慢走了。|i:蘑菇*8 x20|牠不喜歡蘑菇，打了一個噴嚏，全部噴在你臉上。|x8
+* stair|星塔的清潔工|int3|180|小魔力藥水*2,蘋果*5|木杖|spp5|你每天打掃魔法塔的教室，聽了一整年的課。有一天你跟著唸了一句，掃把著火了。
+> star|掃把已經燒成一根黑棍子。樓梯上傳來腳步聲，是脾氣最差的那位教授。|教授要上來了|你有大概十秒鐘。
+- 把火吹熄，假裝沒事|dex 10|教授看了看你，再看看煙：「明天開始坐第一排，不要站在門口聽。」|x35|煙霧警鈴響了。全塔的人都跑出來，教授反而沒空罵你。|x12
+- 再唸一次給他看|int 12|火變成一隻小鳥，飛了一圈。教授沒說話，把自己的藥水放在你手上。|i:小魔力藥水*4 x30|這次是教授的帽子。他沉默了一下：「至少很準。」|x18
+> moonlake|你在湖邊洗拖把，看到水裡的塔有一扇窗打開，有人從裡面往外倒水桶。|水裡的那個清潔工|他跟你長得一樣，動作慢了半拍。他對你招手。
+- 對他招手|luk 11|他把水桶往上推，一個一模一樣的水桶浮出水面，裡面裝滿亮亮的石頭。|i:水晶碎片*4|他搖搖頭，指指你的後面。你後面什麼都沒有，但是你跑了。|x15
+- 問他塔裡的事|int 11|他在水面上寫字，全部是反的。你讀懂了一句咒語。|b:matk=8 x20|他寫得太快，你只看懂「拖把」兩個字。|x8
+* ship|藍灣港的搬貨工|str1,vit2|450|魚肉*5,小治療藥水*4||hpp3|你搬過全王國的貨，自己卻沒有離開過這座港口。這次你把自己也搬上路。
+> bay|今天是最後一天上工。工頭說，剩下這箱搬完就能走，可是箱子裡有敲門聲。|最後一箱貨|咚、咚、咚。敲三下，停一下，很有禮貌。
+- 打開來看|str 10|裡面是一隻迷路的小雞，和一張寫著「請送給善良的人」的紙。|p:chick|蓋子卡住了。你再用力，箱子整個散開，小雞一溜煙跑了。箱子裡剩下一些蘋果。|i:蘋果*8
+- 照規矩送到倉庫||倉庫的人付你雙倍工錢，叫你不要問。你沒有問。|z220
+> sail|你躺在貨船上睡著了，醒來船已經靠岸，這裡是白帆港。船長問你要不要付船票。|船長跟你要船票|船長把手伸得很直，旁邊的水手在偷笑。
+- 幫他卸貨抵船票|str 10|你一個人做了三個人的事。船長不但不收錢，還倒貼你。|z180 x15|你搬到一半腰閃到了。船長嘆氣：「算了，走吧。」|d20
+- 跟他比腕力|vit 11|你贏了船長，又贏了大副。整船的人請你吃魚。|i:魚肉*8 x25|你輸了，付了錢。船長說你下次可以再來。|z-60 x10
+* sleep|失去記憶的人|luk5|77|空瓶*3,破舊日記*1||xp3|你想不起自己是誰。口袋裡只有三個空瓶，和一本破舊的日記。
+> orchard|你在果園裡醒來，臉上趴著一隻史萊姆。牠看起來跟你很熟。|臉上的史萊姆|牠跳下來，走兩步，回頭看你，好像要你跟上去。
+- 跟著牠走|luk 9|牠帶你到一棵樹下，樹洞裡有一個包包，縫著你剛剛才想起來的名字。|z200 x20|牠帶你繞了樹三圈，然後睡著了。|x10
+- 翻開日記|int 10|最後一頁是你自己的字：「如果忘了，往前走就好。」下面夾著一張回城的卷軸。|i:回城卷軸*1 x20|字全部糊掉了，只看得清楚一句：「不要吃紅色的蘑菇。」|i:蘑菇*3
+> palm|你在沙灘上醒來，褲子裡都是沙。一群小孩圍著你，用樹枝戳你的臉。|問小孩這是哪裡|最大的那個小孩說：「你上次也這樣問。」
+- 問上次是什麼時候|int 10|「昨天！你還跟我們打賭會忘記。」他們把你昨天寄放的錢還給你。|z240|他們吵成一團，有人說昨天，有人說十年前。|x15
+- 跟他們一起玩水||你玩到太陽下山，什麼都沒想起來，但是心情很好。|hp i:貝殼*4 x12
+* cook|王宮廚房的幫手|vit1,luk2|220|麵粉*3,雞蛋*4,蘋果*4||pot10|你削過三年的馬鈴薯，嚐得出湯裡少放了什麼。你想吃遍全王國，再回來當主廚。
+> crown|國王的晚餐少了一隻烤雞。主廚說不是你就是貓，貓坐在旁邊舔嘴。|烤雞是誰吃的|主廚拿著湯勺，貓打了一個嗝。
+- 聞貓的嘴巴|luk 10|是魚的味道。真正的犯人是主廚自己，他半夜夢遊吃掉了。他紅著臉給你一筆錢。|z260|貓抓了你一下。主廚認定是你，要你走人，不過偷偷塞了包子給你。|d10 hp
+- 承認是你吃的||主廚愣住了。他知道不是你。「你走吧，去外面學做菜，學會了再回來。」|i:小治療藥水*4 x15
+> cellar|你下來拿一瓶酒，門在後面關上了。燈滅了，火腿後面有很多紅色的眼睛。|離開地窖|老鼠把火腿圍成一圈，好像在開會。
+- 把火腿推倒擋路|str 10|火腿滾下去，老鼠追火腿，你從樓梯跑回了城堡，順手帶走一瓶好藥水。|i:中治療藥水*1 w:crown|火腿太重，你跟它一起滾到門邊，門剛好被撞開。|d20 w:crown
+- 參加牠們的會議|int 12|你學牠們吱了幾聲。最大的老鼠推給你一枚銅名牌，帶你從牆洞出去。|i:銅名牌*2 x35 w:crown|你說錯話了，全場安靜。你慢慢退回門口，用力敲門，有人來開了。|x15 w:crown
+* dealer|賭船的荷官|luk3|350|煙霧彈*2||drop4|你發了五年的牌，看過一夜變有錢的人，也看過一夜變沒錢的人。你想試試自己的運氣。
+> bay|今天是你最後一次發牌。桌上只剩一位客人，他說：「最後一把，跟你賭。」|跟客人賭最後一把|他把一枚很舊的金幣放在桌上，沒有看牌。
+- 跟他賭|luk 11|你翻出一對最大的牌。他站起來鞠了一個躬，把金幣留給你。|i:金塊*1|你輸了。他把你的錢推回一半：「另一半，算你的學費。」|z-80 x20
+- 說荷官不能賭||「好習慣。」他把金幣收起來，換成一把銀幣當小費。|z160
+> sail|你半夜偷偷下船，划著小艇上岸。口袋裡那副牌，少了一張。|少掉的那張牌|少的是愛心女王。小艇底下有東西在敲。
+- 伸手去摸|dex 11|你摸到那張牌，牌後面黏著一顆珍珠。|i:珍珠*1|你摸到一隻螃蟹。|d8 i:蟹肉*2
+- 用一張畫的代替||你畫了一張很醜的女王。從那天開始，每個人抽到它都會笑。|x20 b:luk=5
+* ringer|鐘樓的敲鐘人|str2,vit1|200|鐵礦石*1,小治療藥水*4||q_暈30|你每個小時敲一次鐘，敲了八年，耳朵不太好，手臂很好。昨天鐘自己響了。
+> bell|半夜三點，鐘自己響了十三下。全城的人都跑來問你。|上去看那口鐘|樓梯很黑，上面有人在哼歌。
+- 直接爬上去|vit 10|是一隻卡在鐘裡的貓頭鷹。你把牠抱出來，鎮上的人湊錢謝謝你。|z210 x15|鐘又響了一次，你站得太近，看到了星星。貓頭鷹自己飛走了。|d20 x15
+- 告訴大家是慶典||大家想了想，都覺得很合理。那天晚上真的辦了一場慶典，你成了主持人。|hp z100
+> scrap|你去荒地找新的鐘錘，找到一個很像的。你剛拿起來，旁邊的鐵堆就站了起來。|會動的鐵堆|它低頭看你手上的東西，好像那是它的手指。
+- 還給它|luk 10|它裝回去，彎了彎手指，從肚子裡拿出一個彈簧送你，然後用手指指回城的路。|i:彈簧*3 w:bell x20|它裝反了，很生氣，把你丟回城門口。|d30 w:bell
+- 抱著鐘錘快跑|agi 11|你跑回城裡，鐘錘剛好合用。工匠公會付了錢。|z280 w:bell|鐘錘太重，你跑到一半只好丟下它。命比較重要。|x15 w:bell
+* fisher|白帆港的漁夫|dex2,vit1|180|魚肉*8,海藻*3||sea6|你從小跟著阿公出海。阿公說海裡有一條會說話的魚，全港口只有你相信他。
+> sail|今天的網特別重。拉上來一看，網裡坐著一條很胖的魚，牠清了清喉嚨。|會說話的魚|「放我走，我告訴你一件好事。」阿公在岸上睡著了，沒有看到。
+- 放牠走|luk 9|「往東邊灑網。」牠說完就跳進海裡。你往東灑了一網，拉起來滿滿都是。|i:魚肉*10 i:珍珠*1|「好事就是，你是好人。」牠笑著跳進海裡。你被騙了，但是有點開心。|x25
+- 先叫醒阿公||阿公看到魚，眼淚都流出來了。他跟魚聊了一整個下午，把他的釣魚錢都給了你。|z200 x10
+> tide|退潮了，你到洞窟裡撿貝殼，回頭發現水已經淹到膝蓋。|漲潮了|牆上有以前的人刻的字，最高的一行在你頭頂上面。
+- 憋氣游出去|vit 11|你從水底看到一道光，順著光游，回到了碼頭。手上還抓著一把貝殼。|i:貝殼*8 x25 w:sail|你喝了好多海水，被一個漁婦撈了起來。|d30 w:sail
+- 照牆上的字找路|int 10|「左、左、右，不要管唱歌的。」你照著走，走出來剛好在市場後面。|x30 w:sail|左跟右你搞反了一次。還好只有一次。|d15 w:sail
+* guide|椰風島的火山嚮導|vit2,dex1|260|柳橙*6,小治療藥水*4||q_火12|你帶客人看火山，靠的是聽火山打呼。最近它睡得不太好。
+> palm|火山今天早上沒有打呼。碼頭上的人都看著你，等你說話。|告訴大家怎麼辦|你把耳朵貼在地上。很安靜。
+- 仔細聽|int 11|你聽到很遠的打鐵聲。「它只是在做事，還沒生氣。」下午果然又打呼了，大家請你吃了大餐。|hp z180|你聽到自己的肚子在叫。你說沒事，運氣好，真的沒事。|x15
+- 叫大家先上船||大家在船上待了一晚，什麼都沒發生。隔天早上，沙灘上全是燙手的小石頭，好險。|x30
+> volc|你帶的客人不見了，只剩一頂帽子在火山口旁邊冒煙。|找回客人|遠遠的有人在喊救命，也可能是在唱歌。
+- 往聲音跑|agi 11|他腳卡在石縫裡，還在唱歌壯膽。你把他拉出來，他把整個錢包給了你。|z380 w:palm|你跑過頭了，燙到腳。客人自己走下山，還幫你擦了藥。|d30 w:palm
+- 撿起帽子先下山||客人就在山下喝椰子汁，帽子是被風吹走的。他給了你小費。|z130 w:palm
+* noble|離家出走的貴族|int1,luk2|1500|暖暖的毛巾*1||zeny4|你不想跟沒見過的人訂婚，半夜從二樓爬窗戶出來。你帶了很多錢，沒有帶鞋子。
+> crown|城裡到處貼著你的畫像，賞金寫得很高。賣菜的阿婆看看畫像，看看你。|阿婆認出你了|「畫得不像，」她說，「你比較瘦。」
+- 請她幫忙|luk 10|她把你的外套換成自己孫子的衣服，順便教你怎麼綁鞋帶。誰也認不出來了。|g:涼鞋 x15|她收了你一筆「忘記費」。她真的忘記了，因為她等一下又收了一次。|z-200
+- 自己去領賞金|int 13|你穿上假鬍子，說看到自己往北邊跑了。他們真的付了一點情報費。|z500|假鬍子掉了。你跑得很快。|d15 x20
+> leaf|馬車走了兩天，在一個你沒聽過的村子停下來。車夫說：「這裡沒有人會找你。」|在村子裡過第一晚|旅館滿了。有人說，樹上還有一間房。
+- 爬上去|agi 10|樹屋的窗戶看得到整片森林。這是你第一次自己選的房間，你睡得很好。|hp x25|你掉下來三次。村裡的小孩最後放了梯子給你。|d10 x15
+- 用錢解決||你付了三倍的錢，換到一張真正的床，和全村的議論。隔天整村的人都認識你了。|z-150 hp x20
+* actor|巡迴劇團的演員|dex1,agi1,luk1|240|舊緞帶*2,煙霧彈*3||spcost-4|你演過勇者，也演過魔王，還演過一棵樹。劇團散了，你決定演一次自己。
+> gold|劇團在這裡散了。團長留給你一個箱子，裡面是全部的戲服。|打開戲服箱|市集上已經有人圍過來，以為要開演了。
+- 演勇者|dex 10|你一個人演了五位勇者和魔王。最後大家站起來拍手，銅板丟了滿地。|z260 x15|你演到第三位勇者的時候忘詞了。觀眾幫你把後面演完。|z60 x15
+- 演一棵樹|vit 10|你站了兩個小時沒有動。一隻鳥在你頭上睡著，觀眾看得比你還緊張。|z180 x25|你的鼻子很癢。|x10
+> bell|你是今晚的主角，可是真正的公主演員拉肚子了。還有五分鐘開演。|救這場戲|團長看著你，又看看公主的裙子。
+- 穿上裙子|luk 9|你演公主，也演來救她的勇者。全場笑到哭，那是劇團最賺的一晚。|z320|裙子太長，你從台上滾到台下。觀眾以為是安排好的。|d10 z150
+- 臨時改劇本|int 11|「公主自己走出來了。」你只改了一句話，台下安靜了三秒，然後全部站起來。|x40 m1|劇本改到連你也看不懂。有一位老先生說他看懂了。|x18
+* jail|剛出獄的小偷|agi2,dex1|15|空瓶*1|短劍|drop4|你只偷過一次，偷的是麵包，還被抓到。關了一年，你在裡面學會了所有的鎖。
+> crown|監獄的門在你背後關上。門外站著當年那個麵包店老闆。|麵包店老闆在等你|他手上提著一個袋子，臉上看不出表情。
+- 跟他道歉|luk 9|「餓了要說。」他把袋子塞給你，裡面是一條剛烤好的麵包，底下壓著錢。|hp z150|他點點頭走了。走到轉角又走回來，把麵包放在你手上。|hp
+- 說要替他工作||你搬了三天麵粉。他說夠了，叫你去做你想做的事。|z120 i:麵粉*4 x12
+> cellar|你越獄的地道挖錯方向，出來的地方堆滿火腿和酒桶。上面有腳步聲。|從王宮地窖溜走|這是王宮的地窖。你從一座牢，挖進了更麻煩的地方。
+- 躲進空酒桶|agi 10|兩個人把你搬上馬車，說要送去果園。你一路聞著酒香出了城。|i:葡萄*5 x25 w:orchard|桶子不是空的。你全身都是酒味，被守衛當成醉漢丟出去。|d5 x12 w:crown
+- 開那道釘死的門|dex 12|鎖開了，後面是牆，牆上掛著一把鑰匙和一袋沒人要的銀幣。你從通風口爬了出去。|z300 w:crown|鎖針斷了。聲音很大，你只好用跑的。|d20 w:crown
+* guard|城門的新兵|str1,vit2|160|小治療藥水*5|棍棒|def3|你站了半年的門，看著冒險者一個一個走出去。有一天你發現，自己也站在門的外面。
+> crown|隊長說，今天有一個很重要的人要進城，叫你不能放錯人。現在門口來了三個。|誰是那個重要的人|一個穿金色披風，一個提著菜籃，一個牽著一頭驢子。
+- 讓提菜籃的先過|int 11|她是微服出巡的王后。她記住了你的名字，也准了你的長假。|z300 x15|她真的只是來買菜的。穿金披風的人在後面氣得跳腳。|x15
+- 三個都檢查|dex 10|你從驢子的鞍袋裡搜出一堆贓物。隊長拍拍你：「去外面闖吧，這裡留不住你。」|i:小治療藥水*4 x25|驢子踢了你一腳，三個人都走了。|d20 x10
+> fort|你被派來守斷橋關卡，到了才發現，關卡早就被傭兵佔走了。|關卡裡的傭兵|門口的傭兵打量你：「新來的？今天輪你煮飯。」
+- 假裝是新來的|luk 10|你煮了一鍋湯，大家都睡著了。你拿著他們的鑰匙走回王都。|i:傭兵肩章*2 z160 w:crown|湯太鹹，被看穿了。你一邊跑一邊躲馬鈴薯。|d25 w:crown
+- 馬上回去報告||你跑了一整天，隊長聽完，在你的本子上蓋了一個章：「及格。」|x35 w:crown
+* broke|破產的商人|int1,luk2|5|舊信*2,麵粉*2||zeny8|你把全部的錢拿去買一船香料，船沉了。你只剩五枚金幣，和一個很會算的腦袋。
+> bay|討債的人在你家門口排隊，隊伍裡還有人在賣飲料。|面對排隊的債主|你數了一下，一共十七個人，有兩個你不認識。
+- 談條件|int 11|你用一張紙和半小時，讓十七個人都覺得自己賺到了，還有人借你本錢。|z350|你談到最後，欠的錢跟原本一樣，不過大家願意等。|x20
+- 跟排隊的人賣東西|luk 10|你把家裡的椅子租給排隊的人坐。中午以前就賺到第一筆。|z220|椅子壞了一張，坐的人很胖，你不敢要他賠。|z20
+> gold|你搭最便宜的馬車逃到沙漠。下車的時候，車夫說你還欠他一半的車錢。|還車夫的錢|你身上最值錢的東西，是一本寫滿價錢的帳本。
+- 賣他一條消息|int 10|你告訴他哪裡的水最貴。他去了一趟，回來分你一半。|z260|他說這個他早就知道了，不過還是笑著算了。|x15
+- 幫他搬行李|str 10|你搬了一下午，車錢抵掉，還多賺了一點。|z90 x15|你把一只箱子掉進水池。還好裡面是木炭。|d10 x10
+* courier|王國的信差|agi3|210|舊信*3,紅蘿蔔*6||spd2|你一年跑壞十二雙鞋。最近有一封信，地址是空白的，你決定自己去找收信人。
+> crown|局長把那封信推給你：「三十年了，沒有人送得出去。」信封上只有一個印子，像一片葉子。|查那封空白的信|信摸起來有點溫溫的。
+- 對著光看|int 10|裡面寫著一個住址，在青葉村。局長先付了你一筆旅費。|z240 x10|光太強，你什麼都看不到，還打了一個噴嚏。局長還是給了你一點飯錢。|z80
+- 直接拆開||裡面是空的，只有一片乾掉的四葉草。你把它放進口袋，覺得運氣變好了。|b:luk=8 i:三葉草*3
+> wheat|你抄近路穿過麥田，後面有一群狗。你跑得很快，狗也是。|甩掉那群狗|前面是一條水溝，旁邊有一台沒人的推車。
+- 跳過水溝|agi 10|你跳過去了，狗沒有。牠們坐在對岸，看起來很佩服你。|x30|你掉進水溝。狗跳下來，一起玩得很開心。|d10 x12
+- 把紅蘿蔔丟給牠們|luk 10|牠們真的吃紅蘿蔔。帶頭的那隻叼來一個錢包，當作交換。|z190|牠們聞了聞，繼續追。你爬上推車，推車開始往下滑。|d20 x15
+* nurse|治療院的見習生|int2,vit1|190|止血草*6,小治療藥水*5,舊繃帶*3||heal8|你包過三百個傷口，知道什麼時候會痛、什麼時候只是怕痛。院長說，剩下的要去外面學。
+> crown|出發那天早上，門口躺著一個受傷的人，手裡緊緊抓著一把劍。|救門口的人|傷口很深。他說：「不用管我。」但是抓著你的袖子。
+- 馬上包紮|int 10|血止住了。三天後他走了，枕頭底下留了一筆錢，和一張寫錯字的謝卡。|z280 x15|你的手一直在抖，院長過來接手。「第一次都這樣。」她說。|x20
+- 先跟他說說話||他說了很多怕的事，說完就不怕了，傷口也好處理多了。你也不怕了。|x25 b:vit=6
+> leaf|你在村子裡義診，排隊的有二十個人、三隻羊，和一隻史萊姆。|看那隻史萊姆|牠把自己拉得長長的，好像在說牠很不舒服。
+- 認真幫牠檢查|dex 10|牠肚子裡有一枚戒指大小的石頭。你拿出來，牠開心地跳走了。石頭很漂亮。|i:綠寶石*1|你找不到哪裡不對。牠其實只是想排隊。|x15
+- 給牠一瓶藥水||牠喝完以後變成粉紅色，決定跟著你。|i:小治療藥水*-1 p:slime
+* grave|守墓人|str1,vit1,int1|170|聖水*2,乾淨繃帶*1||q_暗10|你在城外守著一片墓地，跟死人很熟。上個月，有三座墳從裡面打開了。
+> crown|你進城報告墳打開的事，衙門的人說沒有這個表格。|讓他們相信你|他把筆放下：「你說，墳，自己開了。」
+- 帶他去看|str 10|你把他拖到墓地。他看完，臉色跟石頭一樣，當場批了一筆經費給你。|z270|他走到一半說頭痛。你自己回去，把土鏟平。|x20
+- 自己寫一張表格|int 10|「墳墓開啟申請表」。他很滿意，蓋了三個章，還發了津貼。|z190 x15|你把日期寫錯了，要重寫一份。你寫到天黑。|x12
+> oldcity|你跳進那座打開的墳，一路往下掉，掉進一條亮著路燈的街。|在地底找路|有一間屋子的門開著，桌上擺著熱的湯。
+- 不要碰湯，往上走|int 11|你想起老守墓人說過的話：「請你吃的都不要吃。」你找到樓梯，回到了地面。|x40 w:crown|你走錯三條街，被一個影子指了路。你跟它說謝謝。|d20 x20 w:crown
+- 跟屋主打招呼|luk 11|沒有人回答，但是椅子自己拉開了。你坐了一下，離開時口袋裡多了一枚徽章。|i:騎士徽章*2 w:crown|湯碗自己翻了。你道歉以後，趕快離開。|d25 w:crown
+* miner|礦坑長大的礦工|str3|230|鐵礦石*2,燈油*2||cdmg10|你知道敲哪裡石頭會裂。礦坑關了以後，你發現很多東西都可以這樣敲。
+> gold|礦坑關了，大家各走各的。老工頭把他的鎬子留在桌上，問誰要。|老工頭的鎬子|鎬子的柄上刻著二十七個名字，最後一個位置是空的。
+- 刻上你的名字|dex 10|你刻得很整齊。老工頭點點頭，把他存的礦石也給了你。|i:鐵礦石*3 i:銀礦石*1|你刻錯一筆，看起來像別人的名字。老工頭說，那個人也不錯。|i:鐵礦石*2
+- 大家輪流帶一天||你們約好一年後回來喝酒。每個人都掏了一點路費給年紀最小的你。|z210
+> canyon|你最後一個走出礦坑，後面整條路塌了。灰塵散掉以後，牆上露出一道發亮的線。|牆上發亮的線|很細，像有人用金色的筆畫上去的。
+- 敲下去|str 11|你敲對了地方，掉下來一塊金子，還有很多石頭。你抱著金子跑回城。|i:金塊*1 d10 w:gold|只是陽光。你把手敲麻了，走回城裡。|d15 x15 w:gold
+- 記下位置，先離開||你剛走，頂上又塌了一塊。你還活著，這比金子重要。你把位置賣給了一個商人。|z150 w:gold
+* tinker|機械工匠的學徒|dex2,int1|280|機械零件*3,小齒輪*2||refine1,cdmg6|你修得好鐘，修得好橋，修不好師傅的脾氣。你自己做的第一台機器，昨天走出門了。
+> bell|你的機器走出門以後沒有回來。橋上有人說，看到一個鐵盒子在排隊買麵包。|找回你的機器|麵包店門口，它排在第四個，手上拿著一枚銅板。
+- 陪它一起排|luk 9|它買了一個麵包，遞給你。你不記得教過它這個。|hp x25|排到它的時候，麵包賣完了。它把銅板給了你，低著頭回家。|z60 x15
+- 檢查它的齒輪|dex 11|有一顆齒輪是金色的，不是你裝的。它自己裝的。它想送你。|i:黃金齒輪*1|你拆開以後，多出三顆零件。它還是會走，只是一直繞圈。|i:小齒輪*3
+> star|你扛著發明走進星塔，想賣給魔法師。他們說：「不用魔法就會動？不可能。」|展示你的發明|一整間教室的人看著你，有人已經在笑了。
+- 按下開關|dex 10|它自己走上講台，把黑板擦乾淨，然後鞠躬。教授當場下了訂單。|z340|它走到一半冒煙，撞倒了墨水瓶。不過他們都承認，它真的會動。|z80 x15
+- 請他們用魔法試試|int 11|他們唸了一個小時咒語，它動都不動。你按一下，它動了。全場安靜。|x40|有人唸對了，它飛走了。|x20 i:機械零件*2
+* herbal|深山的採藥人|int1,dex2|140|止血草*10,解毒草*6||q_毒40|你聞味道就知道能不能吃，錯過兩次。師父說，有一種花只開在走過很多路的人面前。
+> leaf|師父留下一張字條：「我去找花了，不用找我。」字條旁邊有三包沒寫名字的藥粉。|分辨三包藥粉|一包白的，一包綠的，一包在動。
+- 每包聞一下|int 10|白的是鹽，綠的是解毒的，會動的是睡著的蟲。你全部說對了，師父從門後走出來拍手。|x40 i:解毒草*5|你打了一個大噴嚏，三包混在一起。你全身發癢，但是傷口好得很快。|d10 b:reg=2
+- 交給村裡的藥鋪||藥鋪老闆看了很高興，用三瓶藥水跟你換。|i:小治療藥水*3 i:小魔力藥水*2
+> glow|你追著一朵發光的花走進沼澤，花走得比你快。|會走路的花|花停下來，轉過來看你。它長在一個人的帽子上。
+- 問他要不要帶路|luk 10|他沒有說話，提著燈走在前面。天亮的時候，你站在青葉村口，帽子戴在你頭上。|g:花朵頭飾 w:leaf|他走進水裡就沒有再出來。你想起老奶奶的話，自己慢慢走回村子。|d20 x25 w:leaf
+- 不要跟，回頭走||你數著自己的腳步走回去。走到村口才發現，口袋裡多了一把花。|i:花*5 x20 w:leaf
+* herder|風車丘的牧羊人|agi1,vit2|130|牛奶*4,軟毛*6||eatk2|你有四十隻羊，每一隻都有名字。昨天數的時候，多了一隻。
+> wheat|多出來的那隻羊沒有影子。牠很乖，也吃草。|多出來的羊|牠看著你，眨了眨眼，用兩隻腳站了起來。
+- 問牠是誰|int 11|「我在躲人，」牠說，「借我待一晚，這個給你。」早上牠不見了，留下一顆寶石。|i:紅寶石*1|牠「咩」了一聲，很不熟練。你決定當作沒看到。|x15
+- 幫牠取名字|luk 9|你叫牠「多多」。牠好像很喜歡，早上，你的錢包也多了一點。|z200 x10|牠不喜歡。牠自己寫了一個名字在地上，你看不懂。|x18
+> windmill|風車停了，羊全部跑光。只有一隻走散的小雞躲在你的帽子裡。|把羊找回來|風裡有鈴鐺的聲音，好像從稻草人那邊傳來。
+- 吹口哨|agi 9|三十九隻羊排成一排走回來，後面還跟著稻草人。你數完羊，沒有數他。|z170 x20|口哨聲被風吹走了。小雞學你叫了一聲，羊都回來了。|x15
+- 帶著小雞一起走||你把羊交給弟弟，帶著小雞下山。牠從此認定你是媽媽。|p:chick w:crown
+* astro|觀星人|int2,luk1|160|水晶碎片*2,小魔力藥水*3||matk5|你每天晚上畫星星。上個星期，天上少了一顆，全塔只有你發現。
+> star|你把少了一顆星的事告訴塔主。他很久沒說話，然後把窗簾拉上。|塔主拉上了窗簾|「還有誰知道？」他問。
+- 說只有你|int 10|「很好。去找它，不要告訴別人。」他給你一袋錢和一根很舊的法杖。|z200 g:木杖|他聽出你在緊張。「沒關係，」他說，「我第一次看到的時候也睡不著。」|i:小魔力藥水*3
+- 說你寫在公布欄了||他閉上眼睛。過了一會兒，他笑了：「也好，這樣大家都會抬頭看。」|x35
+> floatrock|你爬上浮石高原，想看清楚那個空位。雷打下來的時候，你腳下的石頭斷了鐵鍊。|飄走的石頭|石頭越飄越遠，下面是雲。星塔城的燈在左邊。
+- 跳到另一塊石頭上|agi 11|你一塊一塊跳過去，最後一塊剛好停在星塔的窗邊。學生們都在拍手。|x45 w:star|你跳太早了，掉進塔下的水池。|d30 x15 w:star
+- 等它自己飄||你躺著看了一整晚的星星，天亮的時候，它把你放在城外。你找到一塊會發光的碎片。|i:水晶碎片*3 x15 w:star
+* singer|街頭賣唱的人|dex2,luk1|90|舊緞帶*1,蜂蜜*2|弓|sreg1|你會唱兩百首歌，全部是自己編的。你想找一把真正的琴，現在先用弓弦彈。
+> sail|港口下著大雨，沒有人停下來聽歌。只有一位很老的水手坐在你前面。|唱給老水手聽|他說：「唱一首我沒聽過的。」
+- 現場編一首|dex 10|你唱雨，唱他鞋子上的洞。他笑到咳嗽，把一整袋銀幣倒在你的帽子裡。|i:海盜銀幣*3 z80|你唱到第三句就笑場了。他也笑了：「這樣就好。」|x20 z30
+- 請他唱給你聽||他唱了一首沒有人記得的船歌。你把它記了下來，以後是你會的第兩百零一首。|x30 b:dex=6
+> palm|你跟著一艘船到了小島。島上的人每天晚上圍著營火跳舞，今晚鼓手生病了。|代替鼓手|所有人都看著你和那面比你還高的鼓。
+- 打鼓|dex 10|火山跟著你的節拍冒煙。你打到半夜，手都腫了，大家把你抬起來繞沙灘一圈。|hp m1 x20|你打得太快，跳舞的人跌成一團，笑成一團。|x20
+- 改成唱歌|luk 10|你一開口，連海都安靜了。有人把一顆珍珠放在你手上，沒有說話就走了。|i:珍珠*1|你唱錯調，猴子從樹上丟椰子下來。你把它吃了。|d10 hp
+* merc|退出傭兵團的人|str2,dex1|320|傭兵肩章*1,小治療藥水*3|手斧|atkp2|你當了三年傭兵，有一天被叫去燒一座村子。你沒有去，那天晚上就走了。
+> crown|你在酒館坐下，對面的人放下一個錢袋：「團長要你回去。」|團長派來的人|錢袋很重。他的手放在桌子底下。
+- 把錢袋推回去|str 11|你們對看了很久。他先笑了，把桌下的手拿出來，手裡是一瓶酒。「我也不想幹了。」|x35 hp|他站起來就走，錢袋也拿走了。你發現自己流了很多汗。|x20
+- 把錢收下，但不回去|agi 11|你從後門走了。這筆錢，你分了一半給那座村子。|z250 x15|後門也有人。你挨了幾拳，錢只剩一點。|d30 z60
+> fort|你半夜離開營地，走到斷橋的時候，守橋的是你最好的朋友。|守橋的朋友|他把火把舉高，看到是你，又放低了。
+- 請他讓你過去|luk 9|「我什麼都沒看到。」他轉過身，把自己的藥水留在欄杆上。|i:小治療藥水*6 w:crown|後面有人來了，他只好大喊抓人，喊得很小聲。你跑得很快。|d15 x20 w:crown
+- 叫他一起走|int 12|他想了三秒，把火把丟進河裡。你們走到天亮，在城門口分開。|x45 z100 w:crown|他搖搖頭：「我還欠團長錢。」他把過橋的錢塞還給你。|z80 w:crown
+* veteran|退休又想出門的老冒險者|vit1,int1,luk1|400|小治療藥水*6,毛刷*1||xp4|你四十年前就是冒險者，等級全部忘光了，故事一個都沒忘。孫子說你在吹牛。
+> crown|公會的櫃台小姐說，你的會員證四十年前就過期了，要重新考。|重新考會員證|考題只有一題：「史萊姆有幾隻眼睛？」
+- 憑記憶回答|int 9|你不但答對了，還講了一個小時史萊姆的故事。她把以前的押金退給你，連利息。|z300|你答成你養過的那隻。她笑著說那隻也算對。|x20
+- 問她你爸爸是不是阿強||她抬起頭。你當年救過她爸爸。她把櫃台下最好的藥水拿給你。|i:中治療藥水*1 x10
+> orchard|你在果園裡找到四十年前埋的箱子，可是忘了機關怎麼開。|自己做的機關|箱子上有你年輕時的字：「老了就打不開。」
+- 用力掰開|str 11|你掰開了，裡面有一把劍，和一張紙：「看吧，沒有老。」|g:木劍 z150 x15|你閃到腰。箱子自己開了，原來根本沒有鎖。|d15 z100
+- 想想年輕的自己|int 10|密碼是你第一隻史萊姆的名字。箱子裡是你當年捨不得賣的寶石。|i:綠寶石*1|你想起了很多人，就是沒想起密碼。你把箱子埋回去，心情很好。|x25
+* statue|剛醒來的石像|vit3|60|鹽塊*2,花*1||def5|你在花園裡站了兩百年。昨天有一隻鳥在你頭上築巢，你打了一個噴嚏，就醒了。
+> leaf|你走進村子，每一步都有石粉掉下來。村民看著你，小孩先笑了。|跟村民打招呼|你太久沒說話，第一句很重要。
+- 說你好|luk 9|聲音像石頭磨石頭，可是大家都聽懂了。他們幫你把身上的青苔刷乾淨。|hp x25|你說的是兩百年前的話，意思剛好變成罵人。小孩學會了，大人很頭痛。|x18
+- 把頭上的鳥巢交給他們||鳥媽媽跟著飛過來，全村決定一起照顧。有人送你一頂帽子蓋住頭上的洞。|g:帽子 x10
+> bigwood|你在森林裡走了一整天，才發現後面跟著另一座石像。你停，它也停。|後面的石像|它舉起手，手上抓著一張很舊的紙。
+- 走過去看|vit 10|紙上寫著你們的名字。你們以前是兄弟。他把背包給你，說他想再睡一百年。|z240 i:水晶碎片*1|它走得比你慢，紙先被風吹走了。你只看到「不要」兩個字。|x20
+- 假裝自己不會動|vit 11|你們互相不動，站到天亮。它先笑了，掉下一塊漂亮的石頭。|i:紅寶石*1|你的鼻子癢了。你輸了。|x18
+* fallen|從天上掉下來的人|luk3|100|落葉*4,鳥羽*3||flee1|你記得自己在很高的地方睡覺，翻了個身，就一直往下掉。掉了大概三天。
+> wheat|你掉在一堆乾草上。農夫站在旁邊，抬頭看看天空，低頭看看你。|跟農夫解釋|「上面還有人嗎？」他問。
+- 說還有很多|luk 10|他馬上再鋪了十堆乾草。農夫的太太覺得你很有趣，留你吃了三碗飯。|hp x25|他很擔心，在帽子上綁了一個鍋子。你覺得自己做錯了事。|x15
+- 幫他把乾草堆回去|str 9|他說你幹活不錯，不像天上的人。他付了工錢。|z160 x10|你越堆越散，最後他請你去旁邊休息。|x12
+> star|你掉進星塔的水池，全塔的人都跑出來看。塔主說，這跟預言說的一樣。|塔主說的預言|「天上會掉下一個人，」他翻開書，「然後他會……這頁破了。」
+- 說我就是那個人|int 10|你站得很直，大家都相信了，還湊錢給你買衣服。|z280|你話剛說完就滑了一跤，又掉回水池。|d5 x20
+- 幫他找破掉的那頁|luk 12|那頁黏在你的背上。上面寫：「然後他會肚子餓。」塔主請你吃飯，還送你藥水。|hp i:小魔力藥水*5|你找到的是食譜，不過看起來很好吃。|i:草莓*3 x10
+* farmer|王道麥田的農家|str1,vit1,dex1|170|米*4,紅蘿蔔*8|棍棒|hpp2,drop2|你家的田被魔物吃了三年。今年你決定不種了，去把牠們打跑。
+> wheat|出門前最後一次看田，你發現南瓜田裡有一顆南瓜在呼吸。|會呼吸的南瓜|它比昨天大了一圈。旁邊的南瓜都轉過去看它。
+- 先下手為強||你舉起棍棒。它也跳了起來。|f:pumpkin|
+- 給它澆水|luk 10|它打了一個哈欠，滾回土裡，留下一堆種得很好的紅蘿蔔。|i:紅蘿蔔*15 x20|它喝太多水，打嗝，把你噴得全身都是泥。|x15
+> bay|你推著一車菜到港口賣，車子剛停好，就有人出十倍的價錢要買一顆蔥。|出高價買蔥的人|他一直看後面，好像有人在追他。
+- 賣給他|luk 10|錢是真的。後來你聽說，他拿那顆蔥當作求婚的花，成功了。|z260|錢有一半是假的，不過剩下一半還是比蔥貴。|z110
+- 送給他，問他怎麼了||他說他在躲一隻討厭蔥味的魔物。他教了你怎麼聽牠的腳步聲。|x30 b:flee=2`.split('\n').forEach((l,n)=>{const c=l[0],a=l.slice(2).split('|');const bad=m=>{throw Error('origin '+(n+1)+' '+m)};
+ if(c==='*'){const [k,nm,st,z,it,g,fx,d]=a;if(FROM[k]||!d)bad(k);const kv=s=>{const o={};s.split(',').forEach(x=>{const m=x.match(/^(\D+?)(-?\d+)$/);if(!m)bad(x);if(+m[2])o[m[1]]=+m[2]});return o};
+  const its={};it.split(',').forEach(x=>{const[i,q]=x.split('*');if(!ITEM[i])bad(i);its[i]=+q});if(g&&!GEAR[g])bad(g);FROM[k]={n:nm,st:kv(st),z:+z,it:its,g,fx:kv(fx),d,op:[]};FROM.$=FROM[k]}
+ else if(c==='>'){const[at,d,t,q]=a;if(!place(at)||!q)bad(at);FROM.$.op.push({at,d,t,q,o:[]})}
+ else{const[t,ck,w,g,b,p]=a,O=FROM.$.op[FROM.$.op.length-1];const[s,dc]=ck.split(' ');if(ck&&(!STN[s]||!+dc||!b))bad(ck);if(!w||g==null)bad('win');[g,p].forEach(x=>(x||'').split(' ').filter(Boolean).forEach(y=>{const m=y.match(/^([a-z]):?(.*)$/),v=m&&m[2].split(/[*=]/)[0];if(!m||m[1]==='i'&&!ITEM[v]||m[1]==='g'&&!GEAR[v]||m[1]==='p'&&!PET[v]||m[1]==='f'&&!MON[v]||m[1]==='w'&&!place(v)||m[1]==='b'&&!FXN[v])bad(y)}));O.o.push({t,s,dc:+dc,w,g,b,p:p||''})}});
+delete FROM.$;
+/* 起始城：在野外開場的話，算離那裡最近的城 */
+const HOMEOF={orchard:'crown',wheat:'crown',fort:'crown',canyon:'gold',bigwood:'leaf',moonlake:'leaf',cellar:'crown',oldcity:'crown',scrap:'bell',tide:'sail',volc:'palm',glow:'leaf',windmill:'crown',floatrock:'star'};
+for(const k in FROM)FROM[k].op.forEach(o=>{o.home=TOWN[o.at]?o.at:HOMEOF[o.at];if(!TOWN[o.home])throw Error('home '+o.at)});
+const FROLD={capital:'bell',soldier:'pier',caravan:'well',thiefk:'crack',hunterf:'mossk',mage:'stair',sailor:'ship',amnesia:'sleep'};
+const opOf=h=>h&&h.fl&&h.fl.op!=null&&!h.fl.opd&&FROM[h.from]&&FROM[h.from].op[h.fl.op]||null;
+
+/* 開場的那件事：想管就管，不管也沒關係 */
+function opGo(){PLAY={k:'op'};MSG=[];render();scrollTo(0,0)}
+function opGive(s){const h=H(),o=[];let go=null,ids=null;for(const y of s.split(' ').filter(Boolean)){const[,c,r]=y.match(/^([a-z]):?(.*)$/),[v,q]=r.split(/[*=]/),n=+(q||1);
+  if(c==='z'){const d=Math.max(-h.z,+v);h.z+=d;if(d)o.push(`金幣 ${d>0?'+':''}${d}`)}else if(c==='i'){it(v,n);o.push(n>0?`${v} ×${n}`:`用掉${v}`)}else if(c==='g'){h.gear.push(mkGear(v));o.push(v)}else if(c==='x'){gainXP(need(h.bl)*v/100,null);o.push('經驗增加了')}
+  else if(c==='p'){h.pets.push({id:v,n:MON[v].n,i:60,fd:0});if(h.pet<0)h.pet=h.pets.length-1;o.push(`${MON[v].n}成了你的寵物`)}else if(c==='h'){const k=calc(h);h.hp=k.mhp;h.mp=k.msp;o.push('體力全滿')}else if(c==='d'){h.hp=Math.max(1,h.hp-Math.round(calc(h).mhp*v/100));o.push('受了一點傷')}
+  else if(c==='m'){h.medal+=+v;o.push(`獎牌 ${v} 枚`)}else if(c==='b'){h.bf={until:Date.now()+18e5,fx:{[v]:n},n:'出門時的好心情'};o.push(`半小時內${fxT({[v]:n})}`)}else if(c==='w')go=v;else if(c==='f')ids=Array(n).fill(v)}
+ return {o,go,ids}}
+function opDo(x){const h=H(),r=x.s?check(x.s,x.dc):null,ok=!r||r.ok;h.fl.opd=1;PLAY=null;const R=opGive(ok?x.g:x.p);if(R.go&&R.go!==G.at)arrive(R.go);const M=[];if(r)M.push([r.txt,'dice']);M.push([ok?x.w:x.b,'']);if(R.o.length)M.push([R.o.join('、'),'loot']);if(R.go)M.push([`你現在在${place(R.go).n}。接下來想去哪裡都可以。`,'sys']);
+ if(R.ids){save();startF(R.ids,{map:MAP[G.at]?G.at:'orchard'});return}MSG=[...M,...MSG];save();render();scrollTo(0,0)}
+PLAYV.op=()=>{const h=H(),O=opOf(h);if(!O){PLAY=null;return vBody()}return `<div class="hero">${scene(place(G.at).bio)}<div class="cap"><h1>${O.t}</h1></div></div><section><p class="lead">${O.q}</p><div class="acts">${O.o.map(x=>btn(x.t,()=>opDo(x),{s:x.s?`${STN[x.s]}檢定，難度 ${x.dc}`:'不用擲骰'})).join('')}${btn('先不管',()=>{PLAY=null;render()},{c:'ghost',s:'人在這裡的時候，隨時可以再來看'})}${btn('算了，去做別的',()=>{h.fl.opd=1;PLAY=null;MSG=[];say('你決定不管這件事，轉身走進人群裡。','sys');save();render()},{c:'ghost'})}</div></section>`};
+
+/* 創角頁：每次抽六個 */
+function drawFrom(){const K=Object.keys(FROM),last=(NW.fr||[]).map(x=>x[0]),P=K.filter(k=>!last.includes(k)),o=[],T={};while(o.length<6&&P.length){const k=P.splice(Math.floor(R01()*P.length),1)[0],i=Math.floor(R01()*FROM[k].op.length),c=FROM[k].op[i].home;if((T[c]||0)>=2)continue;T[c]=(T[c]||0)+1;o.push([k,i])}NW.fr=o}
+const fromBtn=([k,i],keep)=>{const f=FROM[k],O=f.op[i];return btn(f.n,()=>begin(k,esc2($('nn').value),null,i),{s:`${place(O.at).n}・${Object.entries(f.st).map(([a,v])=>`${STN[a]} +${v}`).join('、')}・${f.z} 金幣<br>本事：${fxT(f.fx)}<br>${f.d}<br><i class="opd">${O.d}</i>`})};
+function vFrom(keep){if(!NW.fr)drawFrom();const all=NW.all?Object.keys(FROM).map(k=>[k,(NW.fr.find(x=>x[0]===k)||[k,Math.floor(seed('op'+k+NW.all)()*FROM[k].op.length)])[1]]):NW.fr;
+ return `<h2 id="from">你從哪裡來</h2><p class="sm">決定你在哪裡醒來、身上有什麼、會什麼小本事。一共 ${Object.keys(FROM).length} 種，每種的開場也不只一個。按下去就開始，職業之後再選。</p><div class="acts two">${btn('換一批',()=>{keep();NW.all=0;drawFrom();render()},{c:'pri',s:'重新抽六個'})}${btn(NW.all?'只看六個':'看全部',()=>{keep();NW.all=NW.all?0:1+rnd(999);render()},{s:NW.all?'收起來':`${Object.keys(FROM).length} 種都列出來`})}</div><div class="acts two">${all.map(fromBtn).join('')}</div>`}
 
 /* ================= 貿易、擺攤、據點、離線掛機 ================= */
 /* ---------- 貿易：八種貨，每座城每天的價錢不同；買多會漲，賣多會跌 ---------- */
