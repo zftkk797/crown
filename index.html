@@ -135,14 +135,21 @@ nav button{padding-left:2px;padding-right:2px;white-space:nowrap}
 .ctf{position:relative;height:min(52vh,400px);max-width:440px;margin:8px auto;border-radius:14px;overflow:hidden;touch-action:none;user-select:none;background:linear-gradient(#bfe3f7 0 55%,#a9d98a 55%)}.ctx{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px}.ctx svg{width:100%;height:100%}.ctb{position:absolute;top:84%;width:80px;margin-left:-40px}.ctb svg{width:100%;display:block}@keyframes cok{40%{transform:scale(1.14)}}@keyframes chit{30%{transform:rotate(-12deg)}70%{transform:rotate(10deg)}}.ctb.ok{animation:cok .2s}.ctb.hit{animation:chit .3s}.four{grid-template-columns:repeat(4,1fr)!important}.four svg{width:40px;height:40px;display:block;margin:auto}
 .cosg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:12px 0}.cosg button{background:var(--pan2);border:2px solid var(--line);border-radius:12px;padding:6px 4px;display:grid;justify-items:center;line-height:1.3;font-size:14px;font-weight:700}.cosg svg{width:64px;height:64px}.cosg small{font-weight:400}.cosv .mecard{margin:0;border-radius:12px}
 .mdr{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}.mdr>div:first-child{flex:1;min-width:0}.mdr small{display:block}.mdr p{margin:2px 0}.mdr .acts{width:96px;margin:0;flex:none}.bad{color:light-dark(#b3261e,#ff9d8f)}
+.cosg.w4{grid-template-columns:repeat(4,1fr);gap:6px}.cosg.w4 button{padding:4px 2px;min-width:0}
 .gmb .bl,.mng .bl{width:100%;height:100%;display:grid;place-items:center}.gmb i,.mng i{display:block}.cosg .bl{display:grid;justify-items:center;gap:2px}
 .acts>button:has(.opd){align-items:flex-start}.opd{font-style:normal;color:var(--mut,inherit);display:block;margin-top:4px;padding-top:4px;border-top:1px dashed var(--line)}
 .per{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 16px;padding:12px 14px;background:var(--pan2);border-radius:12px;font-size:15px}.per dt{font-weight:700}.per dd{margin:0}
-.shopw{isolation:isolate;--u:min(calc((100vw - 32px)/var(--w)),64px);width:calc(var(--u)*var(--w));margin:8px auto;border-radius:8px;overflow:hidden;box-shadow:0 0 0 3px #6b4a2b}.swall{height:calc(var(--u)*.8);background:var(--wl);border-bottom:5px solid #6b4a2b;display:flex;justify-content:space-around;align-items:center}.swall i{width:calc(var(--u)*.7);height:62%;background:#a9d3f5;border:3px solid #6b4a2b;box-shadow:inset 0 -6px 0 #cfe8fb}
+.shopw{isolation:isolate;--u:min(calc((100vw - 32px)/var(--w)),64px,max(29px,calc((100svh - 372px)/(var(--h) + .8))));width:calc(var(--u)*var(--w));margin:8px auto;border-radius:8px;overflow:hidden;box-shadow:0 0 0 3px #6b4a2b}.swall{height:calc(var(--u)*.8);background:var(--wl);border-bottom:5px solid #6b4a2b;display:flex;justify-content:space-around;align-items:center}.swall i{width:calc(var(--u)*.7);height:62%;background:#a9d3f5;border:3px solid #6b4a2b;box-shadow:inset 0 -6px 0 #cfe8fb}
 .sroom{position:relative;height:calc(var(--u)*var(--h));background:conic-gradient(var(--f1) 25%,var(--f2) 0 50%,var(--f1) 0 75%,var(--f2) 0) 0 0/calc(var(--u)*2) calc(var(--u)*2)}.sc{position:absolute;left:calc(var(--u)*var(--x));top:calc(var(--u)*var(--y));width:var(--u);height:var(--u);z-index:calc(var(--y)*10 + 5)}.fur{width:100%;height:100%;display:block}.door{z-index:1;background:#6b4a2b55;box-shadow:inset 0 -5px 0 #6b4a2b}
 .sc.ed{background:none;border:1px dashed #0002;padding:0;color:#3b2a1a}.sc.ed.sel{outline:3px solid var(--pink);outline-offset:-3px;border-radius:6px;background:#fff8}.sc.ed.far{background:#c4322555}.sc.ed em{position:absolute;right:0;top:0;font:700 12px/1.3 sans-serif;background:#1d2a44;color:#fff;border-radius:4px;padding:0 3px}.sc.ed em.lo{background:#a3281d}.sc.ed em.hi{background:#1c7a45}.sc.ed small{color:#3b2a1a;font-weight:700}
-.cu{position:absolute;left:calc(var(--u)*var(--x));top:calc(var(--u)*(var(--y) - .55));width:var(--u);height:calc(var(--u)*1.5);transition:left .25s linear,top .25s linear;cursor:pointer;touch-action:manipulation}.cu>svg{width:100%;height:100%;display:block;pointer-events:none}.cu>b{position:absolute;left:50%;top:-8px;transform:translateX(-50%);z-index:2;white-space:nowrap;font:700 12px/1.5 "Noto Sans TC",sans-serif;background:#fff;color:#1d2a44;border-radius:8px;padding:0 5px;box-shadow:0 1px 3px #0006}.cu>b.go{background:#ffd34d}.cu>b.cn{background:#1c7a45;color:#fff}.cu>u{position:absolute;left:10%;bottom:0;max-width:80%;height:4px;border-radius:2px;background:#2f9d5b}.cu>u.lo{background:#d43f2b}
-.shud{display:flex;flex-wrap:wrap;gap:4px 14px;font-weight:700;font-size:15px}#sht button{pointer-events:auto;touch-action:manipulation}#sht .hot{border-color:var(--red)}#sht small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#shl{min-height:4.9em}
+.cu,.stv{position:absolute;left:0;top:0;width:var(--u);height:calc(var(--u)*1.5);will-change:transform;pointer-events:none}.stv{height:var(--u)}.cu>svg{width:100%;height:100%;display:block}.cu .mir{transform:scaleX(-1)}.cu.me>svg{filter:drop-shadow(0 0 2px #ffd34d) drop-shadow(0 0 1px #ffd34d)}
+.bb{--p:100%;--pc:#2f9d5b;position:absolute;left:50%;top:-17px;width:28px;height:28px;margin-left:-14px;border-radius:50%;z-index:2;display:grid;place-items:center;background:radial-gradient(#fff 0 10.5px,transparent 11px),conic-gradient(var(--pc) var(--p),#1d2a4455 0);box-shadow:0 1px 3px #0007}.bb svg{width:18px;height:18px;display:block}.bb.go{background:radial-gradient(#ffe58a 0 10.5px,transparent 11px),conic-gradient(var(--pc) var(--p),#1d2a4455 0);animation:bbg .9s ease-in-out infinite}.cu.w .bb{background:radial-gradient(#9fd8ff 0 10.5px,transparent 11px),conic-gradient(var(--pc) var(--p),#1d2a4455 0);animation:bbt .18s}.bb.et{top:auto;bottom:2px;width:18px;height:18px;margin-left:-9px;background:none;box-shadow:none}.bb.fc{background:#fff;color:#d43f6b;font:900 15px/1 sans-serif}@keyframes bbg{50%{transform:translateY(-3px)}}@keyframes bbt{50%{transform:scale(1.3)}}
+.cy{position:absolute;left:50%;top:-6px;transform:translateX(-50%);z-index:3;display:flex}.cy svg{width:18px;height:18px;margin:0 -3px}.stv .rd{position:absolute;left:0;right:0;top:-12px;display:flex;justify-content:center;animation:bbg .7s ease-in-out infinite}.stv .rd svg{width:20px;height:20px}.stv .ck{position:absolute;left:12%;right:12%;top:-5px;height:6px;border-radius:3px;background:#1d2a44aa;overflow:hidden}.stv .ck u{display:block;height:100%;background:#ffb52e;transform-origin:0 0;transform:scaleX(0)}
+.sfx{position:absolute;z-index:99;transform:translate(-50%,0);font:900 15px/1 "Noto Sans TC",sans-serif;color:#ffe27a;text-shadow:0 1px 0 #5a3a00,0 0 3px #3b2500,0 0 3px #3b2500;animation:sfx .95s ease-out forwards;pointer-events:none;white-space:nowrap}@keyframes sfx{0%{opacity:0;transform:translate(-50%,8px) scale(.7)}20%{opacity:1;transform:translate(-50%,-6px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-34px)}}
+.swall{position:relative}.shud{position:absolute;inset:0 4px 5px;display:flex;gap:5px;align-items:center;justify-content:center;font-weight:700;font-size:13px;white-space:nowrap}.shud span{background:#1d2a44e6;color:#fff;border-radius:9px;padding:0 8px;line-height:22px}.shud .lw{background:#b3281d}.shud .cb{background:#ffd34d;color:#1d2a44}
+.sroom.lv{touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}.tks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0;min-height:66px}.tk{min-width:0;height:66px;border-radius:12px;border:2px solid var(--line);background:var(--pan2);padding:4px 2px;display:grid;justify-items:center;align-content:center;font-weight:700;font-size:14px;line-height:1.2;touch-action:manipulation}.tk svg{width:22px;height:22px}.tk small{display:block;font-size:12px;font-weight:400;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tk span{text-align:center;min-width:0}.tk:disabled{opacity:.35}.tk.hot{border-color:var(--red)}.tk.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+#shl{min-height:3.3em;margin:0 0 6px}.sbt i{font-style:normal}.fb{font-style:normal;margin-left:5px;color:var(--pink)}.eth{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px}.eth>div{min-width:0;line-height:1.35}.eth b{font-size:19px;font-weight:900}.eth small{display:block}.eth button{flex:none;min-height:40px;border-radius:20px;border:2px solid var(--line);background:var(--pan2);font-weight:700;padding:2px 14px}.eth .gold{background:#ffd34d;border-color:#ffd34d;color:#1d2a44}.eth button:disabled{opacity:.55}section.eatp{padding-top:10px}.eatp .tabs{margin:6px 0 8px}
+.sc.ed.has{touch-action:none}.sc.ed.drag{z-index:200;pointer-events:none;filter:drop-shadow(0 6px 5px #0006)}.sc.ed.ov{outline:3px dashed var(--pink);outline-offset:-3px;border-radius:6px}.res{border:2px solid var(--yel);border-radius:14px;margin:8px 0;padding:2px 6px}.res .log{margin:0}
 .ings{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.ings button,.furs button{background:var(--pan2);border:2px solid var(--line);border-radius:10px;min-height:48px;padding:4px;font-weight:700;color:inherit}.ings button{text-align:center;font-size:14px}.furs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.furs button{display:flex;gap:8px;align-items:center;text-align:left;padding:6px 8px}.furs .ic svg,.furs .fur{width:36px;height:36px}
 .sc:not(.ed){pointer-events:none}
 .furs button:disabled .fur{filter:grayscale(1)}
@@ -330,8 +337,9 @@ const WK={匕:[.88,0],劍:[1,0],巨劍:[1.22,0],矛:[1.1,0],弓:[1,0],杖:[.4,1]
 護身符|c||45|1|0|allr:3,mdef:6
 狼牙項鍊|c||45|1|0|atk:15,crit:1
 月長石耳環|c||60|1|0|matk:18,sreg:1
-王家戒指|c||80|1|0|str:4,int:4,dex:4`.split('\n').forEach(l=>{const[n,s,ty,lv,k,p,fx]=l.split('|'),L=+lv,rare=+p?1:1.07;let a,m=0;if(s==='w'){a=Math.round((8+L*1.95)*WK[ty][0]*rare);m=Math.round((9+L*2)*WK[ty][1]*rare)}else a=Math.round((AK[s][0]+L*AK[s][1])*(ty==='重'?1.25:ty==='輕'?.7:1)*rare);
- GEAR[n]={n,s,ty,lv:L,a,m,k:+k,p:+p,fx:fx?Object.fromEntries(fx.split(',').map(x=>{const[i,v]=x.split(':');return[i,isNaN(v)?v:+v]})):{}}});
+王家戒指|c||80|1|0|str:4,int:4,dex:4`.split('\n').forEach(addGear);
+function addGear(l){const[n,s,ty,lv,k,p,fx]=l.split('|'),L=+lv,rare=+p?1:1.07;let a,m=0;if(s==='w'){a=Math.round((8+L*1.95)*WK[ty][0]*rare);m=Math.round((9+L*2)*WK[ty][1]*rare)}else a=Math.round((AK[s][0]+L*AK[s][1])*(ty==='重'?1.25:ty==='輕'?.7:1)*rare);
+ GEAR[n]={n,s,ty,lv:L,a,m,k:+k,p:+p,fx:fx?Object.fromEntries(fx.split(',').map(x=>{const[i,v]=x.split(':');return[i,isNaN(v)?v:+v]})):{}}}
 const SLOT={w:'武器',a:'鎧甲',s:'盾牌',g:'披肩',b:'鞋子',h:'頭飾',c:'飾品'};
 const HEAVY='sw kn cr mc bs al',TWOH='巨劍 弓 腕刃 琴 銃';
 
@@ -468,8 +476,9 @@ icecrow|霜鴉|69|動物|水|中|遠 凍 呼|鳥羽:45 水晶碎片:30 鑽石:1|
 drowned|沼澤溺鬼|27|不死|水|中|定 慢|舊繃帶:25 黏液:35 舊信:15|b:q_水:15|1.4|1.15|牠只是想有人拉牠一把，可是每次都是牠拉得比較用力。
 faceless|無臉劊子手|78|人形|暗|大|蓄 暈|斷劍:40 騎士徽章:20 巨斧:.5|w:atk:22,cdmg:10|1.6|1.5|他沒有臉，所以沒有人能說見過他。
 shade|剝落的影子|86|惡魔|暗|中|靈 快 默|黑布:50 破舊日記:20 夜行衣:.4|g:flee:4,q_暗:10|1.1|1.5|主人死了以後，它才發現自己可以離開牆壁。
-colossus|骸骨巨像|88|不死|暗|大|慢 蓄 盾|碎骨頭:80 銀錠:3 鑽石:1.5|a:hpp:8,def:4|2|1.55|用一整支軍隊拼成的。他們到現在還排著隊。`.split('\n').forEach(l=>{const[id,n,lv,r,e,z,tr,dr,cd,hm,am,mem]=l.split('|');const[cs,...cf]=cd.split(':');MEM[id]=mem;
- MON[id]={id,n,lv:+lv,r,e,z,tr:tr?tr.split(' '):[],dr:dr.split(' ').map(x=>{const[a,b]=x.split(':');return[a,+b]}).filter(x=>{if(x[1]>0&&!ITEM[x[0]]&&!GEAR[x[0]])throw Error('drop '+x[0]);return x[1]>0}),cs,cf:Object.fromEntries(cf.join(':').split(',').map(x=>{const[i,v]=x.split(':');return[i,isNaN(v)?v:+v]}).filter(x=>x[1])),hm:+hm,am:+am}});
+colossus|骸骨巨像|88|不死|暗|大|慢 蓄 盾|碎骨頭:80 銀錠:3 鑽石:1.5|a:hpp:8,def:4|2|1.55|用一整支軍隊拼成的。他們到現在還排著隊。`.split('\n').forEach(addMon);
+function addMon(l){const[id,n,lv,r,e,z,tr,dr,cd,hm,am,mem]=l.split('|');const[cs,...cf]=cd.split(':');MEM[id]=mem;
+ MON[id]={id,n,lv:+lv,r,e,z,tr:tr?tr.split(' '):[],dr:dr.split(' ').map(x=>{const[a,b]=x.split(':');return[a,+b]}).filter(x=>{if(x[1]>0&&!ITEM[x[0]]&&!GEAR[x[0]])throw Error('drop '+x[0]);return x[1]>0}),cs,cf:Object.fromEntries(cf.join(':').split(',').map(x=>{const[i,v]=x.split(':');return[i,isNaN(v)?v:+v]}).filter(x=>x[1])),hm:+hm,am:+am}}
 const MVP={owl:1,sandmaw:1,captain:1,rootmom:1,thunder:1,crane:1,hourglass:1,smith:1,kraken:1,witch:1,upside:1,dragon:1,engineer:1,count:1,demon:1},MINI={strawking:1,butler:1,nightwatch:1};
 const isBoss=id=>MVP[id]||MINI[id];
 
@@ -508,7 +517,8 @@ const MAP={
  fog:{n:'霧海',bio:'ship',x:{船:'bay',下:'wreck'},m:'pirate:4 bonefish:3 weeper:4',d:'霧從來沒有散過。船開進去以後，會聽到有人在旁邊划船，跟你用一樣的速度。'},
  wreck:{n:'船墳場',bio:'ship',x:{上:'fog'},m:'mimic:3 wraith:4 panem:2 pirate:1',b:'kraken',d:'幾百艘沉船被綁在一起，像一座島。每一艘的船長日誌，最後一頁都是同一天。'},
  garden:{n:'女巫花園',bio:'garden',x:{東:'leaf'},m:'bee:3 flora:4 mandrake:3 mantis:3',b:'witch',d:'玫瑰開得很漂亮，沒有人澆水。花叢裡的雕像都做得很像，連害怕的表情都很像。'}};
-for(const k in MAP){const m=MAP[k];m.id=k;m.L=m.m.split(' ').map(x=>{const[a,b]=x.split(':');return[a,+b]});m.L.forEach(([a])=>{if(!MON[a])throw Error('no mon '+a)});const lv=m.L.map(x=>MON[x[0]].lv);m.lo=Math.min(...lv);m.hi=Math.max(...lv);m.av=Math.round(m.L.reduce((s,x)=>s+MON[x[0]].lv*x[1],0)/m.L.reduce((s,x)=>s+x[1],0))}
+function mapFix(k){const m=MAP[k];m.id=k;m.L=m.m.split(' ').map(x=>{const[a,b]=x.split(':');return[a,+b]});m.L.forEach(([a])=>{if(!MON[a])throw Error('no mon '+a)});const lv=m.L.map(x=>MON[x[0]].lv);m.lo=Math.min(...lv);m.hi=Math.max(...lv);m.av=Math.round(m.L.reduce((s,x)=>s+MON[x[0]].lv*x[1],0)/m.L.reduce((s,x)=>s+x[1],0))}
+for(const k in MAP)mapFix(k);
 const TOWN={
  crown:{n:'銀冠城',bio:'city',x:{北:'fort',東:'wheat',南:'orchard',西:'bigwood',下:'cellar'},sub:'王國的首都',d:'高高的城牆圍著一座白色城堡。市集很熱鬧，冒險者公會就在廣場旁邊。什麼都買得到，什麼人都遇得到。',c:'#3f63b8'},
  sail:{n:'白帆港',bio:'port',x:{西:'wheat',下:'tide'},sub:'漁夫和水手的港口',d:'港口停滿白色的帆船，海鷗比人還多。退潮的時候，碼頭下面會露出一個洞口。這裡的人一天看兩次潮水，決定今天要做什麼。',c:'#2f8fae'},
@@ -1167,7 +1177,7 @@ function vUniq(){const h=H(),n=UQ.filter(u=>uqHas(u[0])).length;
 const MOBP={"slime":[0,0],"caterp":[224,0],"chick":[448,0],"acorn":[672,0],"pumpkin":[896,0],"onion":[1120,0],"dog":[1344,0],"rat":[1568,0],"stump":[0,112],"boar":[224,112],"roach":[448,112],"hopper":[672,112],"mossball":[896,112],"bat":[1120,112],"shroom":[1344,112],"louse":[1568,112],"frog":[0,224],"ladybug":[224,224],"barrel":[448,224],"tanuki":[672,224],"anem":[896,224],"moth":[1120,224],"gnat":[1344,224],"cactus":[1568,224],"crab":[0,336],"lizard":[224,336],"scorp":[448,336],"snake":[672,336],"monkey":[896,336],"wolf":[1120,336],"pshroom":[1344,336],"hyena":[1568,336],"snail":[0,448],"stag":[224,448],"saltman":[448,448],"toad":[672,448],"bear":[896,448],"broom":[1120,448],"merc1":[1344,448],"candle":[1568,448],"jelly":[0,560],"zombie":[224,560],"tdoll":[448,560],"mole":[672,560],"gnome":[896,560],"merc2":[1120,560],"skel":[1344,560],"ink":[1568,560],"dry":[0,672],"ghost":[224,672],"crystal":[448,672],"merc3":[672,672],"seahorse":[896,672],"cart":[1120,672],"mummy":[1344,672],"rbat":[1568,672],"mermaid":[0,784],"weeper":[224,784],"statue":[448,784],"hawk":[672,784],"skelbow":[896,784],"book":[1120,784],"golem":[1344,784],"pirate":[1568,784],"pebble":[0,896],"bonefish":[224,896],"spider":[448,896],"imp":[672,896],"bolt":[896,896],"elder":[1120,896],"fox":[1344,896],"rustman":[1568,896],"bull":[0,1008],"drum":[224,1008],"eel":[448,1008],"oil":[672,1008],"mandrake":[896,1008],"lavacrab":[1120,1008],"wisp":[1344,1008],"bee":[1568,1008],"panem":[0,1120],"mask":[224,1120],"flora":[448,1120],"keeper":[672,1120],"acolyte":[896,1120],"saw":[1120,1120],"mimic":[1344,1120],"lampbot":[1568,1120],"mantis":[0,1232],"eyeb":[224,1232],"wraith":[448,1232],"turret":[672,1232],"glass":[896,1232],"smoke":[1120,1232],"hare":[1344,1232],"nightmare":[1568,1232],"bonedeer":[0,1344],"press":[224,1344],"siren":[448,1344],"pill":[672,1344],"garg":[896,1344],"ghoul":[1120,1344],"hound":[1344,1344],"blackk":[1568,1344],"druid":[0,1456],"skel4":[224,1456],"strawking":[448,1456],"butler":[672,1456],"nightwatch":[896,1456],"owl":[1120,1456],"sandmaw":[1344,1456],"captain":[1568,1456],"rootmom":[0,1568],"thunder":[224,1568],"crane":[448,1568],"hourglass":[672,1568],"smith":[896,1568],"kraken":[1120,1568],"witch":[1344,1568],"upside":[1568,1568],"dragon":[0,1680],"engineer":[224,1680],"count":[448,1680],"demon":[672,1680],"frozen":[896,1680],"icecrow":[1120,1680],"drowned":[1344,1680],"faceless":[1568,1680],"shade":[0,1792],"rres":[0,1904],"rclk":[224,1904],"rthe":[448,1904],"rgrn":[672,1904],"rcrt":[896,1904],"rgat":[1120,1904],"colossus":[224,1792]};
 
 /* 由 人物3D/bake.js 產生的 lists.json 轉來：外觀的編號就是陣列的位置 */
-const LW=[["新手小刀","匕"],["短劍","匕"],["寬背短刀","匕"],["鋸齒短刀","匕"],["幸運短刀","匕"],["木劍","劍"],["寬劍","劍"],["彎刀","劍"],["火焰劍","劍"],["黎明之劍","劍"],["黃金彎刀","劍"],["大劍","巨劍"],["重型大劍","巨劍"],["龍骨大劍","巨劍"],["長矛","矛"],["長戟","矛"],["騎兵長槍","矛"],["弓","弓"],["硬木弓","弓"],["長弓","弓"],["光之弓","弓"],["木杖","杖"],["法師杖","杖"],["水晶杖","杖"],["賢者法杖","杖"],["棍棒","鈍"],["木錘","鈍"],["釘頭錘","鈍"],["巨鎚","鈍"],["鐵平底鍋","鈍"],["手斧","斧"],["齒輪戰斧","斧"],["巨斧","斧"],["火山巨斧","斧"],["腕刃","腕刃"],["鋒利腕刃","腕刃"],["拳套","拳套"],["獸牙拳套","拳套"],["魯特琴","琴"],["浪潮豎琴","琴"],["植物圖鑑","書"],["火焰之書","書"],["月牙刃","匕"],["冰晶長劍","劍"],["薔薇細劍","劍"],["黑曜重劍","巨劍"],["齒輪大劍","巨劍"],["星星長杖","杖"],["深海三叉戟","矛"],["鯨骨弓","弓"],["藤花弓","弓"],["糖果棒槌","鈍"],["大魚","鈍"],["骷髏鐮刀","斧"],["影之爪","腕刃"],["貓掌手套","拳套"],["電光琴","琴"],["星圖之書","書"],["燧發槍","銃"],["長管火槍","銃"],["齒輪連發槍","銃"],["龍焰火槍","銃"],["夜鴉之爪","匕"],["誓約之劍","劍"],["斷罪巨劍","巨劍"],["天穹長槍","矛"],["星痕弓","弓"],["永夜法杖","杖"],["大地戰錘","鈍"],["裂山戰斧","斧"],["血月腕刃","腕刃"],["雷霆拳套","拳套"],["黃昏之琴","琴"],["禁忌之書","書"],["蒼焰火砲","銃"],["c1","通"],["c2","杖"],["c3","通"],["c4","通"],["c5","通"],["c6","杖"],["c7","通"],["c8","通"],["c9","杖"],["c10","通"],["c11","通"],["c12","通"],["c13","杖"],["c14","杖"],["c15","通"],["c16","杖"],["c17","通"],["c18","杖"],["c19","通"],["c20","通"],["c21","矛"],["c22","矛"],["c23","杖"],["c24","通"],["c25","通"],["c26","通"],["c27","通"],["c28","通"],["c29","杖"],["c30","杖"],["c31","通"],["c32","杖"],["c33","杖"],["c34","杖"],["c35","杖"],["守夜短刀","匕"],["第五把劍","劍"],["城門大劍","巨劍"],["引路長槍","矛"],["無弦之弓","弓"],["湧泉之杖","杖"],["舊鐘錘","鈍"],["年輪斧","斧"],["雙子腕刃","腕刃"],["石匠手套","拳套"],["營火之琴","琴"],["空白之書","書"],["信號火槍","銃"]],LT=["帽子","漁夫帽","花朵頭飾","貓鬍子","水手頭巾","蘑菇帽","獸耳髮圈","頭盔","樹枝頭冠","黑曜頭冠","博士方帽","礦工頭燈","圓框眼鏡","海盜眼罩","鹿角","惡魔角","小皇冠","獅鬃頭套","小鳥窩","騎士羽盔","法師尖帽","羽毛帽","聖光頭環","龍角頭盔","王者之冠","hu","ba","mc","c1","c2","c3","c4","c5","c6","c7","c8","c9","c10","c11","c12","c14","c15","c16","c17","c18","c19","c20","c21","c22","c23","c24","c25","c26","c27","c28","c29","c30","c31","c33","c35","繃帶頭巾","初雪頭冠"],LBK=["斗篷","披風","銀冠披風","史萊姆背包","白羽翼","黑羽翼","蝙蝠翼","龍翼","蝴蝶翅","冰晶翼","齒輪翼","背上大劍","熊布偶","冒險背包","王國旗幟","卷軸筒","狼毛披肩","蝙蝠披風","星空披風","天使之翼","雲織披肩"],LS=["小盾","圓盾","銀光盾","寶箱盾牌","龍鱗盾","向日葵盾","月光盾","骨骸盾","鳶盾","守護者大盾","不滅之盾","公會舊招牌"],JACT={"nv":"slash cast","sw":"slash thrust","kn":"slash thrust","cr":"slash thrust cast","mg":"cast slash","wz":"cast slash shoot","sa":"cast slash","ac":"slash cast punch","pr":"cast slash punch","mo":"punch slash cast","ar":"shoot slash","hu":"shoot slash","ba":"strum shoot slash cast","th":"slash shoot","rg":"slash shoot","as":"punch slash shoot","mc":"slash","bs":"slash","al":"slash cast","sm":"cast slash","gn":"shoot slash","bt":"cast slash shoot","nc":"cast slash","sn":"shoot slash","bm":"slash shoot","kn3":"slash thrust","cr3":"slash thrust cast","wz3":"cast slash shoot","sa3":"cast slash","hu3":"shoot slash","ba3":"strum shoot slash cast","pr3":"cast slash punch","mo3":"punch slash cast","as3":"punch slash shoot","rg3":"slash shoot","bs3":"slash","al3":"slash cast","bt3":"cast slash shoot","nc3":"cast slash","dr":"cast slash punch","dr3":"cast slash punch","sn3":"shoot slash","bm3":"slash shoot"},ACTOF={"匕":"slash","劍":"slash","巨劍":"slash","鈍":"slash","斧":"slash","通":"slash","矛":"thrust","弓":"shoot","杖":"cast","書":"cast","腕刃":"punch","拳套":"punch","琴":"strum","銃":"shoot"},AFALL={"thrust":"slash","punch":"slash","strum":"cast"};
+const LW=[["新手小刀","匕"],["短劍","匕"],["寬背短刀","匕"],["鋸齒短刀","匕"],["幸運短刀","匕"],["木劍","劍"],["寬劍","劍"],["彎刀","劍"],["火焰劍","劍"],["黎明之劍","劍"],["黃金彎刀","劍"],["大劍","巨劍"],["重型大劍","巨劍"],["龍骨大劍","巨劍"],["長矛","矛"],["長戟","矛"],["騎兵長槍","矛"],["弓","弓"],["硬木弓","弓"],["長弓","弓"],["光之弓","弓"],["木杖","杖"],["法師杖","杖"],["水晶杖","杖"],["賢者法杖","杖"],["棍棒","鈍"],["木錘","鈍"],["釘頭錘","鈍"],["巨鎚","鈍"],["鐵平底鍋","鈍"],["手斧","斧"],["齒輪戰斧","斧"],["巨斧","斧"],["火山巨斧","斧"],["腕刃","腕刃"],["鋒利腕刃","腕刃"],["拳套","拳套"],["獸牙拳套","拳套"],["魯特琴","琴"],["浪潮豎琴","琴"],["植物圖鑑","書"],["火焰之書","書"],["月牙刃","匕"],["冰晶長劍","劍"],["薔薇細劍","劍"],["黑曜重劍","巨劍"],["齒輪大劍","巨劍"],["星星長杖","杖"],["深海三叉戟","矛"],["鯨骨弓","弓"],["藤花弓","弓"],["糖果棒槌","鈍"],["大魚","鈍"],["骷髏鐮刀","斧"],["影之爪","腕刃"],["貓掌手套","拳套"],["電光琴","琴"],["星圖之書","書"],["燧發槍","銃"],["長管火槍","銃"],["齒輪連發槍","銃"],["龍焰火槍","銃"],["夜鴉之爪","匕"],["誓約之劍","劍"],["斷罪巨劍","巨劍"],["天穹長槍","矛"],["星痕弓","弓"],["永夜法杖","杖"],["大地戰錘","鈍"],["裂山戰斧","斧"],["血月腕刃","腕刃"],["雷霆拳套","拳套"],["黃昏之琴","琴"],["禁忌之書","書"],["蒼焰火砲","銃"],["c1","通"],["c2","杖"],["c3","通"],["c4","通"],["c5","通"],["c6","杖"],["c7","通"],["c8","通"],["c9","杖"],["c10","通"],["c11","通"],["c12","通"],["c13","杖"],["c14","杖"],["c15","通"],["c16","杖"],["c17","通"],["c18","杖"],["c19","通"],["c20","通"],["c21","矛"],["c22","矛"],["c23","杖"],["c24","通"],["c25","通"],["c26","通"],["c27","通"],["c28","通"],["c29","杖"],["c30","杖"],["c31","通"],["c32","杖"],["c33","杖"],["c34","杖"],["c35","杖"],["守夜短刀","匕"],["第五把劍","劍"],["城門大劍","巨劍"],["引路長槍","矛"],["無弦之弓","弓"],["湧泉之杖","杖"],["舊鐘錘","鈍"],["年輪斧","斧"],["雙子腕刃","腕刃"],["石匠手套","拳套"],["營火之琴","琴"],["空白之書","書"],["信號火槍","銃"],["c36","通"],["c37","通"],["c38","矛"],["c39","矛"],["c40","通"],["c41","杖"],["c42","矛"],["c43","通"],["c44","杖"],["c45","通"],["c46","杖"],["c47","矛"],["c48","杖"],["c49","通"],["c50","杖"],["c51","通"],["c52","通"],["c53","矛"],["c54","通"],["c55","通"],["c56","杖"],["c57","通"],["c58","通"],["c59","通"],["c60","杖"],["c61","通"],["c62","杖"],["c63","杖"],["c64","杖"],["c65","通"],["c66","杖"],["c67","杖"],["c68","杖"],["c69","杖"],["c70","矛"],["c71","通"],["c72","通"],["c73","杖"],["c74","杖"],["c75","矛"],["c76","通"],["c77","通"],["c78","矛"],["c79","杖"],["c80","杖"]],LT=["帽子","漁夫帽","花朵頭飾","貓鬍子","水手頭巾","蘑菇帽","獸耳髮圈","頭盔","樹枝頭冠","黑曜頭冠","博士方帽","礦工頭燈","圓框眼鏡","海盜眼罩","鹿角","惡魔角","小皇冠","獅鬃頭套","小鳥窩","騎士羽盔","法師尖帽","羽毛帽","聖光頭環","龍角頭盔","王者之冠","hu","ba","mc","c1","c2","c3","c4","c5","c6","c7","c8","c9","c10","c11","c12","c14","c15","c16","c17","c18","c19","c20","c21","c22","c23","c24","c25","c26","c27","c28","c29","c30","c31","c33","c35","繃帶頭巾","初雪頭冠","c36","c37","c38","c39","c40","c41","c42","c43","c44","c45","c46","c47","c48","c49","c50","c51","c52","c53","c54","c55","c56","c57","c58","c59","c60","c61","c62","c63","c64","c65","c66","c67","c68","c69","c70","c71","c72","c73","c74","c75","c76","c77","c78","c79","c80"],LBK=["斗篷","披風","銀冠披風","史萊姆背包","白羽翼","黑羽翼","蝙蝠翼","龍翼","蝴蝶翅","冰晶翼","齒輪翼","背上大劍","熊布偶","冒險背包","王國旗幟","卷軸筒","狼毛披肩","蝙蝠披風","星空披風","天使之翼","雲織披肩"],LS=["小盾","圓盾","銀光盾","寶箱盾牌","龍鱗盾","向日葵盾","月光盾","骨骸盾","鳶盾","守護者大盾","不滅之盾","公會舊招牌"],JACT={"nv":"slash cast","sw":"slash thrust","kn":"slash thrust","cr":"slash thrust cast","mg":"cast slash","wz":"cast slash shoot","sa":"cast slash","ac":"slash cast punch","pr":"cast slash punch","mo":"punch slash cast","ar":"shoot slash","hu":"shoot slash","ba":"strum shoot slash cast","th":"slash shoot","rg":"slash shoot","as":"punch slash shoot","mc":"slash","bs":"slash","al":"slash cast","sm":"cast slash","gn":"shoot slash","bt":"cast slash shoot","nc":"cast slash","sn":"shoot slash","bm":"slash shoot","kn3":"slash thrust","cr3":"slash thrust cast","wz3":"cast slash shoot","sa3":"cast slash","hu3":"shoot slash","ba3":"strum shoot slash cast","pr3":"cast slash punch","mo3":"punch slash cast","as3":"punch slash shoot","rg3":"slash shoot","bs3":"slash","al3":"slash cast","bt3":"cast slash shoot","nc3":"cast slash","dr":"cast slash punch","dr3":"cast slash punch","sn3":"shoot slash","bm3":"slash shoot"},ACTOF={"匕":"slash","劍":"slash","巨劍":"slash","鈍":"slash","斧":"slash","通":"slash","矛":"thrust","弓":"shoot","杖":"cast","書":"cast","腕刃":"punch","拳套":"punch","琴":"strum","銃":"shoot"},AFALL={"thrust":"slash","punch":"slash","strum":"cast"};
 
 /* 工具/atlas.py 產生的，不要手改。一行一個檔：檔名 寬 每張的高 裡面的圖（由上到下） */
 const ATL=Object.fromEntries(`b-0 3968 256 b-0-0,b-0-1,b-1-0
@@ -1184,396 +1194,356 @@ b-6 3968 256 b-9-0,b-9-1,b-10-0
 b-7 3968 256 b-10-1,b-11-0,b-11-1
 b-8 3968 256 b-12-0,b-12-1,b-13-0
 b-9 3968 256 b-13-1,b-14-0,b-14-1
-h-demon-0 1536 768 h-demon-bs,h-demon-bs3
-h-demon-1 2048 768 h-demon-mc,h-demon-al
-h-demon-10 2048 768 h-demon-sa3,h-demon-sm
-h-demon-11 2048 768 h-demon-sn,h-demon-sn3
-h-demon-12 2048 768 h-demon-sw,h-demon-th
-h-demon-13 2560 768 h-demon-ac,h-demon-as
-h-demon-14 2560 768 h-demon-as3,h-demon-bt
-h-demon-15 2560 768 h-demon-bt3,h-demon-c1
-h-demon-16 2560 768 h-demon-c2,h-demon-c3
-h-demon-17 2560 768 h-demon-c4,h-demon-c5
-h-demon-18 2560 768 h-demon-c6,h-demon-c7
-h-demon-19 2560 768 h-demon-c8,h-demon-c9
-h-demon-2 2048 768 h-demon-al3,h-demon-ar
-h-demon-20 2560 768 h-demon-c10,h-demon-c11
-h-demon-21 2560 768 h-demon-c12,h-demon-c13
-h-demon-22 2560 768 h-demon-c14,h-demon-c15
-h-demon-23 2560 768 h-demon-c16,h-demon-c17
-h-demon-24 2560 768 h-demon-c18,h-demon-c19
-h-demon-25 2560 768 h-demon-c20,h-demon-c21
-h-demon-26 2560 768 h-demon-c22,h-demon-c23
-h-demon-27 2560 768 h-demon-c24,h-demon-c25
-h-demon-28 2560 768 h-demon-c26,h-demon-c27
-h-demon-29 2560 768 h-demon-c28,h-demon-c29
-h-demon-3 2048 768 h-demon-bm,h-demon-bm3
-h-demon-30 2560 768 h-demon-c30,h-demon-c31
-h-demon-31 2560 768 h-demon-c32,h-demon-c33
-h-demon-32 2560 768 h-demon-c34,h-demon-c35
-h-demon-33 2560 768 h-demon-cr,h-demon-cr3
-h-demon-34 2560 768 h-demon-dr,h-demon-dr3
-h-demon-35 2560 768 h-demon-mo,h-demon-mo3
-h-demon-36 2560 768 h-demon-pr,h-demon-pr3
-h-demon-37 2560 768 h-demon-wz,h-demon-wz3
-h-demon-38 3072 768 h-demon-ba,h-demon-ba3
-h-demon-4 2048 768 h-demon-gn,h-demon-hu
-h-demon-5 2048 768 h-demon-hu3,h-demon-kn
-h-demon-6 2048 768 h-demon-kn3,h-demon-mg
-h-demon-7 2048 768 h-demon-nc,h-demon-nc3
-h-demon-8 2048 768 h-demon-nv,h-demon-rg
-h-demon-9 2048 768 h-demon-rg3,h-demon-sa
-h-dwarf-0 1536 768 h-dwarf-bs,h-dwarf-bs3
-h-dwarf-1 2048 768 h-dwarf-mc,h-dwarf-al
-h-dwarf-10 2048 768 h-dwarf-sa3,h-dwarf-sm
-h-dwarf-11 2048 768 h-dwarf-sn,h-dwarf-sn3
-h-dwarf-12 2048 768 h-dwarf-sw,h-dwarf-th
-h-dwarf-13 2560 768 h-dwarf-ac,h-dwarf-as
-h-dwarf-14 2560 768 h-dwarf-as3,h-dwarf-bt
-h-dwarf-15 2560 768 h-dwarf-bt3,h-dwarf-c1
-h-dwarf-16 2560 768 h-dwarf-c2,h-dwarf-c3
-h-dwarf-17 2560 768 h-dwarf-c4,h-dwarf-c5
-h-dwarf-18 2560 768 h-dwarf-c6,h-dwarf-c7
-h-dwarf-19 2560 768 h-dwarf-c8,h-dwarf-c9
-h-dwarf-2 2048 768 h-dwarf-al3,h-dwarf-ar
-h-dwarf-20 2560 768 h-dwarf-c10,h-dwarf-c11
-h-dwarf-21 2560 768 h-dwarf-c12,h-dwarf-c13
-h-dwarf-22 2560 768 h-dwarf-c14,h-dwarf-c15
-h-dwarf-23 2560 768 h-dwarf-c16,h-dwarf-c17
-h-dwarf-24 2560 768 h-dwarf-c18,h-dwarf-c19
-h-dwarf-25 2560 768 h-dwarf-c20,h-dwarf-c21
-h-dwarf-26 2560 768 h-dwarf-c22,h-dwarf-c23
-h-dwarf-27 2560 768 h-dwarf-c24,h-dwarf-c25
-h-dwarf-28 2560 768 h-dwarf-c26,h-dwarf-c27
-h-dwarf-29 2560 768 h-dwarf-c28,h-dwarf-c29
-h-dwarf-3 2048 768 h-dwarf-bm,h-dwarf-bm3
-h-dwarf-30 2560 768 h-dwarf-c30,h-dwarf-c31
-h-dwarf-31 2560 768 h-dwarf-c32,h-dwarf-c33
-h-dwarf-32 2560 768 h-dwarf-c34,h-dwarf-c35
-h-dwarf-33 2560 768 h-dwarf-cr,h-dwarf-cr3
-h-dwarf-34 2560 768 h-dwarf-dr,h-dwarf-dr3
-h-dwarf-35 2560 768 h-dwarf-mo,h-dwarf-mo3
-h-dwarf-36 2560 768 h-dwarf-pr,h-dwarf-pr3
-h-dwarf-37 2560 768 h-dwarf-wz,h-dwarf-wz3
-h-dwarf-38 3072 768 h-dwarf-ba,h-dwarf-ba3
-h-dwarf-4 2048 768 h-dwarf-gn,h-dwarf-hu
-h-dwarf-5 2048 768 h-dwarf-hu3,h-dwarf-kn
-h-dwarf-6 2048 768 h-dwarf-kn3,h-dwarf-mg
-h-dwarf-7 2048 768 h-dwarf-nc,h-dwarf-nc3
-h-dwarf-8 2048 768 h-dwarf-nv,h-dwarf-rg
-h-dwarf-9 2048 768 h-dwarf-rg3,h-dwarf-sa
-h-ember-0 1536 768 h-ember-bs,h-ember-bs3
-h-ember-1 2048 768 h-ember-mc,h-ember-al
-h-ember-10 2048 768 h-ember-sa3,h-ember-sm
-h-ember-11 2048 768 h-ember-sn,h-ember-sn3
-h-ember-12 2048 768 h-ember-sw,h-ember-th
-h-ember-13 2560 768 h-ember-ac,h-ember-as
-h-ember-14 2560 768 h-ember-as3,h-ember-bt
-h-ember-15 2560 768 h-ember-bt3,h-ember-c1
-h-ember-16 2560 768 h-ember-c2,h-ember-c3
-h-ember-17 2560 768 h-ember-c4,h-ember-c5
-h-ember-18 2560 768 h-ember-c6,h-ember-c7
-h-ember-19 2560 768 h-ember-c8,h-ember-c9
-h-ember-2 2048 768 h-ember-al3,h-ember-ar
-h-ember-20 2560 768 h-ember-c10,h-ember-c11
-h-ember-21 2560 768 h-ember-c12,h-ember-c13
-h-ember-22 2560 768 h-ember-c14,h-ember-c15
-h-ember-23 2560 768 h-ember-c16,h-ember-c17
-h-ember-24 2560 768 h-ember-c18,h-ember-c19
-h-ember-25 2560 768 h-ember-c20,h-ember-c21
-h-ember-26 2560 768 h-ember-c22,h-ember-c23
-h-ember-27 2560 768 h-ember-c24,h-ember-c25
-h-ember-28 2560 768 h-ember-c26,h-ember-c27
-h-ember-29 2560 768 h-ember-c28,h-ember-c29
-h-ember-3 2048 768 h-ember-bm,h-ember-bm3
-h-ember-30 2560 768 h-ember-c30,h-ember-c31
-h-ember-31 2560 768 h-ember-c32,h-ember-c33
-h-ember-32 2560 768 h-ember-c34,h-ember-c35
-h-ember-33 2560 768 h-ember-cr,h-ember-cr3
-h-ember-34 2560 768 h-ember-dr,h-ember-dr3
-h-ember-35 2560 768 h-ember-mo,h-ember-mo3
-h-ember-36 2560 768 h-ember-pr,h-ember-pr3
-h-ember-37 2560 768 h-ember-wz,h-ember-wz3
-h-ember-38 3072 768 h-ember-ba,h-ember-ba3
-h-ember-4 2048 768 h-ember-gn,h-ember-hu
-h-ember-5 2048 768 h-ember-hu3,h-ember-kn
-h-ember-6 2048 768 h-ember-kn3,h-ember-mg
-h-ember-7 2048 768 h-ember-nc,h-ember-nc3
-h-ember-8 2048 768 h-ember-nv,h-ember-rg
-h-ember-9 2048 768 h-ember-rg3,h-ember-sa
-h-fin-0 1536 768 h-fin-bs,h-fin-bs3
-h-fin-1 2048 768 h-fin-mc,h-fin-al
-h-fin-10 2048 768 h-fin-sa3,h-fin-sm
-h-fin-11 2048 768 h-fin-sn,h-fin-sn3
-h-fin-12 2048 768 h-fin-sw,h-fin-th
-h-fin-13 2560 768 h-fin-ac,h-fin-as
-h-fin-14 2560 768 h-fin-as3,h-fin-bt
-h-fin-15 2560 768 h-fin-bt3,h-fin-c1
-h-fin-16 2560 768 h-fin-c2,h-fin-c3
-h-fin-17 2560 768 h-fin-c4,h-fin-c5
-h-fin-18 2560 768 h-fin-c6,h-fin-c7
-h-fin-19 2560 768 h-fin-c8,h-fin-c9
-h-fin-2 2048 768 h-fin-al3,h-fin-ar
-h-fin-20 2560 768 h-fin-c10,h-fin-c11
-h-fin-21 2560 768 h-fin-c12,h-fin-c13
-h-fin-22 2560 768 h-fin-c14,h-fin-c15
-h-fin-23 2560 768 h-fin-c16,h-fin-c17
-h-fin-24 2560 768 h-fin-c18,h-fin-c19
-h-fin-25 2560 768 h-fin-c20,h-fin-c21
-h-fin-26 2560 768 h-fin-c22,h-fin-c23
-h-fin-27 2560 768 h-fin-c24,h-fin-c25
-h-fin-28 2560 768 h-fin-c26,h-fin-c27
-h-fin-29 2560 768 h-fin-c28,h-fin-c29
-h-fin-3 2048 768 h-fin-bm,h-fin-bm3
-h-fin-30 2560 768 h-fin-c30,h-fin-c31
-h-fin-31 2560 768 h-fin-c32,h-fin-c33
-h-fin-32 2560 768 h-fin-c34,h-fin-c35
-h-fin-33 2560 768 h-fin-cr,h-fin-cr3
-h-fin-34 2560 768 h-fin-dr,h-fin-dr3
-h-fin-35 2560 768 h-fin-mo,h-fin-mo3
-h-fin-36 2560 768 h-fin-pr,h-fin-pr3
-h-fin-37 2560 768 h-fin-wz,h-fin-wz3
-h-fin-38 3072 768 h-fin-ba,h-fin-ba3
-h-fin-4 2048 768 h-fin-gn,h-fin-hu
-h-fin-5 2048 768 h-fin-hu3,h-fin-kn
-h-fin-6 2048 768 h-fin-kn3,h-fin-mg
-h-fin-7 2048 768 h-fin-nc,h-fin-nc3
-h-fin-8 2048 768 h-fin-nv,h-fin-rg
-h-fin-9 2048 768 h-fin-rg3,h-fin-sa
-h-horn-0 1536 768 h-horn-bs,h-horn-bs3
-h-horn-1 2048 768 h-horn-mc,h-horn-al
-h-horn-10 2048 768 h-horn-sa3,h-horn-sm
-h-horn-11 2048 768 h-horn-sn,h-horn-sn3
-h-horn-12 2048 768 h-horn-sw,h-horn-th
-h-horn-13 2560 768 h-horn-ac,h-horn-as
-h-horn-14 2560 768 h-horn-as3,h-horn-bt
-h-horn-15 2560 768 h-horn-bt3,h-horn-c1
-h-horn-16 2560 768 h-horn-c2,h-horn-c3
-h-horn-17 2560 768 h-horn-c4,h-horn-c5
-h-horn-18 2560 768 h-horn-c6,h-horn-c7
-h-horn-19 2560 768 h-horn-c8,h-horn-c9
-h-horn-2 2048 768 h-horn-al3,h-horn-ar
-h-horn-20 2560 768 h-horn-c10,h-horn-c11
-h-horn-21 2560 768 h-horn-c12,h-horn-c13
-h-horn-22 2560 768 h-horn-c14,h-horn-c15
-h-horn-23 2560 768 h-horn-c16,h-horn-c17
-h-horn-24 2560 768 h-horn-c18,h-horn-c19
-h-horn-25 2560 768 h-horn-c20,h-horn-c21
-h-horn-26 2560 768 h-horn-c22,h-horn-c23
-h-horn-27 2560 768 h-horn-c24,h-horn-c25
-h-horn-28 2560 768 h-horn-c26,h-horn-c27
-h-horn-29 2560 768 h-horn-c28,h-horn-c29
-h-horn-3 2048 768 h-horn-bm,h-horn-bm3
-h-horn-30 2560 768 h-horn-c30,h-horn-c31
-h-horn-31 2560 768 h-horn-c32,h-horn-c33
-h-horn-32 2560 768 h-horn-c34,h-horn-c35
-h-horn-33 2560 768 h-horn-cr,h-horn-cr3
-h-horn-34 2560 768 h-horn-dr,h-horn-dr3
-h-horn-35 2560 768 h-horn-mo,h-horn-mo3
-h-horn-36 2560 768 h-horn-pr,h-horn-pr3
-h-horn-37 2560 768 h-horn-wz,h-horn-wz3
-h-horn-38 3072 768 h-horn-ba,h-horn-ba3
-h-horn-4 2048 768 h-horn-gn,h-horn-hu
-h-horn-5 2048 768 h-horn-hu3,h-horn-kn
-h-horn-6 2048 768 h-horn-kn3,h-horn-mg
-h-horn-7 2048 768 h-horn-nc,h-horn-nc3
-h-horn-8 2048 768 h-horn-nv,h-horn-rg
-h-horn-9 2048 768 h-horn-rg3,h-horn-sa
-h-moss-0 1536 768 h-moss-bs,h-moss-bs3
-h-moss-1 2048 768 h-moss-mc,h-moss-al
-h-moss-10 2048 768 h-moss-sa3,h-moss-sm
-h-moss-11 2048 768 h-moss-sn,h-moss-sn3
-h-moss-12 2048 768 h-moss-sw,h-moss-th
-h-moss-13 2560 768 h-moss-ac,h-moss-as
-h-moss-14 2560 768 h-moss-as3,h-moss-bt
-h-moss-15 2560 768 h-moss-bt3,h-moss-c1
-h-moss-16 2560 768 h-moss-c2,h-moss-c3
-h-moss-17 2560 768 h-moss-c4,h-moss-c5
-h-moss-18 2560 768 h-moss-c6,h-moss-c7
-h-moss-19 2560 768 h-moss-c8,h-moss-c9
-h-moss-2 2048 768 h-moss-al3,h-moss-ar
-h-moss-20 2560 768 h-moss-c10,h-moss-c11
-h-moss-21 2560 768 h-moss-c12,h-moss-c13
-h-moss-22 2560 768 h-moss-c14,h-moss-c15
-h-moss-23 2560 768 h-moss-c16,h-moss-c17
-h-moss-24 2560 768 h-moss-c18,h-moss-c19
-h-moss-25 2560 768 h-moss-c20,h-moss-c21
-h-moss-26 2560 768 h-moss-c22,h-moss-c23
-h-moss-27 2560 768 h-moss-c24,h-moss-c25
-h-moss-28 2560 768 h-moss-c26,h-moss-c27
-h-moss-29 2560 768 h-moss-c28,h-moss-c29
-h-moss-3 2048 768 h-moss-bm,h-moss-bm3
-h-moss-30 2560 768 h-moss-c30,h-moss-c31
-h-moss-31 2560 768 h-moss-c32,h-moss-c33
-h-moss-32 2560 768 h-moss-c34,h-moss-c35
-h-moss-33 2560 768 h-moss-cr,h-moss-cr3
-h-moss-34 2560 768 h-moss-dr,h-moss-dr3
-h-moss-35 2560 768 h-moss-mo,h-moss-mo3
-h-moss-36 2560 768 h-moss-pr,h-moss-pr3
-h-moss-37 2560 768 h-moss-wz,h-moss-wz3
-h-moss-38 3072 768 h-moss-ba,h-moss-ba3
-h-moss-4 2048 768 h-moss-gn,h-moss-hu
-h-moss-5 2048 768 h-moss-hu3,h-moss-kn
-h-moss-6 2048 768 h-moss-kn3,h-moss-mg
-h-moss-7 2048 768 h-moss-nc,h-moss-nc3
-h-moss-8 2048 768 h-moss-nv,h-moss-rg
-h-moss-9 2048 768 h-moss-rg3,h-moss-sa
-h-salt-0 1536 768 h-salt-bs,h-salt-bs3
-h-salt-1 2048 768 h-salt-mc,h-salt-al
-h-salt-10 2048 768 h-salt-sa3,h-salt-sm
-h-salt-11 2048 768 h-salt-sn,h-salt-sn3
-h-salt-12 2048 768 h-salt-sw,h-salt-th
-h-salt-13 2560 768 h-salt-ac,h-salt-as
-h-salt-14 2560 768 h-salt-as3,h-salt-bt
-h-salt-15 2560 768 h-salt-bt3,h-salt-c1
-h-salt-16 2560 768 h-salt-c2,h-salt-c3
-h-salt-17 2560 768 h-salt-c4,h-salt-c5
-h-salt-18 2560 768 h-salt-c6,h-salt-c7
-h-salt-19 2560 768 h-salt-c8,h-salt-c9
-h-salt-2 2048 768 h-salt-al3,h-salt-ar
-h-salt-20 2560 768 h-salt-c10,h-salt-c11
-h-salt-21 2560 768 h-salt-c12,h-salt-c13
-h-salt-22 2560 768 h-salt-c14,h-salt-c15
-h-salt-23 2560 768 h-salt-c16,h-salt-c17
-h-salt-24 2560 768 h-salt-c18,h-salt-c19
-h-salt-25 2560 768 h-salt-c20,h-salt-c21
-h-salt-26 2560 768 h-salt-c22,h-salt-c23
-h-salt-27 2560 768 h-salt-c24,h-salt-c25
-h-salt-28 2560 768 h-salt-c26,h-salt-c27
-h-salt-29 2560 768 h-salt-c28,h-salt-c29
-h-salt-3 2048 768 h-salt-bm,h-salt-bm3
-h-salt-30 2560 768 h-salt-c30,h-salt-c31
-h-salt-31 2560 768 h-salt-c32,h-salt-c33
-h-salt-32 2560 768 h-salt-c34,h-salt-c35
-h-salt-33 2560 768 h-salt-cr,h-salt-cr3
-h-salt-34 2560 768 h-salt-dr,h-salt-dr3
-h-salt-35 2560 768 h-salt-mo,h-salt-mo3
-h-salt-36 2560 768 h-salt-pr,h-salt-pr3
-h-salt-37 2560 768 h-salt-wz,h-salt-wz3
-h-salt-38 3072 768 h-salt-ba,h-salt-ba3
-h-salt-4 2048 768 h-salt-gn,h-salt-hu
-h-salt-5 2048 768 h-salt-hu3,h-salt-kn
-h-salt-6 2048 768 h-salt-kn3,h-salt-mg
-h-salt-7 2048 768 h-salt-nc,h-salt-nc3
-h-salt-8 2048 768 h-salt-nv,h-salt-rg
-h-salt-9 2048 768 h-salt-rg3,h-salt-sa
-h-tail-0 1536 768 h-tail-bs,h-tail-bs3
-h-tail-1 2048 768 h-tail-mc,h-tail-al
-h-tail-10 2048 768 h-tail-sa3,h-tail-sm
-h-tail-11 2048 768 h-tail-sn,h-tail-sn3
-h-tail-12 2048 768 h-tail-sw,h-tail-th
-h-tail-13 2560 768 h-tail-ac,h-tail-as
-h-tail-14 2560 768 h-tail-as3,h-tail-bt
-h-tail-15 2560 768 h-tail-bt3,h-tail-c1
-h-tail-16 2560 768 h-tail-c2,h-tail-c3
-h-tail-17 2560 768 h-tail-c4,h-tail-c5
-h-tail-18 2560 768 h-tail-c6,h-tail-c7
-h-tail-19 2560 768 h-tail-c8,h-tail-c9
-h-tail-2 2048 768 h-tail-al3,h-tail-ar
-h-tail-20 2560 768 h-tail-c10,h-tail-c11
-h-tail-21 2560 768 h-tail-c12,h-tail-c13
-h-tail-22 2560 768 h-tail-c14,h-tail-c15
-h-tail-23 2560 768 h-tail-c16,h-tail-c17
-h-tail-24 2560 768 h-tail-c18,h-tail-c19
-h-tail-25 2560 768 h-tail-c20,h-tail-c21
-h-tail-26 2560 768 h-tail-c22,h-tail-c23
-h-tail-27 2560 768 h-tail-c24,h-tail-c25
-h-tail-28 2560 768 h-tail-c26,h-tail-c27
-h-tail-29 2560 768 h-tail-c28,h-tail-c29
-h-tail-3 2048 768 h-tail-bm,h-tail-bm3
-h-tail-30 2560 768 h-tail-c30,h-tail-c31
-h-tail-31 2560 768 h-tail-c32,h-tail-c33
-h-tail-32 2560 768 h-tail-c34,h-tail-c35
-h-tail-33 2560 768 h-tail-cr,h-tail-cr3
-h-tail-34 2560 768 h-tail-dr,h-tail-dr3
-h-tail-35 2560 768 h-tail-mo,h-tail-mo3
-h-tail-36 2560 768 h-tail-pr,h-tail-pr3
-h-tail-37 2560 768 h-tail-wz,h-tail-wz3
-h-tail-38 3072 768 h-tail-ba,h-tail-ba3
-h-tail-4 2048 768 h-tail-gn,h-tail-hu
-h-tail-5 2048 768 h-tail-hu3,h-tail-kn
-h-tail-6 2048 768 h-tail-kn3,h-tail-mg
-h-tail-7 2048 768 h-tail-nc,h-tail-nc3
-h-tail-8 2048 768 h-tail-nv,h-tail-rg
-h-tail-9 2048 768 h-tail-rg3,h-tail-sa
-h-undead-0 1536 768 h-undead-bs,h-undead-bs3
-h-undead-1 2048 768 h-undead-mc,h-undead-al
-h-undead-10 2048 768 h-undead-sa3,h-undead-sm
-h-undead-11 2048 768 h-undead-sn,h-undead-sn3
-h-undead-12 2048 768 h-undead-sw,h-undead-th
-h-undead-13 2560 768 h-undead-ac,h-undead-as
-h-undead-14 2560 768 h-undead-as3,h-undead-bt
-h-undead-15 2560 768 h-undead-bt3,h-undead-c1
-h-undead-16 2560 768 h-undead-c2,h-undead-c3
-h-undead-17 2560 768 h-undead-c4,h-undead-c5
-h-undead-18 2560 768 h-undead-c6,h-undead-c7
-h-undead-19 2560 768 h-undead-c8,h-undead-c9
-h-undead-2 2048 768 h-undead-al3,h-undead-ar
-h-undead-20 2560 768 h-undead-c10,h-undead-c11
-h-undead-21 2560 768 h-undead-c12,h-undead-c13
-h-undead-22 2560 768 h-undead-c14,h-undead-c15
-h-undead-23 2560 768 h-undead-c16,h-undead-c17
-h-undead-24 2560 768 h-undead-c18,h-undead-c19
-h-undead-25 2560 768 h-undead-c20,h-undead-c21
-h-undead-26 2560 768 h-undead-c22,h-undead-c23
-h-undead-27 2560 768 h-undead-c24,h-undead-c25
-h-undead-28 2560 768 h-undead-c26,h-undead-c27
-h-undead-29 2560 768 h-undead-c28,h-undead-c29
-h-undead-3 2048 768 h-undead-bm,h-undead-bm3
-h-undead-30 2560 768 h-undead-c30,h-undead-c31
-h-undead-31 2560 768 h-undead-c32,h-undead-c33
-h-undead-32 2560 768 h-undead-c34,h-undead-c35
-h-undead-33 2560 768 h-undead-cr,h-undead-cr3
-h-undead-34 2560 768 h-undead-dr,h-undead-dr3
-h-undead-35 2560 768 h-undead-mo,h-undead-mo3
-h-undead-36 2560 768 h-undead-pr,h-undead-pr3
-h-undead-37 2560 768 h-undead-wz,h-undead-wz3
-h-undead-38 3072 768 h-undead-ba,h-undead-ba3
-h-undead-4 2048 768 h-undead-gn,h-undead-hu
-h-undead-5 2048 768 h-undead-hu3,h-undead-kn
-h-undead-6 2048 768 h-undead-kn3,h-undead-mg
-h-undead-7 2048 768 h-undead-nc,h-undead-nc3
-h-undead-8 2048 768 h-undead-nv,h-undead-rg
-h-undead-9 2048 768 h-undead-rg3,h-undead-sa
-h-vamp-0 1536 768 h-vamp-bs,h-vamp-bs3
-h-vamp-1 2048 768 h-vamp-mc,h-vamp-al
-h-vamp-10 2048 768 h-vamp-sa3,h-vamp-sm
-h-vamp-11 2048 768 h-vamp-sn,h-vamp-sn3
-h-vamp-12 2048 768 h-vamp-sw,h-vamp-th
-h-vamp-13 2560 768 h-vamp-ac,h-vamp-as
-h-vamp-14 2560 768 h-vamp-as3,h-vamp-bt
-h-vamp-15 2560 768 h-vamp-bt3,h-vamp-c1
-h-vamp-16 2560 768 h-vamp-c2,h-vamp-c3
-h-vamp-17 2560 768 h-vamp-c4,h-vamp-c5
-h-vamp-18 2560 768 h-vamp-c6,h-vamp-c7
-h-vamp-19 2560 768 h-vamp-c8,h-vamp-c9
-h-vamp-2 2048 768 h-vamp-al3,h-vamp-ar
-h-vamp-20 2560 768 h-vamp-c10,h-vamp-c11
-h-vamp-21 2560 768 h-vamp-c12,h-vamp-c13
-h-vamp-22 2560 768 h-vamp-c14,h-vamp-c15
-h-vamp-23 2560 768 h-vamp-c16,h-vamp-c17
-h-vamp-24 2560 768 h-vamp-c18,h-vamp-c19
-h-vamp-25 2560 768 h-vamp-c20,h-vamp-c21
-h-vamp-26 2560 768 h-vamp-c22,h-vamp-c23
-h-vamp-27 2560 768 h-vamp-c24,h-vamp-c25
-h-vamp-28 2560 768 h-vamp-c26,h-vamp-c27
-h-vamp-29 2560 768 h-vamp-c28,h-vamp-c29
-h-vamp-3 2048 768 h-vamp-bm,h-vamp-bm3
-h-vamp-30 2560 768 h-vamp-c30,h-vamp-c31
-h-vamp-31 2560 768 h-vamp-c32,h-vamp-c33
-h-vamp-32 2560 768 h-vamp-c34,h-vamp-c35
-h-vamp-33 2560 768 h-vamp-cr,h-vamp-cr3
-h-vamp-34 2560 768 h-vamp-dr,h-vamp-dr3
-h-vamp-35 2560 768 h-vamp-mo,h-vamp-mo3
-h-vamp-36 2560 768 h-vamp-pr,h-vamp-pr3
-h-vamp-37 2560 768 h-vamp-wz,h-vamp-wz3
-h-vamp-38 3072 768 h-vamp-ba,h-vamp-ba3
-h-vamp-4 2048 768 h-vamp-gn,h-vamp-hu
-h-vamp-5 2048 768 h-vamp-hu3,h-vamp-kn
-h-vamp-6 2048 768 h-vamp-kn3,h-vamp-mg
-h-vamp-7 2048 768 h-vamp-nc,h-vamp-nc3
-h-vamp-8 2048 768 h-vamp-nv,h-vamp-rg
-h-vamp-9 2048 768 h-vamp-rg3,h-vamp-sa
+h-demon-0 1536 768 h-demon-bs,h-demon-bs3,h-demon-mc
+h-demon-1 2048 768 h-demon-al,h-demon-al3,h-demon-ar
+h-demon-10 2560 768 h-demon-bt3,h-demon-cr,h-demon-cr3
+h-demon-11 2560 768 h-demon-dr,h-demon-dr3,h-demon-mo
+h-demon-12 2560 768 h-demon-mo3,h-demon-pr,h-demon-pr3
+h-demon-13 3072 768 h-demon-wz,h-demon-wz3,h-demon-ba
+h-demon-14 3072 768 h-demon-ba3
+h-demon-2 2048 768 h-demon-bm,h-demon-bm3,h-demon-gn
+h-demon-3 2048 768 h-demon-hu,h-demon-hu3,h-demon-kn
+h-demon-4 2048 768 h-demon-kn3,h-demon-mg,h-demon-nc
+h-demon-5 2048 768 h-demon-nc3,h-demon-nv,h-demon-rg
+h-demon-6 2048 768 h-demon-rg3,h-demon-sa,h-demon-sa3
+h-demon-7 2048 768 h-demon-sm,h-demon-sn,h-demon-sn3
+h-demon-8 2560 768 h-demon-sw,h-demon-th,h-demon-ac
+h-demon-9 2560 768 h-demon-as,h-demon-as3,h-demon-bt
+h-demon-c-0 2560 768 h-demon-c1,h-demon-c2,h-demon-c3,h-demon-c4
+h-demon-c-1 2560 768 h-demon-c5,h-demon-c6,h-demon-c7,h-demon-c8
+h-demon-c-10 2560 768 h-demon-c41,h-demon-c42,h-demon-c43,h-demon-c44
+h-demon-c-11 2560 768 h-demon-c45,h-demon-c46,h-demon-c47,h-demon-c48
+h-demon-c-12 2560 768 h-demon-c49,h-demon-c50,h-demon-c51,h-demon-c52
+h-demon-c-13 2560 768 h-demon-c53,h-demon-c54,h-demon-c55,h-demon-c56
+h-demon-c-14 2560 768 h-demon-c57,h-demon-c58,h-demon-c59,h-demon-c60
+h-demon-c-15 2560 768 h-demon-c61,h-demon-c62,h-demon-c63,h-demon-c64
+h-demon-c-16 2560 768 h-demon-c65,h-demon-c66,h-demon-c67,h-demon-c68
+h-demon-c-17 2560 768 h-demon-c69,h-demon-c70,h-demon-c71,h-demon-c72
+h-demon-c-18 2560 768 h-demon-c73,h-demon-c74,h-demon-c75,h-demon-c76
+h-demon-c-19 2560 768 h-demon-c77,h-demon-c78,h-demon-c79,h-demon-c80
+h-demon-c-2 2560 768 h-demon-c9,h-demon-c10,h-demon-c11,h-demon-c12
+h-demon-c-3 2560 768 h-demon-c13,h-demon-c14,h-demon-c15,h-demon-c16
+h-demon-c-4 2560 768 h-demon-c17,h-demon-c18,h-demon-c19,h-demon-c20
+h-demon-c-5 2560 768 h-demon-c21,h-demon-c22,h-demon-c23,h-demon-c24
+h-demon-c-6 2560 768 h-demon-c25,h-demon-c26,h-demon-c27,h-demon-c28
+h-demon-c-7 2560 768 h-demon-c29,h-demon-c30,h-demon-c31,h-demon-c32
+h-demon-c-8 2560 768 h-demon-c33,h-demon-c34,h-demon-c35,h-demon-c36
+h-demon-c-9 2560 768 h-demon-c37,h-demon-c38,h-demon-c39,h-demon-c40
+h-dwarf-0 1536 768 h-dwarf-bs,h-dwarf-bs3,h-dwarf-mc
+h-dwarf-1 2048 768 h-dwarf-al,h-dwarf-al3,h-dwarf-ar
+h-dwarf-10 2560 768 h-dwarf-bt3,h-dwarf-cr,h-dwarf-cr3
+h-dwarf-11 2560 768 h-dwarf-dr,h-dwarf-dr3,h-dwarf-mo
+h-dwarf-12 2560 768 h-dwarf-mo3,h-dwarf-pr,h-dwarf-pr3
+h-dwarf-13 3072 768 h-dwarf-wz,h-dwarf-wz3,h-dwarf-ba
+h-dwarf-14 3072 768 h-dwarf-ba3
+h-dwarf-2 2048 768 h-dwarf-bm,h-dwarf-bm3,h-dwarf-gn
+h-dwarf-3 2048 768 h-dwarf-hu,h-dwarf-hu3,h-dwarf-kn
+h-dwarf-4 2048 768 h-dwarf-kn3,h-dwarf-mg,h-dwarf-nc
+h-dwarf-5 2048 768 h-dwarf-nc3,h-dwarf-nv,h-dwarf-rg
+h-dwarf-6 2048 768 h-dwarf-rg3,h-dwarf-sa,h-dwarf-sa3
+h-dwarf-7 2048 768 h-dwarf-sm,h-dwarf-sn,h-dwarf-sn3
+h-dwarf-8 2560 768 h-dwarf-sw,h-dwarf-th,h-dwarf-ac
+h-dwarf-9 2560 768 h-dwarf-as,h-dwarf-as3,h-dwarf-bt
+h-dwarf-c-0 2560 768 h-dwarf-c1,h-dwarf-c2,h-dwarf-c3,h-dwarf-c4
+h-dwarf-c-1 2560 768 h-dwarf-c5,h-dwarf-c6,h-dwarf-c7,h-dwarf-c8
+h-dwarf-c-10 2560 768 h-dwarf-c41,h-dwarf-c42,h-dwarf-c43,h-dwarf-c44
+h-dwarf-c-11 2560 768 h-dwarf-c45,h-dwarf-c46,h-dwarf-c47,h-dwarf-c48
+h-dwarf-c-12 2560 768 h-dwarf-c49,h-dwarf-c50,h-dwarf-c51,h-dwarf-c52
+h-dwarf-c-13 2560 768 h-dwarf-c53,h-dwarf-c54,h-dwarf-c55,h-dwarf-c56
+h-dwarf-c-14 2560 768 h-dwarf-c57,h-dwarf-c58,h-dwarf-c59,h-dwarf-c60
+h-dwarf-c-15 2560 768 h-dwarf-c61,h-dwarf-c62,h-dwarf-c63,h-dwarf-c64
+h-dwarf-c-16 2560 768 h-dwarf-c65,h-dwarf-c66,h-dwarf-c67,h-dwarf-c68
+h-dwarf-c-17 2560 768 h-dwarf-c69,h-dwarf-c70,h-dwarf-c71,h-dwarf-c72
+h-dwarf-c-18 2560 768 h-dwarf-c73,h-dwarf-c74,h-dwarf-c75,h-dwarf-c76
+h-dwarf-c-19 2560 768 h-dwarf-c77,h-dwarf-c78,h-dwarf-c79,h-dwarf-c80
+h-dwarf-c-2 2560 768 h-dwarf-c9,h-dwarf-c10,h-dwarf-c11,h-dwarf-c12
+h-dwarf-c-3 2560 768 h-dwarf-c13,h-dwarf-c14,h-dwarf-c15,h-dwarf-c16
+h-dwarf-c-4 2560 768 h-dwarf-c17,h-dwarf-c18,h-dwarf-c19,h-dwarf-c20
+h-dwarf-c-5 2560 768 h-dwarf-c21,h-dwarf-c22,h-dwarf-c23,h-dwarf-c24
+h-dwarf-c-6 2560 768 h-dwarf-c25,h-dwarf-c26,h-dwarf-c27,h-dwarf-c28
+h-dwarf-c-7 2560 768 h-dwarf-c29,h-dwarf-c30,h-dwarf-c31,h-dwarf-c32
+h-dwarf-c-8 2560 768 h-dwarf-c33,h-dwarf-c34,h-dwarf-c35,h-dwarf-c36
+h-dwarf-c-9 2560 768 h-dwarf-c37,h-dwarf-c38,h-dwarf-c39,h-dwarf-c40
+h-ember-0 1536 768 h-ember-bs,h-ember-bs3,h-ember-mc
+h-ember-1 2048 768 h-ember-al,h-ember-al3,h-ember-ar
+h-ember-10 2560 768 h-ember-bt3,h-ember-cr,h-ember-cr3
+h-ember-11 2560 768 h-ember-dr,h-ember-dr3,h-ember-mo
+h-ember-12 2560 768 h-ember-mo3,h-ember-pr,h-ember-pr3
+h-ember-13 3072 768 h-ember-wz,h-ember-wz3,h-ember-ba
+h-ember-14 3072 768 h-ember-ba3
+h-ember-2 2048 768 h-ember-bm,h-ember-bm3,h-ember-gn
+h-ember-3 2048 768 h-ember-hu,h-ember-hu3,h-ember-kn
+h-ember-4 2048 768 h-ember-kn3,h-ember-mg,h-ember-nc
+h-ember-5 2048 768 h-ember-nc3,h-ember-nv,h-ember-rg
+h-ember-6 2048 768 h-ember-rg3,h-ember-sa,h-ember-sa3
+h-ember-7 2048 768 h-ember-sm,h-ember-sn,h-ember-sn3
+h-ember-8 2560 768 h-ember-sw,h-ember-th,h-ember-ac
+h-ember-9 2560 768 h-ember-as,h-ember-as3,h-ember-bt
+h-ember-c-0 2560 768 h-ember-c1,h-ember-c2,h-ember-c3,h-ember-c4
+h-ember-c-1 2560 768 h-ember-c5,h-ember-c6,h-ember-c7,h-ember-c8
+h-ember-c-10 2560 768 h-ember-c41,h-ember-c42,h-ember-c43,h-ember-c44
+h-ember-c-11 2560 768 h-ember-c45,h-ember-c46,h-ember-c47,h-ember-c48
+h-ember-c-12 2560 768 h-ember-c49,h-ember-c50,h-ember-c51,h-ember-c52
+h-ember-c-13 2560 768 h-ember-c53,h-ember-c54,h-ember-c55,h-ember-c56
+h-ember-c-14 2560 768 h-ember-c57,h-ember-c58,h-ember-c59,h-ember-c60
+h-ember-c-15 2560 768 h-ember-c61,h-ember-c62,h-ember-c63,h-ember-c64
+h-ember-c-16 2560 768 h-ember-c65,h-ember-c66,h-ember-c67,h-ember-c68
+h-ember-c-17 2560 768 h-ember-c69,h-ember-c70,h-ember-c71,h-ember-c72
+h-ember-c-18 2560 768 h-ember-c73,h-ember-c74,h-ember-c75,h-ember-c76
+h-ember-c-19 2560 768 h-ember-c77,h-ember-c78,h-ember-c79,h-ember-c80
+h-ember-c-2 2560 768 h-ember-c9,h-ember-c10,h-ember-c11,h-ember-c12
+h-ember-c-3 2560 768 h-ember-c13,h-ember-c14,h-ember-c15,h-ember-c16
+h-ember-c-4 2560 768 h-ember-c17,h-ember-c18,h-ember-c19,h-ember-c20
+h-ember-c-5 2560 768 h-ember-c21,h-ember-c22,h-ember-c23,h-ember-c24
+h-ember-c-6 2560 768 h-ember-c25,h-ember-c26,h-ember-c27,h-ember-c28
+h-ember-c-7 2560 768 h-ember-c29,h-ember-c30,h-ember-c31,h-ember-c32
+h-ember-c-8 2560 768 h-ember-c33,h-ember-c34,h-ember-c35,h-ember-c36
+h-ember-c-9 2560 768 h-ember-c37,h-ember-c38,h-ember-c39,h-ember-c40
+h-fin-0 1536 768 h-fin-bs,h-fin-bs3,h-fin-mc
+h-fin-1 2048 768 h-fin-al,h-fin-al3,h-fin-ar
+h-fin-10 2560 768 h-fin-bt3,h-fin-cr,h-fin-cr3
+h-fin-11 2560 768 h-fin-dr,h-fin-dr3,h-fin-mo
+h-fin-12 2560 768 h-fin-mo3,h-fin-pr,h-fin-pr3
+h-fin-13 3072 768 h-fin-wz,h-fin-wz3,h-fin-ba
+h-fin-14 3072 768 h-fin-ba3
+h-fin-2 2048 768 h-fin-bm,h-fin-bm3,h-fin-gn
+h-fin-3 2048 768 h-fin-hu,h-fin-hu3,h-fin-kn
+h-fin-4 2048 768 h-fin-kn3,h-fin-mg,h-fin-nc
+h-fin-5 2048 768 h-fin-nc3,h-fin-nv,h-fin-rg
+h-fin-6 2048 768 h-fin-rg3,h-fin-sa,h-fin-sa3
+h-fin-7 2048 768 h-fin-sm,h-fin-sn,h-fin-sn3
+h-fin-8 2560 768 h-fin-sw,h-fin-th,h-fin-ac
+h-fin-9 2560 768 h-fin-as,h-fin-as3,h-fin-bt
+h-fin-c-0 2560 768 h-fin-c1,h-fin-c2,h-fin-c3,h-fin-c4
+h-fin-c-1 2560 768 h-fin-c5,h-fin-c6,h-fin-c7,h-fin-c8
+h-fin-c-10 2560 768 h-fin-c41,h-fin-c42,h-fin-c43,h-fin-c44
+h-fin-c-11 2560 768 h-fin-c45,h-fin-c46,h-fin-c47,h-fin-c48
+h-fin-c-12 2560 768 h-fin-c49,h-fin-c50,h-fin-c51,h-fin-c52
+h-fin-c-13 2560 768 h-fin-c53,h-fin-c54,h-fin-c55,h-fin-c56
+h-fin-c-14 2560 768 h-fin-c57,h-fin-c58,h-fin-c59,h-fin-c60
+h-fin-c-15 2560 768 h-fin-c61,h-fin-c62,h-fin-c63,h-fin-c64
+h-fin-c-16 2560 768 h-fin-c65,h-fin-c66,h-fin-c67,h-fin-c68
+h-fin-c-17 2560 768 h-fin-c69,h-fin-c70,h-fin-c71,h-fin-c72
+h-fin-c-18 2560 768 h-fin-c73,h-fin-c74,h-fin-c75,h-fin-c76
+h-fin-c-19 2560 768 h-fin-c77,h-fin-c78,h-fin-c79,h-fin-c80
+h-fin-c-2 2560 768 h-fin-c9,h-fin-c10,h-fin-c11,h-fin-c12
+h-fin-c-3 2560 768 h-fin-c13,h-fin-c14,h-fin-c15,h-fin-c16
+h-fin-c-4 2560 768 h-fin-c17,h-fin-c18,h-fin-c19,h-fin-c20
+h-fin-c-5 2560 768 h-fin-c21,h-fin-c22,h-fin-c23,h-fin-c24
+h-fin-c-6 2560 768 h-fin-c25,h-fin-c26,h-fin-c27,h-fin-c28
+h-fin-c-7 2560 768 h-fin-c29,h-fin-c30,h-fin-c31,h-fin-c32
+h-fin-c-8 2560 768 h-fin-c33,h-fin-c34,h-fin-c35,h-fin-c36
+h-fin-c-9 2560 768 h-fin-c37,h-fin-c38,h-fin-c39,h-fin-c40
+h-horn-0 1536 768 h-horn-bs,h-horn-bs3,h-horn-mc
+h-horn-1 2048 768 h-horn-al,h-horn-al3,h-horn-ar
+h-horn-10 2560 768 h-horn-bt3,h-horn-cr,h-horn-cr3
+h-horn-11 2560 768 h-horn-dr,h-horn-dr3,h-horn-mo
+h-horn-12 2560 768 h-horn-mo3,h-horn-pr,h-horn-pr3
+h-horn-13 3072 768 h-horn-wz,h-horn-wz3,h-horn-ba
+h-horn-14 3072 768 h-horn-ba3
+h-horn-2 2048 768 h-horn-bm,h-horn-bm3,h-horn-gn
+h-horn-3 2048 768 h-horn-hu,h-horn-hu3,h-horn-kn
+h-horn-4 2048 768 h-horn-kn3,h-horn-mg,h-horn-nc
+h-horn-5 2048 768 h-horn-nc3,h-horn-nv,h-horn-rg
+h-horn-6 2048 768 h-horn-rg3,h-horn-sa,h-horn-sa3
+h-horn-7 2048 768 h-horn-sm,h-horn-sn,h-horn-sn3
+h-horn-8 2560 768 h-horn-sw,h-horn-th,h-horn-ac
+h-horn-9 2560 768 h-horn-as,h-horn-as3,h-horn-bt
+h-horn-c-0 2560 768 h-horn-c1,h-horn-c2,h-horn-c3,h-horn-c4
+h-horn-c-1 2560 768 h-horn-c5,h-horn-c6,h-horn-c7,h-horn-c8
+h-horn-c-10 2560 768 h-horn-c41,h-horn-c42,h-horn-c43,h-horn-c44
+h-horn-c-11 2560 768 h-horn-c45,h-horn-c46,h-horn-c47,h-horn-c48
+h-horn-c-12 2560 768 h-horn-c49,h-horn-c50,h-horn-c51,h-horn-c52
+h-horn-c-13 2560 768 h-horn-c53,h-horn-c54,h-horn-c55,h-horn-c56
+h-horn-c-14 2560 768 h-horn-c57,h-horn-c58,h-horn-c59,h-horn-c60
+h-horn-c-15 2560 768 h-horn-c61,h-horn-c62,h-horn-c63,h-horn-c64
+h-horn-c-16 2560 768 h-horn-c65,h-horn-c66,h-horn-c67,h-horn-c68
+h-horn-c-17 2560 768 h-horn-c69,h-horn-c70,h-horn-c71,h-horn-c72
+h-horn-c-18 2560 768 h-horn-c73,h-horn-c74,h-horn-c75,h-horn-c76
+h-horn-c-19 2560 768 h-horn-c77,h-horn-c78,h-horn-c79,h-horn-c80
+h-horn-c-2 2560 768 h-horn-c9,h-horn-c10,h-horn-c11,h-horn-c12
+h-horn-c-3 2560 768 h-horn-c13,h-horn-c14,h-horn-c15,h-horn-c16
+h-horn-c-4 2560 768 h-horn-c17,h-horn-c18,h-horn-c19,h-horn-c20
+h-horn-c-5 2560 768 h-horn-c21,h-horn-c22,h-horn-c23,h-horn-c24
+h-horn-c-6 2560 768 h-horn-c25,h-horn-c26,h-horn-c27,h-horn-c28
+h-horn-c-7 2560 768 h-horn-c29,h-horn-c30,h-horn-c31,h-horn-c32
+h-horn-c-8 2560 768 h-horn-c33,h-horn-c34,h-horn-c35,h-horn-c36
+h-horn-c-9 2560 768 h-horn-c37,h-horn-c38,h-horn-c39,h-horn-c40
+h-moss-0 1536 768 h-moss-bs,h-moss-bs3,h-moss-mc
+h-moss-1 2048 768 h-moss-al,h-moss-al3,h-moss-ar
+h-moss-10 2560 768 h-moss-bt3,h-moss-cr,h-moss-cr3
+h-moss-11 2560 768 h-moss-dr,h-moss-dr3,h-moss-mo
+h-moss-12 2560 768 h-moss-mo3,h-moss-pr,h-moss-pr3
+h-moss-13 3072 768 h-moss-wz,h-moss-wz3,h-moss-ba
+h-moss-14 3072 768 h-moss-ba3
+h-moss-2 2048 768 h-moss-bm,h-moss-bm3,h-moss-gn
+h-moss-3 2048 768 h-moss-hu,h-moss-hu3,h-moss-kn
+h-moss-4 2048 768 h-moss-kn3,h-moss-mg,h-moss-nc
+h-moss-5 2048 768 h-moss-nc3,h-moss-nv,h-moss-rg
+h-moss-6 2048 768 h-moss-rg3,h-moss-sa,h-moss-sa3
+h-moss-7 2048 768 h-moss-sm,h-moss-sn,h-moss-sn3
+h-moss-8 2560 768 h-moss-sw,h-moss-th,h-moss-ac
+h-moss-9 2560 768 h-moss-as,h-moss-as3,h-moss-bt
+h-moss-c-0 2560 768 h-moss-c1,h-moss-c2,h-moss-c3,h-moss-c4
+h-moss-c-1 2560 768 h-moss-c5,h-moss-c6,h-moss-c7,h-moss-c8
+h-moss-c-10 2560 768 h-moss-c41,h-moss-c42,h-moss-c43,h-moss-c44
+h-moss-c-11 2560 768 h-moss-c45,h-moss-c46,h-moss-c47,h-moss-c48
+h-moss-c-12 2560 768 h-moss-c49,h-moss-c50,h-moss-c51,h-moss-c52
+h-moss-c-13 2560 768 h-moss-c53,h-moss-c54,h-moss-c55,h-moss-c56
+h-moss-c-14 2560 768 h-moss-c57,h-moss-c58,h-moss-c59,h-moss-c60
+h-moss-c-15 2560 768 h-moss-c61,h-moss-c62,h-moss-c63,h-moss-c64
+h-moss-c-16 2560 768 h-moss-c65,h-moss-c66,h-moss-c67,h-moss-c68
+h-moss-c-17 2560 768 h-moss-c69,h-moss-c70,h-moss-c71,h-moss-c72
+h-moss-c-18 2560 768 h-moss-c73,h-moss-c74,h-moss-c75,h-moss-c76
+h-moss-c-19 2560 768 h-moss-c77,h-moss-c78,h-moss-c79,h-moss-c80
+h-moss-c-2 2560 768 h-moss-c9,h-moss-c10,h-moss-c11,h-moss-c12
+h-moss-c-3 2560 768 h-moss-c13,h-moss-c14,h-moss-c15,h-moss-c16
+h-moss-c-4 2560 768 h-moss-c17,h-moss-c18,h-moss-c19,h-moss-c20
+h-moss-c-5 2560 768 h-moss-c21,h-moss-c22,h-moss-c23,h-moss-c24
+h-moss-c-6 2560 768 h-moss-c25,h-moss-c26,h-moss-c27,h-moss-c28
+h-moss-c-7 2560 768 h-moss-c29,h-moss-c30,h-moss-c31,h-moss-c32
+h-moss-c-8 2560 768 h-moss-c33,h-moss-c34,h-moss-c35,h-moss-c36
+h-moss-c-9 2560 768 h-moss-c37,h-moss-c38,h-moss-c39,h-moss-c40
+h-salt-0 1536 768 h-salt-bs,h-salt-bs3,h-salt-mc
+h-salt-1 2048 768 h-salt-al,h-salt-al3,h-salt-ar
+h-salt-10 2560 768 h-salt-bt3,h-salt-cr,h-salt-cr3
+h-salt-11 2560 768 h-salt-dr,h-salt-dr3,h-salt-mo
+h-salt-12 2560 768 h-salt-mo3,h-salt-pr,h-salt-pr3
+h-salt-13 3072 768 h-salt-wz,h-salt-wz3,h-salt-ba
+h-salt-14 3072 768 h-salt-ba3
+h-salt-2 2048 768 h-salt-bm,h-salt-bm3,h-salt-gn
+h-salt-3 2048 768 h-salt-hu,h-salt-hu3,h-salt-kn
+h-salt-4 2048 768 h-salt-kn3,h-salt-mg,h-salt-nc
+h-salt-5 2048 768 h-salt-nc3,h-salt-nv,h-salt-rg
+h-salt-6 2048 768 h-salt-rg3,h-salt-sa,h-salt-sa3
+h-salt-7 2048 768 h-salt-sm,h-salt-sn,h-salt-sn3
+h-salt-8 2560 768 h-salt-sw,h-salt-th,h-salt-ac
+h-salt-9 2560 768 h-salt-as,h-salt-as3,h-salt-bt
+h-salt-c-0 2560 768 h-salt-c1,h-salt-c2,h-salt-c3,h-salt-c4
+h-salt-c-1 2560 768 h-salt-c5,h-salt-c6,h-salt-c7,h-salt-c8
+h-salt-c-10 2560 768 h-salt-c41,h-salt-c42,h-salt-c43,h-salt-c44
+h-salt-c-11 2560 768 h-salt-c45,h-salt-c46,h-salt-c47,h-salt-c48
+h-salt-c-12 2560 768 h-salt-c49,h-salt-c50,h-salt-c51,h-salt-c52
+h-salt-c-13 2560 768 h-salt-c53,h-salt-c54,h-salt-c55,h-salt-c56
+h-salt-c-14 2560 768 h-salt-c57,h-salt-c58,h-salt-c59,h-salt-c60
+h-salt-c-15 2560 768 h-salt-c61,h-salt-c62,h-salt-c63,h-salt-c64
+h-salt-c-16 2560 768 h-salt-c65,h-salt-c66,h-salt-c67,h-salt-c68
+h-salt-c-17 2560 768 h-salt-c69,h-salt-c70,h-salt-c71,h-salt-c72
+h-salt-c-18 2560 768 h-salt-c73,h-salt-c74,h-salt-c75,h-salt-c76
+h-salt-c-19 2560 768 h-salt-c77,h-salt-c78,h-salt-c79,h-salt-c80
+h-salt-c-2 2560 768 h-salt-c9,h-salt-c10,h-salt-c11,h-salt-c12
+h-salt-c-3 2560 768 h-salt-c13,h-salt-c14,h-salt-c15,h-salt-c16
+h-salt-c-4 2560 768 h-salt-c17,h-salt-c18,h-salt-c19,h-salt-c20
+h-salt-c-5 2560 768 h-salt-c21,h-salt-c22,h-salt-c23,h-salt-c24
+h-salt-c-6 2560 768 h-salt-c25,h-salt-c26,h-salt-c27,h-salt-c28
+h-salt-c-7 2560 768 h-salt-c29,h-salt-c30,h-salt-c31,h-salt-c32
+h-salt-c-8 2560 768 h-salt-c33,h-salt-c34,h-salt-c35,h-salt-c36
+h-salt-c-9 2560 768 h-salt-c37,h-salt-c38,h-salt-c39,h-salt-c40
+h-tail-0 1536 768 h-tail-bs,h-tail-bs3,h-tail-mc
+h-tail-1 2048 768 h-tail-al,h-tail-al3,h-tail-ar
+h-tail-10 2560 768 h-tail-bt3,h-tail-cr,h-tail-cr3
+h-tail-11 2560 768 h-tail-dr,h-tail-dr3,h-tail-mo
+h-tail-12 2560 768 h-tail-mo3,h-tail-pr,h-tail-pr3
+h-tail-13 3072 768 h-tail-wz,h-tail-wz3,h-tail-ba
+h-tail-14 3072 768 h-tail-ba3
+h-tail-2 2048 768 h-tail-bm,h-tail-bm3,h-tail-gn
+h-tail-3 2048 768 h-tail-hu,h-tail-hu3,h-tail-kn
+h-tail-4 2048 768 h-tail-kn3,h-tail-mg,h-tail-nc
+h-tail-5 2048 768 h-tail-nc3,h-tail-nv,h-tail-rg
+h-tail-6 2048 768 h-tail-rg3,h-tail-sa,h-tail-sa3
+h-tail-7 2048 768 h-tail-sm,h-tail-sn,h-tail-sn3
+h-tail-8 2560 768 h-tail-sw,h-tail-th,h-tail-ac
+h-tail-9 2560 768 h-tail-as,h-tail-as3,h-tail-bt
+h-tail-c-0 2560 768 h-tail-c1,h-tail-c2,h-tail-c3,h-tail-c4
+h-tail-c-1 2560 768 h-tail-c5,h-tail-c6,h-tail-c7,h-tail-c8
+h-tail-c-10 2560 768 h-tail-c41,h-tail-c42,h-tail-c43,h-tail-c44
+h-tail-c-11 2560 768 h-tail-c45,h-tail-c46,h-tail-c47,h-tail-c48
+h-tail-c-12 2560 768 h-tail-c49,h-tail-c50,h-tail-c51,h-tail-c52
+h-tail-c-13 2560 768 h-tail-c53,h-tail-c54,h-tail-c55,h-tail-c56
+h-tail-c-14 2560 768 h-tail-c57,h-tail-c58,h-tail-c59,h-tail-c60
+h-tail-c-15 2560 768 h-tail-c61,h-tail-c62,h-tail-c63,h-tail-c64
+h-tail-c-16 2560 768 h-tail-c65,h-tail-c66,h-tail-c67,h-tail-c68
+h-tail-c-17 2560 768 h-tail-c69,h-tail-c70,h-tail-c71,h-tail-c72
+h-tail-c-18 2560 768 h-tail-c73,h-tail-c74,h-tail-c75,h-tail-c76
+h-tail-c-19 2560 768 h-tail-c77,h-tail-c78,h-tail-c79,h-tail-c80
+h-tail-c-2 2560 768 h-tail-c9,h-tail-c10,h-tail-c11,h-tail-c12
+h-tail-c-3 2560 768 h-tail-c13,h-tail-c14,h-tail-c15,h-tail-c16
+h-tail-c-4 2560 768 h-tail-c17,h-tail-c18,h-tail-c19,h-tail-c20
+h-tail-c-5 2560 768 h-tail-c21,h-tail-c22,h-tail-c23,h-tail-c24
+h-tail-c-6 2560 768 h-tail-c25,h-tail-c26,h-tail-c27,h-tail-c28
+h-tail-c-7 2560 768 h-tail-c29,h-tail-c30,h-tail-c31,h-tail-c32
+h-tail-c-8 2560 768 h-tail-c33,h-tail-c34,h-tail-c35,h-tail-c36
+h-tail-c-9 2560 768 h-tail-c37,h-tail-c38,h-tail-c39,h-tail-c40
+h-undead-0 1536 768 h-undead-bs,h-undead-bs3,h-undead-mc
+h-undead-1 2048 768 h-undead-al,h-undead-al3,h-undead-ar
+h-undead-10 2560 768 h-undead-bt3,h-undead-cr,h-undead-cr3
+h-undead-11 2560 768 h-undead-dr,h-undead-dr3,h-undead-mo
+h-undead-12 2560 768 h-undead-mo3,h-undead-pr,h-undead-pr3
+h-undead-13 3072 768 h-undead-wz,h-undead-wz3,h-undead-ba
+h-undead-14 3072 768 h-undead-ba3
+h-undead-2 2048 768 h-undead-bm,h-undead-bm3,h-undead-gn
+h-undead-3 2048 768 h-undead-hu,h-undead-hu3,h-undead-kn
+h-undead-4 2048 768 h-undead-kn3,h-undead-mg,h-undead-nc
+h-undead-5 2048 768 h-undead-nc3,h-undead-nv,h-undead-rg
+h-undead-6 2048 768 h-undead-rg3,h-undead-sa,h-undead-sa3
+h-undead-7 2048 768 h-undead-sm,h-undead-sn,h-undead-sn3
+h-undead-8 2560 768 h-undead-sw,h-undead-th,h-undead-ac
+h-undead-9 2560 768 h-undead-as,h-undead-as3,h-undead-bt
+h-undead-c-0 2560 768 h-undead-c1,h-undead-c2,h-undead-c3,h-undead-c4
+h-undead-c-1 2560 768 h-undead-c5,h-undead-c6,h-undead-c7,h-undead-c8
+h-undead-c-10 2560 768 h-undead-c41,h-undead-c42,h-undead-c43,h-undead-c44
+h-undead-c-11 2560 768 h-undead-c45,h-undead-c46,h-undead-c47,h-undead-c48
+h-undead-c-12 2560 768 h-undead-c49,h-undead-c50,h-undead-c51,h-undead-c52
+h-undead-c-13 2560 768 h-undead-c53,h-undead-c54,h-undead-c55,h-undead-c56
+h-undead-c-14 2560 768 h-undead-c57,h-undead-c58,h-undead-c59,h-undead-c60
+h-undead-c-15 2560 768 h-undead-c61,h-undead-c62,h-undead-c63,h-undead-c64
+h-undead-c-16 2560 768 h-undead-c65,h-undead-c66,h-undead-c67,h-undead-c68
+h-undead-c-17 2560 768 h-undead-c69,h-undead-c70,h-undead-c71,h-undead-c72
+h-undead-c-18 2560 768 h-undead-c73,h-undead-c74,h-undead-c75,h-undead-c76
+h-undead-c-19 2560 768 h-undead-c77,h-undead-c78,h-undead-c79,h-undead-c80
+h-undead-c-2 2560 768 h-undead-c9,h-undead-c10,h-undead-c11,h-undead-c12
+h-undead-c-3 2560 768 h-undead-c13,h-undead-c14,h-undead-c15,h-undead-c16
+h-undead-c-4 2560 768 h-undead-c17,h-undead-c18,h-undead-c19,h-undead-c20
+h-undead-c-5 2560 768 h-undead-c21,h-undead-c22,h-undead-c23,h-undead-c24
+h-undead-c-6 2560 768 h-undead-c25,h-undead-c26,h-undead-c27,h-undead-c28
+h-undead-c-7 2560 768 h-undead-c29,h-undead-c30,h-undead-c31,h-undead-c32
+h-undead-c-8 2560 768 h-undead-c33,h-undead-c34,h-undead-c35,h-undead-c36
+h-undead-c-9 2560 768 h-undead-c37,h-undead-c38,h-undead-c39,h-undead-c40
+h-vamp-0 1536 768 h-vamp-bs,h-vamp-bs3,h-vamp-mc
+h-vamp-1 2048 768 h-vamp-al,h-vamp-al3,h-vamp-ar
+h-vamp-10 2560 768 h-vamp-bt3,h-vamp-cr,h-vamp-cr3
+h-vamp-11 2560 768 h-vamp-dr,h-vamp-dr3,h-vamp-mo
+h-vamp-12 2560 768 h-vamp-mo3,h-vamp-pr,h-vamp-pr3
+h-vamp-13 3072 768 h-vamp-wz,h-vamp-wz3,h-vamp-ba
+h-vamp-14 3072 768 h-vamp-ba3
+h-vamp-2 2048 768 h-vamp-bm,h-vamp-bm3,h-vamp-gn
+h-vamp-3 2048 768 h-vamp-hu,h-vamp-hu3,h-vamp-kn
+h-vamp-4 2048 768 h-vamp-kn3,h-vamp-mg,h-vamp-nc
+h-vamp-5 2048 768 h-vamp-nc3,h-vamp-nv,h-vamp-rg
+h-vamp-6 2048 768 h-vamp-rg3,h-vamp-sa,h-vamp-sa3
+h-vamp-7 2048 768 h-vamp-sm,h-vamp-sn,h-vamp-sn3
+h-vamp-8 2560 768 h-vamp-sw,h-vamp-th,h-vamp-ac
+h-vamp-9 2560 768 h-vamp-as,h-vamp-as3,h-vamp-bt
+h-vamp-c-0 2560 768 h-vamp-c1,h-vamp-c2,h-vamp-c3,h-vamp-c4
+h-vamp-c-1 2560 768 h-vamp-c5,h-vamp-c6,h-vamp-c7,h-vamp-c8
+h-vamp-c-10 2560 768 h-vamp-c41,h-vamp-c42,h-vamp-c43,h-vamp-c44
+h-vamp-c-11 2560 768 h-vamp-c45,h-vamp-c46,h-vamp-c47,h-vamp-c48
+h-vamp-c-12 2560 768 h-vamp-c49,h-vamp-c50,h-vamp-c51,h-vamp-c52
+h-vamp-c-13 2560 768 h-vamp-c53,h-vamp-c54,h-vamp-c55,h-vamp-c56
+h-vamp-c-14 2560 768 h-vamp-c57,h-vamp-c58,h-vamp-c59,h-vamp-c60
+h-vamp-c-15 2560 768 h-vamp-c61,h-vamp-c62,h-vamp-c63,h-vamp-c64
+h-vamp-c-16 2560 768 h-vamp-c65,h-vamp-c66,h-vamp-c67,h-vamp-c68
+h-vamp-c-17 2560 768 h-vamp-c69,h-vamp-c70,h-vamp-c71,h-vamp-c72
+h-vamp-c-18 2560 768 h-vamp-c73,h-vamp-c74,h-vamp-c75,h-vamp-c76
+h-vamp-c-19 2560 768 h-vamp-c77,h-vamp-c78,h-vamp-c79,h-vamp-c80
+h-vamp-c-2 2560 768 h-vamp-c9,h-vamp-c10,h-vamp-c11,h-vamp-c12
+h-vamp-c-3 2560 768 h-vamp-c13,h-vamp-c14,h-vamp-c15,h-vamp-c16
+h-vamp-c-4 2560 768 h-vamp-c17,h-vamp-c18,h-vamp-c19,h-vamp-c20
+h-vamp-c-5 2560 768 h-vamp-c21,h-vamp-c22,h-vamp-c23,h-vamp-c24
+h-vamp-c-6 2560 768 h-vamp-c25,h-vamp-c26,h-vamp-c27,h-vamp-c28
+h-vamp-c-7 2560 768 h-vamp-c29,h-vamp-c30,h-vamp-c31,h-vamp-c32
+h-vamp-c-8 2560 768 h-vamp-c33,h-vamp-c34,h-vamp-c35,h-vamp-c36
+h-vamp-c-9 2560 768 h-vamp-c37,h-vamp-c38,h-vamp-c39,h-vamp-c40
 mob 1792 2016 mob
 s-0 400 160 s-bamboo,s-beach,s-bridge,s-camp
 s-1 400 160 s-canal,s-castle,s-cave,s-city
@@ -1614,8 +1584,31 @@ t-28 3968 432 t-56-0,t-56-1,t-56-2,t-57-0,t-57-1,t-57-2
 t-29 3968 432 t-58-0,t-58-1,t-58-2,t-59-0,t-59-1,t-59-2
 t-3 3968 432 t-6-0,t-6-1,t-6-2,t-7-0,t-7-1,t-7-2
 t-30 3968 432 t-60-0,t-60-1,t-60-2,t-61-0,t-61-1,t-61-2
+t-31 3968 432 t-62-0,t-62-1,t-62-2,t-63-0,t-63-1,t-63-2
+t-32 3968 432 t-64-0,t-64-1,t-64-2,t-65-0,t-65-1,t-65-2
+t-33 3968 432 t-66-0,t-66-1,t-66-2,t-67-0,t-67-1,t-67-2
+t-34 3968 432 t-68-0,t-68-1,t-68-2,t-69-0,t-69-1,t-69-2
+t-35 3968 432 t-70-0,t-70-1,t-70-2,t-71-0,t-71-1,t-71-2
+t-36 3968 432 t-72-0,t-72-1,t-72-2,t-73-0,t-73-1,t-73-2
+t-37 3968 432 t-74-0,t-74-1,t-74-2,t-75-0,t-75-1,t-75-2
+t-38 3968 432 t-76-0,t-76-1,t-76-2,t-77-0,t-77-1,t-77-2
+t-39 3968 432 t-78-0,t-78-1,t-78-2,t-79-0,t-79-1,t-79-2
 t-4 3968 432 t-8-0,t-8-1,t-8-2,t-9-0,t-9-1,t-9-2
+t-40 3968 432 t-80-0,t-80-1,t-80-2,t-81-0,t-81-1,t-81-2
+t-41 3968 432 t-82-0,t-82-1,t-82-2,t-83-0,t-83-1,t-83-2
+t-42 3968 432 t-84-0,t-84-1,t-84-2,t-85-0,t-85-1,t-85-2
+t-43 3968 432 t-86-0,t-86-1,t-86-2,t-87-0,t-87-1,t-87-2
+t-44 3968 432 t-88-0,t-88-1,t-88-2,t-89-0,t-89-1,t-89-2
+t-45 3968 432 t-90-0,t-90-1,t-90-2,t-91-0,t-91-1,t-91-2
+t-46 3968 432 t-92-0,t-92-1,t-92-2,t-93-0,t-93-1,t-93-2
+t-47 3968 432 t-94-0,t-94-1,t-94-2,t-95-0,t-95-1,t-95-2
+t-48 3968 432 t-96-0,t-96-1,t-96-2,t-97-0,t-97-1,t-97-2
+t-49 3968 432 t-98-0,t-98-1,t-98-2,t-99-0,t-99-1,t-99-2
 t-5 3968 432 t-10-0,t-10-1,t-10-2,t-11-0,t-11-1,t-11-2
+t-50 3968 432 t-100-0,t-100-1,t-100-2,t-101-0,t-101-1,t-101-2
+t-51 3968 432 t-102-0,t-102-1,t-102-2,t-103-0,t-103-1,t-103-2
+t-52 3968 432 t-104-0,t-104-1,t-104-2,t-105-0,t-105-1,t-105-2
+t-53 3968 432 t-106-0,t-106-1,t-106-2
 t-6 3968 432 t-12-0,t-12-1,t-12-2,t-13-0,t-13-1,t-13-2
 t-7 3968 432 t-14-0,t-14-1,t-14-2,t-15-0,t-15-1,t-15-2
 t-8 3968 432 t-16-0,t-16-1,t-16-2,t-17-0,t-17-1,t-17-2
@@ -1628,12 +1621,19 @@ w-12 1280 512 w-89,w-90,w-91,w-92,w-93,w-94
 w-13 1280 512 w-97,w-98,w-99,w-100,w-101,w-102
 w-14 1280 512 w-103,w-104,w-105,w-106,w-107,w-108
 w-15 1280 512 w-109,w-110,w-111,w-112,w-114,w-115
-w-16 1792 512 w-116,w-117,w-121,w-122,w-14,w-15
-w-17 1792 512 w-16,w-34,w-35,w-36,w-37,w-38
-w-18 1792 512 w-39,w-48,w-54,w-55,w-56,w-65
-w-19 1792 512 w-70,w-71,w-72,w-95,w-96,w-113
+w-16 1280 512 w-116,w-117,w-121,w-122,w-123,w-124
+w-17 1280 512 w-127,w-128,w-130,w-131,w-132,w-133
+w-18 1280 512 w-135,w-136,w-137,w-138,w-139,w-141
+w-19 1280 512 w-142,w-143,w-144,w-145,w-146,w-147
 w-2 1280 512 w-12,w-13,w-17,w-18,w-19,w-20
-w-20 1792 512 w-118,w-119,w-120
+w-20 1280 512 w-148,w-149,w-150,w-151,w-152,w-153
+w-21 1280 512 w-154,w-155,w-156,w-158,w-159,w-160
+w-22 1792 512 w-161,w-163,w-164,w-166,w-167,w-14
+w-23 1792 512 w-15,w-16,w-34,w-35,w-36,w-37
+w-24 1792 512 w-38,w-39,w-48,w-54,w-55,w-56
+w-25 1792 512 w-65,w-70,w-71,w-72,w-95,w-96
+w-26 1792 512 w-113,w-118,w-119,w-120,w-125,w-126
+w-27 1792 512 w-129,w-134,w-140,w-157,w-162,w-165
 w-3 1280 512 w-21,w-22,w-23,w-24,w-25,w-26
 w-4 1280 512 w-27,w-28,w-29,w-30,w-31,w-32
 w-5 1280 512 w-33,w-40,w-41,w-42,w-43,w-44
@@ -1652,12 +1652,12 @@ const px=(f,x,y,w,h,c='')=>`<image class="${c}" href="${IMG}${f}.webp" x="${-x}"
 const shadow=(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.18}" fill="#1a102638"/>`;
 /* ---------- 人物 ----------
    一個人由好幾張圖疊起來：背飾 → 身體 → 盾牌 → 武器 → 頭飾，每張圖的格子對得上，所以可以自由搭配。
-   look 是一個數字：長相（0～59，種族×6＋外型）＋ 60×時裝，再加上武器、頭飾、背飾、盾牌的編號（從 1 開始，0 是沒有指定）。
+   look 是一個數字：長相（0～59，種族×6＋外型）＋ 60×時裝（留到 200 套），再加上武器、頭飾、背飾、盾牌的編號（從 1 開始，0 是沒有指定）。
    網路上傳的也是這個數字，所以朋友看得到一樣的搭配。 */
-const COSX=35,LK0=LB*(COSX+1),LKX=LK0*128*128*32*16-1,LNO=127;
-const lkBase=l=>Math.floor(l%LK0),lkP=l=>({b:l%LK0,w:Math.floor(l/LK0)%128,t:Math.floor(l/LK0/128)%128,k:Math.floor(l/LK0/16384)%32,s:Math.floor(l/LK0/524288)%16});
-const lkMk=(b,p)=>b%LK0+LK0*((p.w||0)+128*((p.t||0)+128*((p.k||0)+32*(p.s||0))));
-const cleanLk=v=>{const l=Math.round(typeof v==='number'&&Number.isFinite(v)?clamp(v,0,LKX):0),p=lkP(l);if(p.w>LW.length||p.t>LT.length&&p.t!==LNO||p.k>LBK.length||p.s>LS.length)return p.b;return l};
+const COSX=80,LK0=LB*201,LKX=LK0*256*256*32*16-1,LNO=255;
+const lkBase=l=>Math.floor(l%LK0),lkP=l=>({b:l%LK0,w:Math.floor(l/LK0)%256,t:Math.floor(l/LK0/256)%256,k:Math.floor(l/LK0/65536)%32,s:Math.floor(l/LK0/2097152)%16});
+const lkMk=(b,p)=>b%LK0+LK0*((p.w||0)+256*((p.t||0)+256*((p.k||0)+32*(p.s||0))));
+const cleanLk=v=>{const l=Math.round(typeof v==='number'&&Number.isFinite(v)?clamp(v,0,LKX):0),p=lkP(l);if(p.b>=LB*(COSX+1))return p.b%LB;if(p.w>LW.length||p.t>LT.length&&p.t!==LNO||p.k>LBK.length||p.s>LS.length)return p.b;return l};
 const ACT6=['slash','thrust','shoot','cast','punch','strum'],SHA=['slash','thrust','cast','punch'],JHATS=['hu','ba','mc'];
 const actsOf=(job,cos)=>(cos?'slash shoot cast':JACT[job]||'slash').split(' ');
 const hFile=(job,look)=>{const b=look%LK0,c=Math.floor(b/LB);return `h-${RK[Math.floor(b%LB/6)]}-${c?'c'+c:job}`};
@@ -2007,7 +2007,7 @@ const facN=k=>FAC[k].n;
 const facsOf=t=>Object.keys(FAC).filter(k=>!(FAC[k].hide&&FAC[k].hide())).filter(k=>!FAC[k].at||FAC[k].at.split(' ').includes(t));
 const pay=z=>{const h=H();if(h.z<z)return false;h.z-=z;return true};
 const back=(l='回到街上')=>btn(l,()=>{PLAY=null;SUB='';MSG=[];render();scrollTo(0,0)},{c:'ghost'});
-function vFac(k){const f=FAC[k],t=TOWN[G.at]||MAP[G.at];return vTitle(facN(k),f.t||t.n,f.bio||t.bio,KEEP[k]?`<div class="mrow npc">${hero(...KEEP[k])}</div>`:'')+`<section>${f.who?`<p class="lead">${typeof f.who==='function'?f.who():f.who}</p>`:''}${msgs()}${f.v()}<div class="acts">${back()}</div></section>`}
+function vFac(k){if(FAC[k].pg){const p=FAC[k].pg();if(p)return p}const f=FAC[k],t=TOWN[G.at]||MAP[G.at];return vTitle(facN(k),f.t||t.n,f.bio||t.bio,KEEP[k]?`<div class="mrow npc">${hero(...KEEP[k])}</div>`:'')+`<section>${f.who?`<p class="lead">${typeof f.who==='function'?f.who():f.who}</p>`:''}${msgs()}${f.v()}<div class="acts">${back()}</div></section>`}
 /* 每個設施站在前面的人：外形和髮色 */
 const KEEP={kafra:['ac',5],shop:['mc',14],arms:['sw',10],bounty:['kn',3],refine:['bs',10],church:['pr',17],black:['rg',32],enchant:['wz',27],fuse:['sa',19],pets:['ar',21],kafrahq:['ac',33],alchemy:['al',24],dock:['th',13],casino:['as',29],medal:['ba',8],pwar:['mg',16],arena:['cr',12],tower:['mo',6],track:['ba',35],trade:['mc',2],stall:['mc',34],guild:['kn',9]};
 const FJ=['nv','mc','th','ar','ba','ac','mg','sw'];
@@ -2332,7 +2332,7 @@ PLAYV.tt=()=>{const p=PLAY,S=TTS[p.i];const rk=()=>[['你',p.s],...p.R].sort((a,
  return vTitle(`第 ${p.i+1} 關：${S[0]}`,`目前 ${p.s} 秒`,'canal')+`<section>${msgs()}<p class="lead">${S[1]}</p><div class="acts">${S[2].map(([t,s,dc,tm])=>btn(t,()=>{const D=dc+Math.floor(H().bl/9),r=check(s,D);MSG=[];p.s+=tm+(r.ok?0:8);say(r.txt,'dice');say(r.ok?`${t}，${tm} 秒。`:`沒成功，花了 ${tm+8} 秒。`,r.ok?'':'bad');p.R.forEach((q,i)=>{q[1]+=pick([5,7,8,10,12,14])+(i===3?-1:i===4?2:0)});p.i++;render()},{s:`${STN[s]}檢定 ${dc+Math.floor(H().bl/9)}・${tm} 秒`})).join('')}</div>${p.i?bd():''}</section>`};
 
 /* ================= 出身和開場 =================
-   三十二種出身，每種兩段開場。前八個的代號是舊存檔在用的，不要改。
+   共用的三十二種出身（種族專屬的在 origin2.js），每種兩段開場。前八個的代號是舊存檔在用的，不要改。
    介紹只寫三件事：做過什麼、會什麼、為什麼來冒險，一兩句就好。
    不替玩家決定年紀、家人、心情和悲慘的過去，那些留給玩家自己想。
    開場只寫眼前發生的小事。用平常話，不要耍帥的短句，也不要像在玩梗。
@@ -2867,7 +2867,7 @@ dus:{im:'val',b:80000,n:'沙丘堡',t:'gold',lv:74,z:110000,c:'#c79a4a',d:'沙�
 rav:{im:'lui',b:80000,n:'鴉巢堡',t:'bay',lv:80,z:125000,c:'#4a4f5f',d:'蓋在懸崖上，只有一條路上去。屋頂停滿了烏鴉。'},
 sky:{im:'lui',b:80000,n:'雲頂堡',t:'star',lv:88,z:145000,c:'#7fb0d8',d:'王國最高的城堡，晴天時看得到北方的魔王城。'}};
 /* 後來加的城堡，守衛挑等級最接近的三種魔物 */
-Object.values(CAS).forEach(c=>{if(!c.g)c.g=Object.keys(MON).filter(k=>!isBoss(k)&&!MON[k].am).sort((a,b)=>Math.abs(MON[a].lv-c.lv)-Math.abs(MON[b].lv-c.lv)||(a<b?-1:1)).slice(0,3)});
+Object.values(CAS).forEach(c=>{if(!c.g)c.g=Object.keys(MON).filter(k=>!isBoss(k)).sort((a,b)=>Math.abs(MON[a].lv-c.lv)-Math.abs(MON[b].lv-c.lv)||(a<b?-1:1)).slice(0,3)});
 const FF={hq:['指揮所','團員上限 +1'],drill:['練兵場','你的攻擊、魔攻 +2%'],forge:['打鐵爐','精煉成功率 +2%'],green:['溫室','每天長出藥草和藥水'],ranch:['牧場','生命 +2%，寵物親密度每天增加'],hall:['宴會廳','一起吃飯，經驗加成'],ware:['倉庫','每天的寶箱更大'],wall:['城牆','守城時傷害減少，團員較不會受傷']};
 function fortFx(){const o={},f=G&&G.fort,ad=(k,v)=>{if(v)o[k]=(o[k]||0)+v};if(f){const l=f.f;ad('atkp',l.drill*2);ad('matk',l.drill*4);ad('refine',l.forge*2);ad('hpp',l.ranch*2)}const t=G?Object.keys(G.tro||{}).length:0;if(f&&t){ad('atk',t*3);ad('hp',t*40);ad('drop',t)}if(f&&f.fe>Date.now())ad('xp',10+f.f.hall*4);if(G&&G.tw)G.tw.b.forEach(i=>{for(const k in TB[i][2])ad(k,TB[i][2][k])});return o}
 const CRW=[
@@ -3725,57 +3725,107 @@ const eFill=()=>{const E=eS(),h=H(),L=ePlan(E),n=sum(L.map(x=>x[1])),c=eRefill(E
 const eFillB=E=>{const L=ePlan(E),c=ePlanC(L);return btn(L.length?'一鍵補貨':'貨都補滿了',R(eFill),{c:L.length?'pri':'',s:L.length?`${L.length} 種・${fmt(c)} 金幣`:`每道菜備 ${E.tgt||10} 份`,dis:!L.length||H().z<1})};
 /* ---------- 開店 ---------- */
 function eatNew(){if(!pay(100))return say('要 100 金幣。','bad');if(!G.stall)G.stall={on:1,lv:0,t:G.at,s:[],box:0,last:Date.now(),rep:0,log:[],nm:H().n+'的攤子'};G.eat={nm:txt(H().n,8)+'的店',w:6,h:5,c:{0:'plant',1:'seat',3:'seat',5:'stove',15:'till',20:'shelf',30:'shelf'},own:{},ing:{雞肉:8,香草:8,鹽:8},goods:{麵包卷:{q:8,p:20},糖果:{q:8,p:13}},menu:[{id:wTx().slice(0,8),n:'香草烤雞肉',m:'烤',L:['雞肉','香草','鹽'],p:0,on:1,x:0}],kn:{},cr:[],box:0,rep:0,open:1,fl:0,wl:0,log:[],last:Date.now()};const d=G.eat.menu[0];d.p=dV(d);say('鑰匙交到你手上了。桌子、爐子和一點食材都準備好了，可以馬上開門營業。','lv')}
-/* ================= 營業 ================= */
-const SDUR=150;
-function srStart(){const E=eS(),D=eWalk(E);eatTick();eAuto(E);const seat=eAll(E,'seat').filter(i=>eReach(E,D,i).length),st=eAll(E,'stove'),till=eAll(E,'till').find(i=>eReach(E,D,i).length),sh=eShelf(E).filter(([i])=>eReach(E,D,i).length);const dine=seat.length&&st.length&&E.menu.some(d=>d.on&&eServ(E,d)>0),shop=till!=null&&sh.some(([,k])=>E.goods[k].q>0);if(!dine&&!shop){MSG=[];say('現在沒有東西可以賣。先進貨，或是看看布置裡客人走不走得到。','bad');return render()}
- const lk=[];for(let i=0;i<9;i++)lk.push([pick(FJ),Math.floor(R01()*LB)]);lk.forEach(([j,l])=>preImg(ATL[hFile(j,l)].f));SR={t:0,D,seat,st:st.map(i=>({i,o:null,sp:({range:1.8,kiln:2.6}[E.c[i]]||1)*(eCrew(E,['martha'])?1.3:1)})),till,C:[],Q:[],id:0,nx:.6,z:0,tip:0,n:0,lost:0,sum:0,say:[],lk,wt:0,ct:0,last:Date.now(),door:eDoor(E),r0:E.rep};EFL=0;PLAY={k:'shop'};MSG=[];render();scrollTo(0,0);clearInterval(srStart.i);srStart.i=setInterval(srTick,250)}
-const srLive=()=>SR&&G&&G.h&&V==='now'&&PLAY&&PLAY.k==='shop'&&!document.hidden&&!(PT.role==='guest'&&PT.view);
-function srTick(){if(!SR){clearInterval(srStart.i);return}const now=Date.now(),dt=Math.min(.5,(now-SR.last)/1000);SR.last=now;if(!srLive())return;if(!SR.end)srStep(dt);srPaint()}
-const srSay=t=>{SR.say=[t,...SR.say].slice(0,3)};
+/* ================= 營業 =================
+   每個畫面更新都往前走一小步（srFrame），所以走路是連續的。S.C 是客人，S.A 是會走動做事的人：自己、服務生、收銀員。
+   點客人只是把他排進自己的待辦（srTap），走到了才真的做（srDo）。 */
+const SDUR=150;let EMSG=0,EHUD=0;
+const srStop=()=>{cancelAnimationFrame(srStart.i);srStart.i=0};
+function srStart(){const E=eS(),D=eWalk(E);eatTick();eAuto(E);const seat=eAll(E,'seat').filter(i=>eReach(E,D,i).length),st=eAll(E,'stove'),till=eAll(E,'till').find(i=>eReach(E,D,i).length),sh=eShelf(E).filter(([i])=>eReach(E,D,i).length);const dine=seat.length&&st.length&&E.menu.some(d=>d.on&&eServ(E,d)>0),shop=till!=null&&sh.some(([,k])=>E.goods[k].q>0);if(!dine&&!shop){MSG=[];say('現在沒有東西可以賣。先補貨，或是看看布置裡客人走不走得到。','bad');return render()}
+ const lk=[];for(let i=0;i<9;i++)lk.push([pick(FJ),Math.floor(R01()*LB)]);lk.forEach(([j,l])=>preImg(ATL[hFile(j,l)].f));const dr=eDoor(E);SR={t:0,D,W:{[dr]:D},seat,st:st.map(i=>({i,o:null,sp:({range:1.8,kiln:2.6}[E.c[i]]||1)*(eCrew(E,['martha'])?1.3:1)})),till,C:[],Q:[],id:0,nx:.6,z:0,tip:0,n:0,lost:0,sum:0,say:[],lk,cb:0,cbt:-9,cbm:0,fx:[],sl:[0,0,0,0],last:0,door:dr,r0:E.rep};
+ /* 每個人一開始站在哪裡：自己在門口，服務生在爐子旁，收銀員在櫃台旁 */
+ const nr=i=>i==null?dr:eReach(E,D,i)[0]??dr,P=lkP(lkOf(H())),mk=(id,job,look,sp,at)=>({id,job,look,sp,x:at%10,y:at/10|0,q:[],cy:[]});SR.A=[mk('me',H().job,lkMk(P.b,{...P,w:0,s:0}),7.5,dr)];const st0=st.find(i=>eReach(E,D,i).length);
+ E.cr.forEach(k=>{if(['tim','lin','nora','martha'].includes(k))SR.A.push(mk(k,STF[k][1],STF[k][2],4.6,nr(k==='nora'?till:st0)))});
+ EFL=0;EB='shop';PLAY={k:'shop'};MSG=[];EMSG=0;render();if(scrollY>30)scrollTo({top:0,behavior:'smooth'});srStop();srStart.i=requestAnimationFrame(srFrame)}
+const srLive=()=>SR&&G&&G.h&&V==='now'&&PLAY&&PLAY.k==='shop'&&EB==='shop'&&!document.hidden&&!(PT.role==='guest'&&PT.view);
+function srFrame(now){if(!SR){srStart.i=0;return}const dt=SR.last?Math.min(.12,(now-SR.last)/1000):0;SR.last=now;if(srLive()&&!SR.end){srStep(dt);if(SR)srPaint()}if(SR)srStart.i=requestAnimationFrame(srFrame)}
+const srSay=t=>{SR.say=[t,...SR.say].slice(0,2)},srFx=(o,h,c='')=>{if(SR.fx.length<20)SR.fx.push([o.x,o.y,h,c])};
 /* 走到某一格。at：最後要坐進去的格子 */
 function srGo(c,path,at,then){c.path=path.slice();if(at!=null)c.path.push(at);c.then=then}
+function srMove(c,m){while(m>0&&c.path.length){const p=c.path[0],dx=p%10-c.x,dy=(p/10|0)-c.y,d=Math.abs(dy)>5?0:Math.abs(dx)+Math.abs(dy);if(dx)c.fl=dx<0;if(d<=m){c.x=p%10;c.y=p/10|0;c.path.shift();m-=d}else{c.x+=Math.sign(dx)*Math.min(Math.abs(dx),m);if(!dx)c.y+=Math.sign(dy)*Math.min(Math.abs(dy),m);m=0}}if(!c.path.length){c.path=null;const f=c.then;c.then=null;if(f)f()}}
 function srCome(){const E=eS(),S=SR;const adv=R01()<.16?pick(ADV.filter(a=>!S.C.some(c=>c.adv===a.id))):null,ty=eCust(E),[j,l]=adv?[aJob(ADVI[adv.id]),aLook(ADVI[adv.id])]:pick(S.lk);const c={id:++S.id,job:j,look:l,nm:adv?adv.n:ty[0],adv:adv&&adv.id,ty,x:S.door%10,y:S.door/10|0,st:'walk',pat:ty[2],mx:ty[2],h:0};const taken=new Set(S.C.map(c=>c.seat));const free=S.seat.filter(i=>!taken.has(i)),wantShop=S.till!=null&&R01()<ty[4];
  let w=!wantShop&&free.length?ePick(E,ty,1):null;if(!w)w=S.till!=null?ePick(E,ty,0):null;if(!w&&free.length)w=ePick(E,ty,1);if(!w){S.lost++;srSay(free.length?`${c.nm}看了一圈，沒有找到想買的東西。`:`${c.nm}看到沒有位子，走了。`);return}c.w=w;
  if(w.d){free.sort((a,b)=>eCozy(E,b)-eCozy(E,a));const i=c.seat=R01()<.65?free[0]:pick(free);c.cz=eCozy(E,i);c.pat=c.mx=ty[2]*(1+c.cz*.07)*setFx(E,'pat');const r=eReach(E,S.D,i)[0];c.back=ePath(S.D,r).reverse();srGo(c,ePath(S.D,r),i,()=>{c.st='order'})}
  else{const r=eReach(E,S.D,w.i)[0],D2=eWalk(E,r),t=eReach(E,D2,S.till)[0];srGo(c,ePath(S.D,r),null,()=>{c.st='look';c.wait=1.8;c.nx=()=>{const g=E.goods[w.g];if(!g||g.q<1){srSay(`${c.nm}要的${w.g}剛好賣完了。`);S.lost++;return srOut(c,ePath(S.D,r).reverse())}g.q--;c.st='walk';c.back=ePath(S.D,t).reverse();srGo(c,ePath(D2,t),null,()=>{c.st='till'})}})}S.C.push(c)}
 function srOut(c,p){c.st='out';c.seat=null;srGo(c,p||c.back||[SR.door],null,()=>{c.gone=1})}
 function srStar(c,q){const E=eS(),w=c.pat/c.mx;const s=clamp(Math.round(q*.6+w*1.6+(c.cz||0)*.18+.6),1,5);SR.sum+=s;SR.n++;E.rep=Math.max(0,E.rep+(s-2.6)*.5*(s>2.6?setFx(E,'rep'):1));c.face=s;return s}
-function srPay(c,p,s){goalAdd('cook');const E=eS();const tip=s>=4?Math.round(p*(s===5?.2:.1)*(eCrew(E,['lin'])?1.2:1)*setFx(E,'tip')):0;E.box+=p+tip;E.sold=(E.sold||0)+1;SR.z+=p;SR.tip+=tip;c.coin=fmt(p+tip);if(c.adv&&s>=4&&!G.dl['ea_'+c.adv]){G.dl['ea_'+c.adv]=1;aAdd(c.adv,2);srSay(`${c.nm}吃得很開心，跟你更熟了。`)}}
-/* 幫一位客人：點餐、送菜、結帳 */
-function srDo(id){const S=SR,E=eS(),c=S&&S.C.find(c=>c.id===id);if(!c||S.end)return;if(c.st==='order'){const d=c.w.d;if(eServ(E,d)<1){const w=ePick(E,c.ty,1);if(!w){srSay(`食材用完了，${c.nm}點不到菜。`);S.lost++;return srOut(c)}c.w=w}eUse(E,c.w.d);c.st='cook';S.Q.push({c:c.id,d:c.w.d,left:MET[c.w.d.m][1]*.55+c.w.d.L.length*.6});c.pat=Math.min(c.mx,c.pat+c.mx*.35)}
+function srPay(c,p,s){goalAdd('cook');const E=eS();const tip=s>=4?Math.round(p*(s===5?.2:.1)*(eCrew(E,['lin'])?1.2:1)*setFx(E,'tip')*(1+Math.min(.5,(c.cb||0)*.05))):0;E.box+=p+tip;E.sold=(E.sold||0)+1;SR.z+=p;SR.tip+=tip;srFx(c,`+${fmt(p+tip)}`);if(c.adv&&s>=4&&!G.dl['ea_'+c.adv]){G.dl['ea_'+c.adv]=1;aAdd(c.adv,2);srSay(`${c.nm}吃得很開心，跟你更熟了。`)}}
+/* ---------- 走過去做 ---------- */
+const srCell=o=>Math.round(o.y)*10+Math.round(o.x),srW=i=>SR.W[i]||(SR.W[i]=eWalk(eS(),i)),srFind=id=>SR.C.find(c=>c.id===id);
+/* 走到 cells 裡最近的一格 */
+function saTo(a,cells,then){const f=srCell(a),D=srW(f),L=cells.filter(j=>j in D).map(j=>ePath(D,j)).sort((x,y)=>x.length-y.length)[0];if(!L)return false;srGo(a,L.length>1?L.slice(1):L,null,then);return true}
+const saBusy=(id,me)=>SR.A.some(a=>a!==me&&(a.tg===id||a.q.includes(id)||a.cy.includes(id)));
+/* 去招呼一位客人。菜煮好了要先到爐子拿，順手把同一座爐子上自己要送的一起拿，最多三盤 */
+function saServe(a,c){const E=eS(),S=SR;a.tg=c.id;if(c.st==='serve'&&!a.cy.includes(c.id)){const got=()=>{if(!srFind(c.id)||c.st!=='serve'){a.tg=null;return}const L=[c,...S.C.filter(x=>x!==c&&x.st==='serve'&&x.sv===c.sv&&(a.q.includes(x.id)||a.id!=='me'&&!saBusy(x.id,a)))].slice(0,3-a.cy.length);a.cy.push(...L.map(x=>x.id));saServe(a,c)};if(c.sv!=null&&saTo(a,eNext(E,c.sv),got))return;a.cy.push(c.id)}
+ const at=c.seat!=null?eNext(E,c.seat):[srCell(c),...eNext(E,S.till)],end=()=>{a.tg=null;a.cy=a.cy.filter(x=>x!==c.id);a.wait=a.id==='me'?.08:.45;if(srFind(c.id)&&ACTV(c))srDo(c.id,a.id)};if(!saTo(a,at,end))end()}
+function saNext(a){const S=SR;a.cy=a.cy.filter(id=>{const c=srFind(id);return c&&c.st==='serve'});if(a.id==='me'){while(a.q.length){const c=srFind(a.q.shift());if(c&&ACTV(c))return saServe(a,c)}return}
+ const F=st=>S.C.find(c=>c.st===st&&!saBusy(c.id,a));let c=a.cy.length?srFind(a.cy[0]):null;if(!c&&(a.id==='tim'||a.id==='lin'))c=F('serve')||F('order');if(!c&&a.id==='nora')c=F('till');if(c)saServe(a,c)}
+function saStep(a,dt){if(a.wait>0){a.wait-=dt;return}if(a.path)srMove(a,dt*a.sp);else saNext(a)}
+/* 點了一位客人：馬上標起來，走過去再做。再點一次就排到最前面 */
+function srTap(id){const S=SR,c=S&&srFind(id),a=S&&S.A[0];if(!c||!ACTV(c)||S.end)return 0;if(a.tg===id)return 1;const i=a.q.indexOf(id);if(i>0){a.q.splice(i,1);a.q.unshift(id)}else if(i<0){a.q.push(id);const o=S.A.find(x=>x!==a&&x.tg===id&&!x.cy.length);if(o){o.tg=null;o.path=o.then=null}}if(a.tg==null&&a.path){a.path=a.then=null}EHUD=0;srPaint();return 1}
+/* 點在店裡：手指附近最近的客人都算，沒有客人就走過去 */
+function srTapAt(e,R){const E=eS(),b=R.getBoundingClientRect(),u=b.width/E.w,x=(e.clientX-b.left)/u-.5,y=(e.clientY-b.top)/u-.5;let L=SR.C.filter(c=>ACTV(c)&&(c.y/10|0)===EFL).map(c=>[Math.hypot(c.x-x,(c.y%10-.35-y)*.8),c]);SR.st.forEach(s=>{if((s.i/100|0)!==EFL)return;const c=SR.C.find(c=>c.st==='serve'&&c.sv===s.i&&!SR.A[0].q.includes(c.id)&&SR.A[0].tg!==c.id);if(c)L.push([Math.hypot(s.i%10-x,(s.i/10|0)%10-y),c])});L=L.sort((a,b)=>a[0]-b[0])[0];if(L&&L[0]<1.15)return srTap(L[1].id);
+ const a=SR.A[0],i=EFL*100+clamp(Math.round(y),0,E.h-1)*10+clamp(Math.round(x),0,E.w-1);if(a.tg==null&&!a.q.length)saTo(a,[i],null)}
+/* 真的做完一件事：點餐、送菜、結帳。by：誰做的 */
+function srDo(id,by){const S=SR,E=eS(),c=S&&srFind(id);if(!c||S.end||!ACTV(c))return;if(by==='me'){S.cb=S.t-S.cbt<6?S.cb+1:1;S.cbt=S.t;S.cbm=Math.max(S.cbm,S.cb);c.cb=S.cb}
+ if(c.st==='order'){const d=c.w.d;if(eServ(E,d)<1){const w=ePick(E,c.ty,1);if(!w){srSay(`食材用完了，${c.nm}點不到菜。`);S.lost++;return srOut(c)}c.w=w}eUse(E,c.w.d);c.st='cook';S.Q.push({c:c.id,d:c.w.d,left:MET[c.w.d.m][1]*.55+c.w.d.L.length*.6});c.pat=Math.min(c.mx,c.pat+c.mx*.35)}
  else if(c.st==='serve'){const d=c.w.d,J=dJ(d);d.x=(d.x||0)+1;c.st='eat';c.wait=4.5;const pf=J.top[0]===c.ty[1]?1:J.fl[c.ty[1]]?.3:0;c.nx=()=>{const s=srStar(c,J.st+pf-Math.max(0,d.p/dV(d)-1)*2.5);srPay(c,d.p,s);if(s>=5)srSay(`${c.nm}：「${d.n}很好吃，我會再來。」`);else if(s<=2)srSay(`${c.nm}：「${c.pat/c.mx<.35?'等太久了。':d.p>dV(d)*1.15?'有點貴。':'味道普通。'}」`);srOut(c)}}
- else if(c.st==='till'){const g=E.goods[c.w.g],p=g?g.p:GDS[c.w.g].p,s=srStar(c,4.2-Math.max(0,p/(GDS[c.w.g].p*1.7)-1)*3);srPay(c,p,s);srOut(c)}srPaint()}
+ else if(c.st==='till'){const g=E.goods[c.w.g],p=g?g.p:GDS[c.w.g].p,s=srStar(c,4.2-Math.max(0,p/(GDS[c.w.g].p*1.7)-1)*3);srPay(c,p,s);srOut(c)}}
 function srStep(dt){const S=SR,E=eS();S.t+=dt;if((S.rt=(S.rt||0)-dt)<=0){S.rt=10;S.buy=(S.buy||0)+eAuto(E)}if(S.t<SDUR){S.nx-=dt;if(S.nx<=0&&S.C.length<10+eFlo(E)*8){S.nx=eGap(E)*(.6+R01()*.8);srCome()}}
- S.st.forEach(s=>{if(s.o){s.o.left-=dt*s.sp;if(s.o.left<=0){const c=S.C.find(c=>c.id===s.o.c);if(c&&c.st==='cook')c.st='serve';s.o=null}}if(!s.o){S.Q=S.Q.filter(o=>S.C.some(c=>c.id===o.c&&c.st==='cook'));s.o=S.Q.shift()||null}});
- for(const c of S.C.slice()){if(c.path){let m=dt*3.2;while(m>0&&c.path.length){const p=c.path[0],dx=p%10-c.x,dy=(p/10|0)-c.y,d=Math.abs(dy)>5?0:Math.abs(dx)+Math.abs(dy);if(d<=m){c.x=p%10;c.y=p/10|0;c.path.shift();m-=d}else{c.x+=Math.sign(dx)*Math.min(Math.abs(dx),m);if(!dx)c.y+=Math.sign(dy)*Math.min(Math.abs(dy),m);m=0}}if(!c.path.length){c.path=null;const f=c.then;c.then=null;if(f)f()}}
+ S.st.forEach(s=>{if(s.o){s.o.left-=dt*s.sp;if(s.o.left<=0){const c=srFind(s.o.c);if(c&&c.st==='cook'){c.st='serve';c.sv=s.i}s.o=null}}if(!s.o){S.Q=S.Q.filter(o=>S.C.some(c=>c.id===o.c&&c.st==='cook'));s.o=S.Q.shift()||null;if(s.o)s.o.mx=s.o.left}});
+ for(const c of S.C.slice()){if(c.path)srMove(c,dt*3.2);
   if(c.wait>0){c.wait-=dt;if(c.wait<=0){const f=c.nx;c.nx=null;if(f)f()}}
-  if('order cook serve till'.includes(c.st)){c.pat-=dt*(c.st==='cook'?.55:1);if(c.pat<=0){srSay(`${c.nm}等不下去，走了。`);S.lost++;if(c.st==='till'&&E.goods[c.w.g])E.goods[c.w.g].q++;E.rep=Math.max(0,E.rep-.8);c.face=1;srOut(c)}}}
- S.C=S.C.filter(c=>!c.gone);
- if(eCrew(E,['tim','lin'])){S.wt-=dt;if(S.wt<=0){const c=S.C.find(c=>c.st==='serve')||S.C.find(c=>c.st==='order');if(c){S.wt=E.cr.includes('tim')&&E.cr.includes('lin')?1.2:2.2;srDo(c.id)}}}
- if(eCrew(E,['nora'])){S.ct-=dt;if(S.ct<=0){const c=S.C.find(c=>c.st==='till');if(c){S.ct=2;srDo(c.id)}}}
+  /* 有人正要過來招呼，客人就比較不急 */
+  if('order cook serve till'.includes(c.st)){c.pat-=dt*(c.st==='cook'?.55:saBusy(c.id)?.4:1);if(c.pat<=0){srSay(`${c.nm}等不下去，走了。`);S.lost++;if(c.st==='till'&&E.goods[c.w.g])E.goods[c.w.g].q++;E.rep=Math.max(0,E.rep-.8);c.face=1;srOut(c)}}}
+ S.C=S.C.filter(c=>!c.gone);for(const a of S.A)saStep(a,dt);
  if(S.t>=SDUR&&!S.C.length||S.t>SDUR+60)srEnd()}
-function srEnd(){const S=SR,E=eS(),h=H();if(!S||S.end)return;S.C.forEach(c=>{if(c.st==='till'&&E.goods[c.w.g])E.goods[c.w.g].q++});S.end=1;S.C=[];E.last=Date.now();clearInterval(srStart.i);const wage=Math.round((S.z+S.tip)*E.cr.length*.06);E.box=Math.max(0,E.box-wage);const av=S.n?S.sum/S.n:0;MSG=[];const k=G.dl.eat=(G.dl.eat||0)+1;say(`打烊了。招呼了 ${S.n} 位客人，走掉 ${S.lost} 位。`,'sys');say(`賣了 ${fmt(S.z)} 金幣，小費 ${fmt(S.tip)}${wage?`，店員薪水 ${fmt(wage)}`:''}。錢在錢箱裡。${S.buy?`店員用錢箱補了 ${fmt(S.buy)} 金幣的貨。`:''}`,'loot');if(S.n)say(`客人平均給 ${av.toFixed(1)} 顆星。${av>=4.2?'大家都很滿意。':av>=3?'還可以更好。':'問題多半是等太久，或是價錢太高。'}`);if(S.n>=5&&k<=5){gainXP(need(h.bl)*.02*Math.min(5,av),null,'開店');h.medal++;say('獎牌 +1','loot')}const op=Object.keys(FUR).filter(k=>(FUR[k][5]||0)>S.r0&&FUR[k][5]<=E.rep);if(op.length)say(`名聲到 ${Math.floor(E.rep)} 了，可以買新家具：${op.map(k=>FUR[k][0]).join('、')}。`,'lv');const N1=ESZ[eLv(E)+1];if(N1&&S.r0<N1[4]&&E.rep>=N1[4])say(`名聲夠了，店可以擴建成「${N1[5]}」。`,'lv');eLog(E,`營業一次：${S.n} 位客人，${fmt(S.z+S.tip)} 金幣。`);SR=null;PLAY=null;EB='shop';save();if(W.want&&W.ready)wPush();render()}
+function srEnd(){const S=SR,E=eS(),h=H();if(!S||S.end)return;S.C.forEach(c=>{if(c.st==='till'&&E.goods[c.w.g])E.goods[c.w.g].q++});S.end=1;S.C=[];E.last=Date.now();srStop();const wage=Math.round((S.z+S.tip)*E.cr.length*.06);E.box=Math.max(0,E.box-wage);const av=S.n?S.sum/S.n:0;MSG=[];const k=G.dl.eat=(G.dl.eat||0)+1;say(`打烊了。招呼了 ${S.n} 位客人，走掉 ${S.lost} 位。`,'sys');say(`賣了 ${fmt(S.z)} 金幣，小費 ${fmt(S.tip)}${wage?`，店員薪水 ${fmt(wage)}`:''}。錢在錢箱裡。${S.buy?`店員用錢箱補了 ${fmt(S.buy)} 金幣的貨。`:''}`,'loot');if(S.n)say(`客人平均給 ${av.toFixed(1)} 顆星。${S.cbm>4?`最多連續招呼 ${S.cbm} 次，小費比較多。`:''}${av>=4.2?'大家都很滿意。':av>=3?'還可以更好。':'問題多半是等太久，或是價錢太高。'}`);if(S.n>=5&&k<=5){gainXP(need(h.bl)*.02*Math.min(5,av),null,'開店');h.medal++;say('獎牌 +1','loot')}const op=Object.keys(FUR).filter(k=>(FUR[k][5]||0)>S.r0&&FUR[k][5]<=E.rep);if(op.length)say(`名聲到 ${Math.floor(E.rep)} 了，可以買新家具：${op.map(k=>FUR[k][0]).join('、')}。`,'lv');const N1=ESZ[eLv(E)+1];if(N1&&S.r0<N1[4]&&E.rep>=N1[4])say(`名聲夠了，店可以擴建成「${N1[5]}」。`,'lv');eLog(E,`營業一次：${S.n} 位客人，${fmt(S.z+S.tip)} 金幣。`);SR=null;PLAY=null;V='now';SUB='eat';EB='shop';const m=EMSG=++srEnd.n;save();if(W.want&&W.ready)wPush();render();if(E.lp)setTimeout(()=>{if(E.lp&&EMSG===m&&!SR&&V==='now'&&SUB==='eat'&&EB==='shop'&&!PLAY&&!F&&!document.hidden){if(ePlan(E).length)eFill();srStart()}},3500)}srEnd.n=0;
 /* ---------- 畫店面 ---------- r：{w,h,c,fl,wl}；f(i) 給每一格加東西 */
-const eRoom=(r,cells='',top='',f=EFL<eFlo(r)?EFL:0)=>`<div class="shopw" style="--w:${r.w};--h:${r.h};--wl:${WALL[r.wl][1]};--f1:${FLOOR[r.fl][1]};--f2:${FLOOR[r.fl][2]}"><div class="swall"><i></i><i></i><i></i></div><div class="sroom">${cells||eTiles(r,f)}${top}</div></div>`;
-const eAt=i=>`--x:${i%10};--y:${(i/10|0)%10}`,eRooms=r=>Array.from({length:eFlo(r)},(_,f)=>(eFlo(r)>1?`<p class="sm">${f+1} 樓</p>`:'')+eRoom(r,'','',f)).join(''),eFTab=E=>eFlo(E)>1?`<div class="tabs">${Array.from({length:eFlo(E)},(_,f)=>btn(`${f+1} 樓`,()=>{EFL=f;render()},{c:EFL===f?'on':''})).join('')}</div>`:'';
+const eRoom=(r,cells='',top='',f=EFL<eFlo(r)?EFL:0,hud='')=>`<div class="shopw" style="--w:${r.w};--h:${r.h};--wl:${WALL[r.wl][1]};--f1:${FLOOR[r.fl][1]};--f2:${FLOOR[r.fl][2]}"><div class="swall"><i></i><i></i><i></i>${hud}</div><div class="sroom ${hud?'lv':''}">${cells||eTiles(r,f)}${top}</div></div>`;
+const eAt=i=>`--x:${i%10};--y:${(i/10|0)%10}`,eRooms=r=>Array.from({length:eFlo(r)},(_,f)=>(eFlo(r)>1?`<p class="sm">${f+1} 樓</p>`:'')+eRoom(r,'','',f)).join(''),eFTab=E=>eFlo(E)>1?`<div class="tabs">${Array.from({length:eFlo(E)},(_,f)=>btn(`${f+1} 樓${SR?`<i class="fb" id="shf${f}"></i>`:''}`,()=>{EFL=f;render()},{c:EFL===f?'on':''})).join('')}</div>`:'';
 const eTiles=(r,f)=>eCells(r).filter(i=>r.c[i]&&(i/100|0)===f).map(i=>`<div class="sc" style="${eAt(i)}">${furSvg(r.c[i])}</div>`).join('')+(f?'':`<div class="sc door" style="${eAt(eDoor(r))}"></div>`)+(eFlo(r)>1?`<div class="sc" style="${eAt(eStair(r))}">${furSvg('stair')}</div>`:'');
-const ICO={order:'點餐',cook:'等菜',serve:'上菜',eat:'',till:'結帳',look:'',walk:'',out:''},ACTV=c=>['order','serve','till'].includes(c.st);
-const cuBub=c=>c.coin&&c.st==='out'?`<b class="cn">+${c.coin}</b>`:c.st==='out'&&c.face?`<b>${c.face>=4?'♥':c.face>=3?'…':'×'}</b>`:ICO[c.st]?`<b class="${ACTV(c)?'go':''}">${ICO[c.st]}</b>`:'';
-const cuIn=c=>`${cuBub(c)}${hero(c.job,c.look,'',0,c.path?'walk':'')}<u style="width:${'order cook serve till'.includes(c.st)?Math.round(clamp(c.pat/c.mx,0,1)*100):0}%" class="${c.pat/c.mx<.35?'lo':''}"></u>`;
-const cuSt=c=>`--x:${c.x.toFixed(2)};--y:${(c.y%10-(c.seat!=null&&!c.path?.18:0)).toFixed(2)};z-index:${Math.round(c.y%10*10)+6}`,cuHere=()=>SR.C.filter(c=>(c.y/10|0)===EFL),cuFl=c=>eFlo(eS())>1?`${(c.y/10|0)+1} 樓・`:'';
-const srHud=()=>{const S=SR,l=Math.max(0,SDUR-S.t);return `<span>${l>0?`還有 ${Math.ceil(l)} 秒`:'準備打烊'}</span><span>客人 ${S.n}</span><span>賣了 ${fmt(S.z+S.tip)}</span><span>走掉 ${S.lost}</span>`};
-const srTodo=()=>{const L=SR.C.filter(ACTV).sort((a,b)=>a.pat/a.mx-b.pat/b.mx).slice(0,4);return Array.from({length:4},(_,i)=>{const c=L[i];return c?`<button data-sh="${c.id}" class="${c.pat/c.mx<.35?'hot':''}"><span class="bl">${c.st==='order'?'幫忙點餐':c.st==='serve'?'送菜過去':'結帳'}<small>${cuFl(c)}${esc(c.nm)}・${esc(c.w.d?c.w.d.n:c.w.g)}</small></span></button>`:'<button disabled><span class="bl">　<small>　</small></span></button>'}).join('')};
-const srStv=()=>{const S=SR;return S.st.length?`爐子：${S.st.map(s=>s.o?esc(s.o.d.n):'空著').join('、')}${S.Q.length?`・還有 ${S.Q.length} 道在等`:''}`:''};
-PLAYV.shop=()=>{if(!SR)return `<section class="top"><p>店已經打烊了。</p><div class="acts">${btn('回店裡',()=>{PLAY=null;SUB='eat';render()})}</div></section>`;const E=eS();return `<section class="top"><h1>${esc(E.nm)}　營業中</h1><div class="shud" id="shh">${srHud()}</div>${eFTab(E)}${eRoom(E,'',`<div id="shc">${cuHere().map(c=>`<div class="cu" data-sh="${c.id}" data-c="${c.id}" style="${cuSt(c)}">${cuIn(c)}</div>`).join('')}</div>`)}<p class="sm" id="shs">${srStv()}</p><p class="sm">點客人，或點下面的按鈕，幫他們點餐、送菜、結帳。</p><div class="acts two" id="sht">${srTodo()}</div><p class="sm" id="shl" role="status">${SR.say.map(esc).join('<br>')||'　'}</p><div class="acts">${btn('提早打烊',srEnd,{c:'ghost'})}</div></section>`};
-function srPaint(){if(!SR||!$('shc'))return;const R0=$('shc'),ids=new Set();for(const c of cuHere()){ids.add(String(c.id));let e=R0.querySelector(`[data-c="${c.id}"]`);const k=`${c.st}|${c.path?1:0}|${c.coin||''}`;if(!e){e=document.createElement('div');e.className='cu';e.style.cssText=cuSt(c);e.dataset.c=e.dataset.sh=c.id;R0.append(e)}if(e.dataset.k!==k){e.dataset.k=k;e.innerHTML=cuIn(c)}else{const u=e.querySelector('u');if(u&&'order cook serve till'.includes(c.st)){u.style.width=Math.round(clamp(c.pat/c.mx,0,1)*100)+'%';u.className=c.pat/c.mx<.35?'lo':''}}e.style.cssText=cuSt(c)}[...R0.children].forEach(e=>{if(!ids.has(e.dataset.c))e.remove()});const set=(id,h)=>{const e=$(id);if(e&&e._h!==h){e._h=h;e.innerHTML=h}};set('shh',srHud());set('sht',srTodo());set('shs',srStv());set('shl',SR.say.map(esc).join('<br>')||'　')}
-/* 按下去就算，不等放開，因為畫面一直在動 */
-document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('[data-sh]');if(t&&SR)srDo(+t.dataset.sh)});
-document.addEventListener('click',e=>{if(e.detail)return;const t=e.target.closest&&e.target.closest('[data-sh]');if(t&&SR)srDo(+t.dataset.sh)});
-/* ================= 店裡的頁面 ================= */
-const eTab=(k,n)=>btn(n,()=>{EB=k;MSG=[];EMV=-1;RD=null;render()},{c:EB===k?'on':''});
-FAC.eat={n:'自己的店',s:()=>{const E=eS();return E?`錢箱 ${fmt(E.box)}`:'開餐廳或雜貨店'},tag:()=>eS()&&eS().box>=100?'收錢':'',who:()=>eS()?'':'巷子裡有一間空房子，門上貼著「出租」。房東把鑰匙放在窗台：「要賣什麼都可以，記得把爐火關好。」',v(){const E=eS();if(!E)return `<p>擺桌子就能賣菜，擺貨架就能賣雜貨，兩種一起也可以。菜色自己研發，格局自己排。</p><div class="acts">${btn('租下來',R(eatNew),{c:'pri',s:'100 金幣，附桌椅、爐子、貨架和第一批食材',dis:H().z<100})}</div>`;eatTick();return `<div class="tabs six">${eTab('shop','店裡')}${eTab('buy','進貨')}${eTab('menu','菜單')}${eTab('room','布置')}${eTab('crew','店員')}${eTab('ad','廣告')}</div>`+({shop:eVShop,buy:eVBuy,menu:eVMenu,room:eVRoom,crew:eVCrew,ad:eVAd}[EB])(E)}};
+const ACTV=c=>['order','serve','till'].includes(c.st);
+/* 泡泡裡的小圖。菜的顏色照做法 */
+const pxr=(w,h,t)=>`<svg viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${t.split(',').map(r=>{const [x,y,a,b,f]=r.split(' ');return `<rect x="${x}" y="${y}" width="${a}" height="${b}" fill="${f}"/>`}).join('')}</svg>`;
+const BIC={order:pxr(12,12,'2 1 8 10 #fdf6e3,2 1 8 1 #8a5a34,2 10 8 1 #c9b78f,4 0 4 2 #6b7a90,4 4 4 1 #5a6884,4 6 4 1 #5a6884,4 8 3 1 #5a6884'),till:pxr(12,12,'3 1 6 10 #e0a21b,1 3 10 6 #e0a21b,2 2 8 8 #ffd34d,5 3 2 6 #a9700c,4 4 4 1 #a9700c,4 7 4 1 #a9700c')},DCL={烤:'#b5652c #7f3f17',煮:'#e8943a #c96a1e',炒:'#d9b23c #5d9a3a',蒸:'#f3ead6 #d9a5a0',炸:'#e6b04a #b97a1f',拌:'#6fb04a #d9453a',煎:'#a8552d #f0c04d',夾:'#dca356 #5fa544',焗:'#f2c04a #d0702c',沖泡:'#8a5a34 #f4e7d3',冰鎮:'#8fd0ea #f3f8fb'};
+const dishIc=d=>{const [a,b]=(DCL[d.m]||DCL.煮).split(' ');return pxr(12,12,`3 4 6 3 ${a},4 3 4 1 ${a},4 4 2 1 ${b},7 5 2 1 ${b},5 6 1 1 ${b},0 7 12 1 #fff,1 8 10 1 #dfe6f0,3 9 6 1 #b7c3d6,5 0 1 2 #ffffffaa,7 1 1 1 #ffffffaa`)};
+const cuBub=c=>c.st==='out'&&c.face?`<b class="bb fc">${c.face>=4?'♥':c.face>=3?'…':'×'}</b>`:c.st==='order'||c.st==='till'?`<b class="bb go">${BIC[c.st]}</b>`:c.st==='cook'||c.st==='serve'?`<b class="bb ${c.st==='serve'?'go':''}">${dishIc(c.w.d)}</b>`:c.st==='eat'?`<b class="bb et">${dishIc(c.w.d)}</b>`:'';
+const cuIn=c=>`${cuBub(c)}${hero(c.job,c.look,c.fl?'mir':'',0,c.path?'walk':'')}`,saIn=a=>`${a.cy.length?`<b class="cy">${a.cy.map(id=>{const c=srFind(id);return c&&c.w.d?dishIc(c.w.d):''}).join('')}</b>`:''}${hero(a.job,a.look,a.fl?'mir':'',0,a.path?'walk':'')}`;
+const srHud=()=>{const S=SR,l=Math.max(0,SDUR-S.t);return `<span class="${l<20?'lw':''}">${l>0?`${Math.floor(l/60)}:${String(Math.ceil(l)%60).padStart(2,'0')}`:'打烊中'}</span><span>客人 ${S.n}</span><span>賣 ${fmt(S.z+S.tip)}</span>${S.lost?`<span>走掉 ${S.lost}</span>`:''}${S.cb>2&&S.t-S.cbt<6?`<span class="cb">連續 ${S.cb}</span>`:''}`};
+/* 四張單子：每位客人占住一格，不會跳來跳去，點的時候才不會點錯人 */
+const srTodo=()=>{const S=SR,L=S.C.filter(ACTV);S.sl=S.sl.map(id=>L.some(c=>c.id===id)?id:0);const o=L.filter(c=>!S.sl.includes(c.id)).sort((a,b)=>a.pat/a.mx-b.pat/b.mx);S.sl=S.sl.map(id=>id||(o.length?o.shift().id:0));const me=S.A[0],fl=eFlo(eS())>1;
+ return S.sl.map(id=>{const c=id&&srFind(id);if(!c)return '<button disabled class="tk"></button>';const on=me.tg===id||me.q.includes(id);return `<button data-sh="${c.id}" class="tk ${on?'on':''} ${c.pat/c.mx<.35?'hot':''}" aria-label="${c.st==='order'?'點餐':c.st==='serve'?'送菜':'結帳'}，${esc(c.nm)}">${c.st==='serve'?dishIc(c.w.d):BIC[c.st]}<span>${on?'馬上到':c.st==='order'?'點餐':c.st==='serve'?'送菜':'結帳'}<small>${fl?`${(c.y/10|0)+1} 樓`:esc(c.nm)}</small></span></button>`}).join('')};
+const srOutN=E=>E.menu.filter(d=>d.on&&eServ(E,d)<1).length+eShelf(E).filter(([,k])=>E.goods[k].q<1).length;
+const srBtm=()=>{const E=eS(),n=srOutN(E);return n?`有 ${n} 樣賣完了`:'還夠賣'};
+/* 營業中的畫面：人和泡泡每一格都動，字一秒更新五次 */
+function srPaint(){const R0=$('shc');if(!SR||!R0)return;const S=SR,E=eS(),t=performance.now(),slow=t-EHUD>200;if(slow||!S.u){EHUD=t;S.u=R0.parentNode.clientWidth/E.w}const u=S.u;if(S.box!==R0){S.box=R0;S.el=new Map();R0.innerHTML=''}const seen=new Set();
+ const put=(k,x,y,z,key,html,cls,up)=>{seen.add(k);let e=S.el.get(k);if(!e){e=document.createElement('div');S.el.set(k,e);R0.append(e)}if(e._k!==key){e._k=key;e.className=cls;e.innerHTML=html()}const tf=`translate3d(${(x*u).toFixed(1)}px,${(y*u).toFixed(1)}px,0)`;if(e._t!==tf){e._t=tf;e.style.transform=tf}if(e._z!==z){e._z=z;e.style.zIndex=z}if(up)up(e)};
+ const me=S.A[0];for(const c of S.C){if((c.y/10|0)!==EFL)continue;const y=c.y%10,w=me.tg===c.id||me.q.includes(c.id);put('c'+c.id,c.x,y-.55-(c.seat!=null&&!c.path?.18:0),Math.round(y*10)+6,`${c.st}|${c.path?1:0}|${c.fl?1:0}|${w?1:0}|${c.face||0}`,()=>cuIn(c),'cu'+(w?' w':''),slow&&(e=>{const b=e.firstElementChild;if(b&&'order cook serve till'.includes(c.st)){const p=clamp(c.pat/c.mx,0,1);b.style.setProperty('--p',Math.round(p*100)+'%');b.style.setProperty('--pc',p<.35?'#d43f2b':p<.6?'#e79a1c':'#2f9d5b')}}));const e=S.el.get('c'+c.id);if(e.dataset.c!==String(c.id))e.dataset.c=c.id}
+ for(const a of S.A){if((a.y/10|0)!==EFL)continue;const y=a.y%10;put('a'+a.id,a.x,y-.55,Math.round(y*10)+7,`${a.path?1:0}|${a.fl?1:0}|${a.cy.join()}`,()=>saIn(a),'cu sa'+(a.id==='me'?' me':''))}
+ for(const s of S.st){if((s.i/100|0)!==EFL)continue;const rd=S.C.filter(c=>c.st==='serve'&&c.sv===s.i&&!S.A.some(a=>a.cy.includes(c.id)));if(!s.o&&!rd.length)continue;put('s'+s.i,s.i%10,(s.i/10|0)%10,(s.i/10|0)%10*10+6,`${s.o?s.o.c:''}|${rd.map(c=>c.id)}`,()=>rd.length?`<b class="rd">${rd.slice(0,2).map(c=>dishIc(c.w.d)).join('')}</b>`:'<i class="ck"><u></u></i>','stv',s.o&&(e=>{const q=e.querySelector('u');if(q)q.style.transform=`scaleX(${clamp(1-s.o.left/s.o.mx,0,1).toFixed(2)})`}))}
+ for(const [k,e] of S.el)if(!seen.has(k)){e.remove();S.el.delete(k)}
+ for(const [x,y,h,c] of S.fx.splice(0))if((y/10|0)===EFL){const e=document.createElement('i');e.className='sfx '+c;e.textContent=h;e.style.left=`${(x+.5)*u}px`;e.style.top=`${(y%10-.3)*u}px`;R0.append(e);setTimeout(()=>e.remove(),1000)}
+ if(slow){const set=(id,h)=>{const e=$(id);if(e&&e._h!==h){e._h=h;e.innerHTML=h}};set('shh',srHud());set('sht',srTodo());set('shl',S.say.map(esc).join('<br>')||'　');set('shb',srBtm());for(let f=0;f<eFlo(E);f++)set('shf'+f,String(S.C.filter(c=>ACTV(c)&&(c.y/10|0)===f).length||''))}}
+/* 重新畫整頁之後，馬上把人放回去，才不會閃一下 */
+function afterDraw(){if(SR){EHUD=0;srPaint()}}
+/* 按下去就算，不等放開，因為客人一直在動 */
+document.addEventListener('pointerdown',e=>{if(!SR||!e.target.closest)return;const t=e.target.closest('[data-sh]');if(t){const c=srFind(+t.dataset.sh);if(c&&(c.y/10|0)!==EFL){EFL=c.y/10|0;render()}return srTap(+t.dataset.sh)}const R=e.target.closest('.sroom.lv');if(R)srTapAt(e,R)});
+document.addEventListener('click',e=>{if(e.detail)return;const t=e.target.closest&&e.target.closest('[data-sh]');if(t&&SR)srTap(+t.dataset.sh)});
+/* 布置：按住家具直接拖到別格，放開就搬好 */
+let DR=null,DRX=0;const drAt=e=>{const R=DR.el.parentNode.getBoundingClientRect(),E=eS(),u=R.width/E.w,x=Math.floor((e.clientX-R.left)/u),y=Math.floor((e.clientY-R.top)/u);return x>=0&&y>=0&&x<E.w&&y<E.h?DR.el.parentNode.querySelectorAll('.sc.ed')[y*E.w+x]:null};
+document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.sc.ed.has');DR=t?{el:t,x:e.clientX,y:e.clientY,on:0,id:e.pointerId}:null});
+document.addEventListener('pointermove',e=>{if(!DR||e.pointerId!==DR.id)return;const dx=e.clientX-DR.x,dy=e.clientY-DR.y;if(!DR.on&&Math.hypot(dx,dy)<8)return;DR.on=1;DR.el.classList.add('drag');DR.el.style.transform=`translate(${dx}px,${dy}px) scale(1.12)`;const n=drAt(e);if(n!==DR.ov){DR.ov&&DR.ov.classList.remove('ov');DR.ov=n;n&&n!==DR.el&&n.classList.add('ov')}});
+const drEnd=e=>{const d=DR;if(!d||!d.on){DR=null;return}const n=e.type==='pointerup'?drAt(e):null;DR=null;DRX=performance.now();if(n&&n!==d.el){EMV=+d.el.dataset.i;A[+n.dataset.a]();EMV=-1}render()};
+document.addEventListener('pointerup',drEnd);document.addEventListener('pointercancel',drEnd);
+document.addEventListener('click',e=>{if(performance.now()-DRX<350&&e.target.closest&&e.target.closest('.sc.ed')){e.stopPropagation();e.preventDefault()}},true);
+/* ================= 店裡的頁面 ================= 房間一直在同一個位置，開門、打烊都在原地換下面那一塊 */
+const eTab=(k,n)=>btn(n,()=>{EB=k;MSG=[];EMSG=0;EMV=-1;RD=null;render()},{c:EB===k?'on':'',dis:!!SR&&k==='room'});
+const eBox=E=>btn(`收錢 ${fmt(E.box)}`,R(()=>{if(!E.box)return;H().z+=E.box;toast(`收了 ${fmt(E.box)} 金幣`);E.box=0}),{c:E.box?'gold':'',dis:!E.box||!!SR});
+function eLiveV(E){return `${eFTab(E)}${eRoom(E,'',`<div id="shc"></div>`,EFL,'<div class="shud" id="shh"></div>')}<div class="tks" id="sht"></div><p class="sm" id="shl" role="status"></p><div class="acts two sbt">${btn('補貨',()=>{MSG=[];eFill();srSay(MSG[0]?MSG[0][0]:'');MSG=[];save();render()},{s:'<i id="shb"></i>'})}${btn('提早打烊',srEnd,{c:'ghost',s:'已經賣的都算'})}</div>`}
+const eatV=E=>`<div class="eth"><div><b>${esc(E.nm)}</b><small>${ESZ[eLv(E)][5]}・名聲 ${Math.floor(E.rep)}</small></div>${eBox(E)}</div><div class="tabs six">${eTab('shop','店裡')}${eTab('buy','進貨')}${eTab('menu','菜單')}${eTab('room','布置')}${eTab('crew','店員')}${eTab('ad','廣告')}</div>`+(SR&&EB!=='shop'?`<div class="acts">${btn('回去招呼客人',()=>{EB='shop';MSG=[];render();scrollTo(0,0)},{c:'pri',s:'店裡先停著，客人不會走掉'})}</div>`:'')+(EB==='shop'?'':msgs())+(SR&&EB==='shop'?eLiveV(E):({shop:eVShop,buy:eVBuy,menu:eVMenu,room:eVRoom,crew:eVCrew,ad:eVAd}[EB])(E));
+PLAYV.shop=()=>SR?`<section class="top eatp">${eatV(eS())}</section>`:(PLAY=null,SUB='eat',vFac('eat'));
+FAC.eat={n:'自己的店',s:()=>{const E=eS();return E?`錢箱 ${fmt(E.box)}`:'開餐廳或雜貨店'},tag:()=>eS()&&eS().box>=100?'收錢':'',who:()=>'巷子裡有一間空房子，門上貼著「出租」。房東把鑰匙放在窗台：「要賣什麼都可以，記得把爐火關好。」',pg(){const E=eS();if(!E)return '';eatTick();return `<section class="top eatp">${eatV(E)}<div class="acts">${back()}</div></section>`},v(){return `<p>擺桌子就能賣菜，擺貨架就能賣雜貨，兩種一起也可以。菜色自己研發，格局自己排。</p><div class="acts">${btn('租下來',()=>{MSG=[];eatNew();save();render();scrollTo(0,0)},{c:'pri',s:'100 金幣，附桌椅、爐子、貨架和第一批食材',dis:H().z<100})}</div>`}};
 function eVShop(E){const h=H(),D=eWalk(E),sv=E.menu.filter(d=>d.on),t=eT(),bad=[];if(!sv.some(d=>eServ(E,d)>0)&&eAll(E,'seat').length)bad.push('菜單上的菜都缺食材');if(eAll(E,'seat').length&&!eAll(E,'stove').length)bad.push('沒有爐子，不能煮菜');if(eAll(E,'shelf').length&&!eAll(E,'till').length)bad.push('沒有櫃台，不能賣雜貨');const un=[...eAll(E,'seat'),...eAll(E,'shelf'),...eAll(E,'till')].filter(i=>!eReach(E,D,i).length).length;if(un)bad.push(`有 ${un} 件家具客人走不到`);const em=eShelf(E).filter(([,k])=>E.goods[k].q<1).length;if(em)bad.push(`${em} 種雜貨賣完了`);
- const nx=ESZ[eLv(E)+1],rt=E.cr.length?Math.round(eRate(E).n):0,lk=Object.keys(FUR).filter(k=>(FUR[k][5]||0)>E.rep).sort((a,b)=>FUR[a][5]-FUR[b][5]);return `${eFTab(E)}${eRoom(E)}<p><b>${esc(E.nm)}</b>　${ESZ[eLv(E)][5]}・在${G.stall.lot&&wMine(G.stall.lot)?lName(G.stall.lot):TOWN[t].n}・名聲 ${Math.floor(E.rep)}・氣氛 ${eCharm(E)}</p>${bad.length?`<p class="wt">${bad.join('。')}。</p>`:''}<div class="acts">${btn('開門營業',srStart,{c:'pri big',s:'大約兩分半，自己招呼客人',dis:PT.role==='guest'||!!G.idle})}</div><div class="acts two">${eFillB(E)}${btn('打廣告',()=>{EB='ad';MSG=[];render()},{s:adOn(E).length?adOn(E).map(a=>`${ADS[a.k][0]}，剩 ${adLeft(a.u)}`).join('、'):'讓更多人知道這家店'})}</div><div class="acts two">${btn('收錢',R(()=>{h.z+=E.box;say(`收了 ${fmt(E.box)} 金幣。`,'loot');E.box=0}),{dis:!E.box,s:`錢箱裡有 ${fmt(E.box)}`})}${btn(E.open?'叫店員休息':'讓店員開門',R(()=>{E.open=E.open?0:1;E.last=Date.now()}),{s:E.cr.length?(E.open?'店員現在會幫你顧店':'現在關著'):'要先請店員',dis:!E.cr.length})}</div>${E.cr.length?`<p class="note">${E.open?`店員正在顧店，會自己開門，不用你按。一小時大約 ${rt} 位客人，賣到的錢放進錢箱，過幾分鐘會加一次。${bad.length?'不過要先處理上面的問題，生意才會好。':''}`:'店員在休息，店關著。'}</p>`:''}<p class="sm">${TOWN[t].n}的人愛吃${TFL[t]}味，今天是${wthr(t)}天${isNight()?'的晚上':''}。${E.cr.length?'關掉遊戲以後，店員最多幫你顧二十四小時。':'請了店員，你不在的時候店也會開。'}</p>${t===G.at?'':`<div class="acts">${btn(`把店搬到${TOWN[G.at].n}`,R(()=>{stallTick();G.stall.t=G.at;G.stall.lot='';E.last=Date.now()}),{s:'攤子也會一起搬過去'})}</div>`}<h2>店的成長</h2><p>${nx?`下一步：<b>${nx[5]}</b>，${nx[0]} × ${nx[1]}${nx[2]>1?`，${nx[2]} 層樓`:''}。要名聲 ${nx[4]}、${fmt(nx[3])} 金幣，可以多請一位店員。`:'店已經蓋到最大了。'}</p>${nx?`<div class="bar xp"><i style="width:${Math.min(100,E.rep/nx[4]*100)}%"></i></div>`:''}<p class="sm">${lk.length?`接下來開放的家具：${lk.slice(0,3).map(k=>`${FUR[k][0]}（名聲 ${FUR[k][5]}）`).join('、')}，還有 ${Math.max(0,lk.length-3)} 種。`:'所有家具都開放了。'}名聲靠客人滿意慢慢累積。</p><div class="nm"><label for="enm">店名</label><input id="enm" maxlength="10" value="${esc(E.nm)}">${btn('改',()=>{E.nm=txt($('enm').value,10)||E.nm;save();render()})}</div>${(E.log||[]).length?`<h2>帳本</h2><p class="sm">${E.log.map(esc).join('<br>')}</p>`:''}`}
+ const nx=ESZ[eLv(E)+1],rt=E.cr.length?Math.round(eRate(E).n):0,lk=Object.keys(FUR).filter(k=>(FUR[k][5]||0)>E.rep).sort((a,b)=>FUR[a][5]-FUR[b][5]);const op=PT.role==='guest'||!!G.idle;return `${eFTab(E)}${eRoom(E)}${EMSG?'':msgs()}${bad.length?`<p class="wt">${bad.join('。')}。</p>`:''}<div class="acts">${btn(EMSG?'再開一次':'開門營業',()=>{if(ePlan(E).length&&EMSG)eFill();srStart()},{c:'pri big',s:EMSG?'先一鍵補貨，馬上開門':'大約兩分半，自己招呼客人',dis:op})}</div>${EMSG&&MSG.length?`<div class="res">${msgs()}${E.lp?'<p class="sm">馬上補貨，再開一輪。</p>':''}</div>`:''}<div class="acts two">${eFillB(E)}${btn(E.lp?'連續營業：開著':'連續營業：關著',()=>{E.lp=E.lp?0:1;save();render()},{c:E.lp?'gold':'',s:'打烊後自動補貨再開'})}${btn('打廣告',()=>{EB='ad';MSG=[];render()},{s:adOn(E).length?adOn(E).map(a=>`${ADS[a.k][0]}，剩 ${adLeft(a.u)}`).join('、'):'讓更多人知道這家店'})}${btn(E.open?'叫店員休息':'讓店員開門',R(()=>{E.open=E.open?0:1;E.last=Date.now()}),{s:E.cr.length?(E.open?'店員現在會幫你顧店':'現在關著'):'要先請店員',dis:!E.cr.length})}</div><p class="sm">店在${G.stall.lot&&wMine(G.stall.lot)?lName(G.stall.lot):TOWN[t].n}，氣氛 ${eCharm(E)}。</p>${E.cr.length?`<p class="note">${E.open?`店員正在顧店，會自己開門，不用你按。一小時大約 ${rt} 位客人，賣到的錢放進錢箱，過幾分鐘會加一次。${bad.length?'不過要先處理上面的問題，生意才會好。':''}`:'店員在休息，店關著。'}</p>`:''}<p class="sm">${TOWN[t].n}的人愛吃${TFL[t]}味，今天是${wthr(t)}天${isNight()?'的晚上':''}。${E.cr.length?'關掉遊戲以後，店員最多幫你顧二十四小時。':'請了店員，你不在的時候店也會開。'}</p>${t===G.at?'':`<div class="acts">${btn(`把店搬到${TOWN[G.at].n}`,R(()=>{stallTick();G.stall.t=G.at;G.stall.lot='';E.last=Date.now()}),{s:'攤子也會一起搬過去'})}</div>`}<h2>店的成長</h2><p>${nx?`下一步：<b>${nx[5]}</b>，${nx[0]} × ${nx[1]}${nx[2]>1?`，${nx[2]} 層樓`:''}。要名聲 ${nx[4]}、${fmt(nx[3])} 金幣，可以多請一位店員。`:'店已經蓋到最大了。'}</p>${nx?`<div class="bar xp"><i style="width:${Math.min(100,E.rep/nx[4]*100)}%"></i></div>`:''}<p class="sm">${lk.length?`接下來開放的家具：${lk.slice(0,3).map(k=>`${FUR[k][0]}（名聲 ${FUR[k][5]}）`).join('、')}，還有 ${Math.max(0,lk.length-3)} 種。`:'所有家具都開放了。'}名聲靠客人滿意慢慢累積。</p><div class="nm"><label for="enm">店名</label><input id="enm" maxlength="10" value="${esc(E.nm)}">${btn('改',()=>{E.nm=txt($('enm').value,10)||E.nm;save();render()})}</div>${(E.log||[]).length?`<h2>帳本</h2><p class="sm">${E.log.map(esc).join('<br>')}</p>`:''}`}
 function eVAd(E){const h=H(),on=adOn(E);return `<p>花一筆錢，一段時間內會有更多客人。同時最多兩種，你離線時也算。</p>${on.length?`<p class="note">${on.map(a=>`${ADS[a.k][0]}，還有 ${adLeft(a.u)}`).join('。')}。</p>`:''}<p class="sm">座位和貨架不夠的話，多來的客人會走掉。</p>${tr(Object.entries(ADS).map(([k,a])=>{const r=on.find(x=>x.k===k),lk=E.rep<a[3];return row(`${a[0]}　${fmt(a[1])}`,`${a[5]}・${a[2]} 小時${lk?`・名聲 ${a[3]} 開放`:''}`,btn(r?'進行中':'刊登',R(()=>{const on=adOn(E);if(on.length>=2)return say('同時最多兩種廣告。','bad');if(on.some(x=>x.k===k)||!pay(a[1]))return;eatTick();E.ad=[...on,{k,u:Date.now()+a[2]*36e5}];say(`${a[0]}開始了，效果有 ${a[2]} 小時。`,'loot')}),{dis:!!r||lk||on.length>=2||h.z<a[1]}))}))}`}
 const eTgt=E=>`<p class="sm">每道菜要備幾份，雜貨會備兩倍：</p><div class="tabs">${[5,10,20].map(n=>btn(`${n} 份`,()=>{E.tgt=n;save();render()},{c:(E.tgt||10)===n?'on':''})).join('')}</div>`,eAuB=E=>btn(E.au?'自動補貨：開著':'自動補貨：關著',R(()=>{E.au=E.au?0:1;if(E.au){const c=eAuto(E);if(c)say(`店員馬上去補貨，從錢箱用了 ${fmt(c)} 金幣。`)}}),{s:E.cr.length?'店員隨時用錢箱的錢補貨':'要先請一位店員',dis:!E.cr.length});
 let EBT='i',EIG='用到的',ECG='肉和海鮮';
@@ -3791,9 +3841,9 @@ function eVCook(E){const h=H(),c=sum(RD.L.map(k=>ePr(k,1))),J=RD.J;const kn=PAIR
 /* ---------- 布置 ---------- 點空格放下手上的家具；點家具拿起來，再點空格就是搬家 */
 const FGRP=[['seat','桌椅'],['work','廚房和貨架'],['deco','裝飾'],['rug','地毯']];let EG='seat';
 function eVRoom(E){const h=H(),D=eWalk(E),L=eLv(E),nx=ESZ[L+1];if(EFL>=eFlo(E))EFL=0;const blk=()=>say('門口和樓梯要留著，客人才走得過去。','bad');const tap=i=>()=>{MSG=[];const k=E.c[i];if(EMV>=0){if(i===EMV)EMV=-1;else if(eRes(E,i))blk();else{const a=E.c[EMV];if(k)E.c[EMV]=k;else delete E.c[EMV];E.c[i]=a;EMV=-1}}else if(k)EMV=i;else if(eRes(E,i))blk();else if((E.own[EF]||0)>0){E.own[EF]--;E.c[i]=EF}else if(EF==='till'&&eAll(E,'till').length)say('一家店只要一個櫃台。','bad');else if(!furOK(E,EF))say(`${FUR[EF][0]}要名聲 ${FUR[EF][5]} 才買得到。`,'bad');else if(pay(FUR[EF][1]))E.c[i]=EF;else say('金幣不夠。','bad');save();render()};
- const cells=eOne(E).map(n=>{const i=EFL*100+n;A.push(tap(i));const k=E.c[i],t=eKind(k),st=eFlo(E)>1&&n===eStair(E),dr=i===eDoor(E),far=['seat','shelf','till'].includes(t)&&!eReach(E,D,i).length,z=t==='seat'&&!far?eCozy(E,i):null;return `<button data-a="${A.length-1}" class="sc ed ${EMV===i?'sel':''} ${far?'far':''}" style="${eAt(i)}" aria-label="第 ${(n/10|0)+1} 排第 ${n%10+1} 格${k?FUR[k][0]:dr?'門口':st?'樓梯':'空地'}">${k?furSvg(k):st?furSvg('stair'):dr?'<small>門</small>':''}${z!=null?`<em class="${z<0?'lo':z>=3?'hi':''}">${z>0?'+':''}${z}</em>`:far?'<em class="lo">走不到</em>':''}</button>`}).join('');const mv=EMV>=0?E.c[EMV]:'';
+ const cells=eOne(E).map(n=>{const i=EFL*100+n;A.push(tap(i));const k=E.c[i],t=eKind(k),st=eFlo(E)>1&&n===eStair(E),dr=i===eDoor(E),far=['seat','shelf','till'].includes(t)&&!eReach(E,D,i).length,z=t==='seat'&&!far?eCozy(E,i):null;return `<button data-a="${A.length-1}" data-i="${i}" class="sc ed ${k?'has':''} ${EMV===i?'sel':''} ${far?'far':''}" style="${eAt(i)}" aria-label="第 ${(n/10|0)+1} 排第 ${n%10+1} 格${k?FUR[k][0]:dr?'門口':st?'樓梯':'空地'}">${k?furSvg(k):st?furSvg('stair'):dr?'<small>門</small>':''}${z!=null?`<em class="${z<0?'lo':z>=3?'hi':''}">${z>0?'+':''}${z}</em>`:far?'<em class="lo">走不到</em>':''}</button>`}).join('');const mv=EMV>=0?E.c[EMV]:'';
  const gk=k=>['seat','deco','rug'].includes(FUR[k][2])?FUR[k][2]:'work',all=Object.keys(FUR).filter(k=>gk(k)===EG&&(k!=='till'||E.own.till)),ok=all.filter(k=>furOK(E,k)),no=all.filter(k=>!furOK(E,k)).sort((a,b)=>FUR[a][5]-FUR[b][5]);
- return `${eFTab(E)}${eRoom(E,cells)}<p class="sm">${mv?`拿著${FUR[mv][0]}，點另一格就搬過去${eFlo(E)>1?'，也可以換樓層':''}。`:`點空格放下「${FUR[EF][0]}」，點家具就能搬動或收起來。數字是座位的舒適度：旁邊有裝飾、靠牆比較舒服，貼著爐子會熱，門邊比較吵。`}</p>${mv?`<div class="acts two">${btn('收起來',R(()=>{E.own[mv]=(E.own[mv]||0)+1;delete E.c[EMV];EMV=-1}),{s:'放進倉庫，之後免費擺回來'})}${FUR[mv][1]?btn('賣掉',R(()=>{const z=Math.round(FUR[mv][1]/2);h.z+=z;delete E.c[EMV];EMV=-1;say(`賣了 ${fmt(z)} 金幣。`,'loot')}),{s:`${fmt(FUR[mv][1]/2)} 金幣`}):btn('放回去',()=>{EMV=-1;render()})}</div>`:''}<h2>選家具</h2><div class="tabs">${FGRP.map(([k,n])=>btn(n,()=>{EG=k;render()},{c:EG===k?'on':''})).join('')}</div><div class="furs">${ok.map(k=>btn(FUR[k][0],()=>{EF=k;EMV=-1;MSG=[];render()},{ic:furSvg(k),c:EF===k?'on':'',s:`${E.own[k]?`倉庫有 ${E.own[k]}`:`${fmt(FUR[k][1])} 金幣`}・${FUR[k][4]}${FUR[k][3]?`・氣氛 ${FUR[k][3]}`:''}${FUR[k][6]?`・${FUR[k][6]}`:''}`})).join('')}${no.map(k=>btn(FUR[k][0],()=>{},{ic:furSvg(k),dis:1,s:`名聲 ${FUR[k][5]} 開放${FUR[k][6]?`・${FUR[k][6]}`:''}`})).join('')}</div>
+ return `${eFTab(E)}${eRoom(E,cells)}<p class="sm">${mv?`拿著${FUR[mv][0]}，點另一格就搬過去${eFlo(E)>1?'，也可以換樓層':''}。`:`按住家具可以直接拖到別格。點空格放下「${FUR[EF][0]}」，點家具可以收起來或賣掉。數字是座位的舒適度：旁邊有裝飾、靠牆比較舒服，貼著爐子會熱，門邊比較吵。`}</p>${mv?`<div class="acts two">${btn('收起來',R(()=>{E.own[mv]=(E.own[mv]||0)+1;delete E.c[EMV];EMV=-1}),{s:'放進倉庫，之後免費擺回來'})}${FUR[mv][1]?btn('賣掉',R(()=>{const z=Math.round(FUR[mv][1]/2);h.z+=z;delete E.c[EMV];EMV=-1;say(`賣了 ${fmt(z)} 金幣。`,'loot')}),{s:`${fmt(FUR[mv][1]/2)} 金幣`}):btn('放回去',()=>{EMV=-1;render()})}</div>`:''}<h2>選家具</h2><div class="tabs">${FGRP.map(([k,n])=>btn(n,()=>{EG=k;render()},{c:EG===k?'on':''})).join('')}</div><div class="furs">${ok.map(k=>btn(FUR[k][0],()=>{EF=k;EMV=-1;MSG=[];render()},{ic:furSvg(k),c:EF===k?'on':'',s:`${E.own[k]?`倉庫有 ${E.own[k]}`:`${fmt(FUR[k][1])} 金幣`}・${FUR[k][4]}${FUR[k][3]?`・氣氛 ${FUR[k][3]}`:''}${FUR[k][6]?`・${FUR[k][6]}`:''}`})).join('')}${no.map(k=>btn(FUR[k][0],()=>{},{ic:furSvg(k),dis:1,s:`名聲 ${FUR[k][5]} 開放${FUR[k][6]?`・${FUR[k][6]}`:''}`})).join('')}</div>
  <h2>成套布置</h2><p class="sm">同一套擺出四種以上，就會有效果。</p>${tr(Object.entries(FSET).map(([n,x])=>{const c=setN(E,n);return row(`${n}　${c} / 4`,`${Object.keys(FUR).filter(k=>FUR[k][6]===n).map(k=>FUR[k][0]).join('、')}<br>${x[0]}`,c>=4?'有效':'')}))}
  <h2>地板和牆</h2><div class="tabs">${FLOOR.map((f,i)=>btn(f[0],()=>{E.fl=i;save();render()},{c:E.fl===i?'on':'',dis:E.rep<(f[3]||0)&&E.fl!==i})).join('')}</div><div class="tabs">${WALL.map((f,i)=>btn(f[0],()=>{E.wl=i;save();render()},{c:E.wl===i?'on':'',dis:E.rep<(f[2]||0)&&E.wl!==i})).join('')}</div><p class="sm">灰色的會隨著名聲開放。</p>${nx?`<h2>擴建</h2><div class="acts">${btn(`擴建成${nx[5]}`,R(()=>{if(E.rep<nx[4]||!pay(nx[3]))return;E.w=nx[0];E.h=nx[1];E.n2=nx[2];for(const i of eCells(E))if(eRes(E,i)&&E.c[i]){E.own[E.c[i]]=(E.own[E.c[i]]||0)+1;delete E.c[i]}EMV=-1;say(`店變成${nx[5]}了。${nx[2]>1?'右下角有樓梯，樓上可以再擺桌子和貨架。':'門口換了位置，看一下走道。'}`,'lv')}),{s:`${nx[0]} × ${nx[1]}${nx[2]>1?`，${nx[2]} 層樓`:''}・${fmt(nx[3])} 金幣・名聲 ${nx[4]}，現在 ${Math.floor(E.rep)}`,dis:h.z<nx[3]||E.rep<nx[4]})}</div>`:''}`}
 function eVCrew(E){const h=H(),mx=1+eLv(E);return `<p class="sm">現在的店可以請 ${mx} 位店員，已經請了 ${E.cr.length} 位。店變大就能請更多人。每位店員拿營業額的 6%。</p>${Object.entries(STF).map(([k,s])=>{const on=E.cr.includes(k);return `<div class="cardrow">${hero(s[1],s[2],'',1)}<div><b>${s[0]}</b>　${s[3]}<small>${s[6]}<br>${s[5]}</small>${on?btn('請他回家',R(()=>{eatTick();E.cr=E.cr.filter(x=>x!==k)}),{c:'ghost'}):btn('請來幫忙',R(()=>{if(E.cr.length>=mx||!E.met?.[k]&&!pay(s[4]))return;(E.met=E.met||{})[k]=1;if(!E.cr.length)E.last=Date.now();E.cr.push(k);say(`${s[0]}：${s[6]}`)}),{s:E.met?.[k]?'以前請過，不用再付':`${fmt(s[4])} 金幣`,dis:E.cr.length>=mx||!E.met?.[k]&&h.z<s[4]})}</div></div>`}).join('')}<div class="acts">${eAuB(E)}</div>${eTgt(E)}`}
@@ -4475,11 +4525,16 @@ FNV.ctch=()=>{const p=FN;return `<section class="top"><h1>接水果</h1>${p.st==
    時裝：h.look＝長相（0～47）＋48×第幾套，畫圖的地方自己會認，所以朋友也看得到。買過的記在 G.cos */
 const COS=[['海盜船長','三角帽和紅外套，手上拿彎刀。',120],['星夜禮服','高禮帽和長披風，適合參加舞會。',150],['雪地旅人','毛茸茸的帽子，走到哪裡都提著燈。',120],['王宮廚師','高高的廚師帽，用平底鍋打怪。',100],['南瓜夜行裝','頭上頂著南瓜，半夜出門不會撞到樹。',150],['花祭禮服','頭上戴花，手上也拿花。',150],['史萊姆布偶裝','從頭包到腳，魔物會多看你兩眼。',180],['黑龍鎧甲','黑鎧甲、紅披風，還有一把很大的劍。',320],['博士袍','方帽和長袍。機制問答考過 1200 分才能換。',100,()=>((G.fun&&G.fun.b||{}).quiz||0)>=1200,'問答要考過 1200 分'],['銀冠禮裝','只有王國的貴客才能穿的白色禮服。',480],
  ['偵探大衣','貝雷帽、短披肩和放大鏡，什麼都想查一查。',120],['大熊布偶裝','抱著一罐蜂蜜，走路會慢慢的。',180],['管家禮服','黑色燕尾服，端著茶和小蛋糕去打怪。',150],['茶館圍裙','綠洋裝配白圍裙，手上的茶壺是熱的。',130],['樂隊指揮','紅外套和高帽子，揮一揮指揮棒。',150],['沙漠長袍','白頭巾、橘色披肩，再大的太陽也不怕。',130],['機關師','護目鏡、皮圍裙，還有一支很大的扳手。',150],['流星法師','紫色短披風，頭上和杖上都有星星。',200],['骷髏夜裝','黑衣服上畫著骨頭，晚上看起來只剩骨頭。',200],['冰雪禮裝','冰做的王冠和長劍，太陽底下也不會化。',380],['蜜蜂裝','有觸角，有翅膀，背後還有一根刺。',160],['武道服','白道服、紅頭帶，拿一根長棍。',110],['蘑菇裝','頭上一朵大紅蘑菇，下雨天很好用。',140],['夏日海灘裝','草帽、花圈、游泳圈，手上還有一支冰棒。',120],
- ['蒼藍騎士鎧甲','銀色鎧甲、藍色披風，帽子上有長長的羽毛。',350],['獅心鎧甲','金色鎧甲，脖子圍著一圈鬃毛，肩膀上有獅子。',350],['兔子布偶裝','長耳朵、小尾巴，武器是一根紅蘿蔔。',180],['企鵝布偶裝','走路搖搖晃晃，手上抓著一條魚。',180],['花火浴衣','深藍浴衣，圓扇子，頭上別著花。',160],['神樂舞衣','白上衣、紅長裙，頭上的鈴鐺會響。',180],['赤甲武者','紅黑相間的鎧甲，頭盔上有兩支金角。',350],['學院制服','西裝外套和書包，男生女生的款式不一樣。',130],['水手制服','白帽子、藍領巾，手上拿著救生圈。',130],['黑夜伯爵','高領披風，手上那杯是葡萄汁。',220],['黑玫瑰禮服','黑紫色的禮服，武器是一朵很大的玫瑰。',220]];
+ ['蒼藍騎士鎧甲','銀色鎧甲、藍色披風，帽子上有長長的羽毛。',350],['獅心鎧甲','金色鎧甲，脖子圍著一圈鬃毛，肩膀上有獅子。',350],['兔子布偶裝','長耳朵、小尾巴，武器是一根紅蘿蔔。',180],['企鵝布偶裝','走路搖搖晃晃，手上抓著一條魚。',180],['花火浴衣','深藍浴衣，圓扇子，頭上別著花。',160],['神樂舞衣','白上衣、紅長裙，頭上的鈴鐺會響。',180],['赤甲武者','紅黑相間的鎧甲，頭盔上有兩支金角。',350],['學院制服','西裝外套和書包，男生女生的款式不一樣。',130],['水手制服','白帽子、藍領巾，手上拿著救生圈。',130],['黑夜伯爵','高領披風，手上那杯是葡萄汁。',220],['黑玫瑰禮服','黑紫色的禮服，武器是一朵很大的玫瑰。',220],
+ ['翠龍鎧甲','綠色龍鱗打成的鎧甲，肩膀是兩個龍頭。',340],['聖堂騎士','白底金邊的鎧甲，胸口有一枚星形徽章。',350],['黑薔薇騎士','黑色鎧甲，縫隙裡長出暗紅色的薔薇。',350],['古銅競技士','露出手臂的青銅護甲，頭盔上有一排紅鬃。',200],['霜狼戰甲','藍灰色的戰甲，披著一整張狼皮。',340],['狐狸布偶裝','橘色的大尾巴，手上拿著一片葉子。',170],['熊貓布偶裝','圓耳朵、黑眼圈，武器是一根竹子。',180],['小雞布偶裝','黃色絨毛，頭頂翹著一撮。',150],['青蛙雨衣','綠色雨衣，帽子上有兩顆眼睛。',140],
+ ['黑貓裝','黑色緊身衣、貓耳朵，腳步很輕。',180],['綿羊裝','一身捲捲的白毛，帽子兩邊有小角。',160],['鯊魚裝','帽子是張開的鯊魚嘴，背後有一片鰭。',190],['白狐祭服','白衣紅繩，戴著半張狐狸面具。',200],['月下忍裝','深藍色的夜行衣，臉遮住一半。',190],['櫻花振袖','粉色長袖和服，袖口落滿花瓣。',200],['浪人','舊外套、斗笠，腰間插著長刀。',160],['車站站長','深色制服和大盤帽，胸前掛著懷錶。',140],['護理師','淺色制服，帽子上有一顆愛心。',150],
+ ['消防隊','反光條外套和頭盔，扛著一把消防斧。',170],['飛行員','皮外套、飛行帽，護目鏡推在額頭上。',170],['咖啡師','襯衫配深色圍裙，手上有一只手沖壺。',140],['便利店員','條紋背心和名牌，補貨動作很熟練。',110],['棒球服','條紋球衣和球帽，扛著球棒。',130],['籃球服','無袖球衣，戴著護腕。',120],['郵差','斜背一個大郵包，帽子壓得很低。',120],['墮天使','黑色的翅膀，頭上的光環裂了一半。',420],['瘟疫醫生','長喙面具和黑色大衣，提著一盞燈。',200],
+ ['沙漠王者','金色飾帶和繃帶，手上是一支彎頭權杖。',210],['黑霧術士','兜帽底下看不清楚臉，衣襬像煙一樣。',210],['幽靈船長','破損的船長外套，帽子長了藤壺。',220],['純白禮服','白色長禮服，配一頂花冠。',400],['紅毯晚禮服','深紅色的晚禮服，走動時會發亮。',320],['劇院假面','半張白面具和黑斗篷，剛從後台走出來。',190],['撲克牌禮服','紅黑兩色，衣領上有四種花色。',180],['人魚禮服','裙襬像魚尾，綴著貝殼和珍珠。',220],['牛仔','寬邊帽、皮背心，腰上掛著套索。',150],
+ ['連帽外套','寬大的外套，脖子上掛著耳機。',120],['畫家','沾了顏料的罩衫，手上拿著調色盤。',120],['園丁','草帽、吊帶褲，拿著一支澆水壺。',110],['潛水服','銅製潛水頭盔，走在陸地上有點重。',190],['雨天風衣','卡其色風衣，撐著一把長傘。',150],['獵龍人','厚皮甲和龍骨護肩，背著一支長槍。',380],['滑雪裝','鮮豔的雪衣，護目鏡和一雙滑雪板。',140],['馬戲團長','紅色燕尾服，高帽和一條長鞭。',180],['花店老闆','圍裙口袋裡插著剪刀，手上捧著花束。',130]];
 /* 只有用獎牌才換得到的裝備，能力在 data.js 的 GEAR */
 const MDS=[['博士方帽',70],['幸運骰子',70],['史萊姆背包',80],['鐵平底鍋',90],['滑冰鞋',90],['寶箱盾牌',100],['敲鐘手套',120],['黃金彎刀',150],['礦工頭燈',150],['銀冠披風',200]];
-/* 時裝分類（編號從 1 開始），一次只列一類，手機才不用一口氣載三十幾張圖 */
-const COSG=[['鎧甲',[8,20,25,26,31]],['動物',[7,12,21,27,28]],['和風',[29,30,31,22]],['制服',[32,33,13,14,15,9]],['黑暗',[34,35,19,5,8]],['禮服',[2,6,10,20,35]],['冒險',[1,3,4,11,16,17,18,23,24]]];
+/* 時裝分類（編號從 1 開始），一次只列一類，手機才不用一口氣載八十張圖 */
+const COSG=[['鎧甲',[8,20,25,26,31,36,37,38,39,40]],['動物',[7,12,21,27,28,41,42,43,44,45,46,47]],['和風',[29,30,31,22,48,49,50,51]],['制服',[32,33,13,14,15,9,4,52,53,54,55,60]],['日常',[56,57,58,59,72,73,74,76,78,80,24]],['黑暗',[34,35,19,5,61,62,63,64,65,68]],['禮服',[2,6,10,66,67,69,70,79]],['冒險',[1,3,11,16,17,18,23,71,75,77]]];
 let CG=0;
 const cosN=()=>Math.floor((H().look||0)/LB);
 function cosPut(i){const h=H();h.look=h.look%LB+LB*i;save()}
@@ -4502,13 +4557,18 @@ FNV.shop=()=>`<section class="top"><h1>獎牌兌換所</h1>${msgs()}${mdBody()}<
 /* ---------- 時裝的能力 ---------- 順序和 COS 一樣。樣子和能力可以分開選：G.cfx 是「用哪一套的能力」，沒設就跟著身上穿的 */
 const COSF=[{zeny:6},{matk:24,sp:20},{q_水:8,hp:40},{pot:10},{atk:16,e_不死:8},{heal:6,int:3},{hp:120,luk:3},{atkp:5,e_龍:10,def:8},{xp:8,int:3},{xp:6,drop:8,hpp:4},
  {drop:4},{hpp:5,def:6},{sp:15},{heal:4},{luk:3},{q_火:8,hp:40},{e_機械:7},{matk:28,spp:4},{atk:18,crit:1},{matk:34,spp:6,q_水:10},{agi:4,flee:1},{atk:9},{q_毒:12},{q_火:8,sea:4},
- {def:16,hpp:6},{atkp:4,hpp:6},{luk:4,agi:3},{hpp:4,q_水:12},{flee:1},{heal:8,sreg:1},{atkp:5,cdmg:12},{xp:3},{sea:6},{matk:26,atk:14},{crit:1,cdmg:10}];
+ {def:16,hpp:6},{atkp:4,hpp:6},{luk:4,agi:3},{hpp:4,q_水:12},{flee:1},{heal:8,sreg:1},{atkp:5,cdmg:12},{xp:3},{sea:6},{matk:26,atk:14},{crit:1,cdmg:10},
+ {def:14,q_木:10,hpp:4},{e_惡魔:10,def:10,heal:4},{atkp:4,drain:2},{atk:20,hp:60},{q_水:12,atkp:3,agi:3},{luk:3,flee:2},{hpp:4,vit:4},{agi:3,zeny:3},{q_水:8,sea:4},{crit:2,agi:2},{sreg:1,hp:60},{sea:7,cdmg:6},
+ {matk:24,heal:4},{flee:2,crit:1,agi:2},{int:4,sp:30},{atk:16,cdmg:6},{spd:1,zeny:3},{heal:7,pot:4},{q_火:14,str:3},{dex:4,q_雷:8},{sp:25,sreg:1},{buy:3,sell:2},{atk:12,hit:4},{agi:4,hit:3},
+ {flee:1,xp:2},{matk:26,atkp:4},{q_毒:16,vdot:6},{matk:22,q_火:6,zeny:3},{matk:28,sp:20},{e_不死:10,sea:4},{hpp:4,spp:4,heal:4},{luk:5,drop:4},{cdmg:9},{luk:4,crit:1},{q_水:10,matk:16},{dex:3,atk:10},
+ {spd:1,flee:1},{int:3,dex:2},{pot:8,hp:40},{def:12,sea:5},{mdef:8,q_水:6},{e_龍:14,atkp:4},{q_水:9,agi:2},{beast:8,luk:3},{heal:4,sp:20}];
 const cosAb=()=>{if(!G||!G.h)return 0;const w=cosN(),own=G.cos||[];return G.cfx&&own.includes(G.cfx)?G.cfx:w},cosFx=()=>COSF[cosAb()-1]||{},cosBon=()=>{const n=Math.floor((G&&G.cos||[]).length/5);return n?{hp:n*30,luk:n}:{}};
-/* 裁縫店：每座城賣兩套，付金幣就有 */
-const WEAR={crown:[4,11],sail:[1,33],gold:[16,22],leaf:[3,23],star:[32,6],bay:[13,14],palm:[24,29],bell:[17,15]},cosZ=i=>COS[i-1][2]*70;
+/* 裁縫店：每座城賣八套，付金幣就有。剩下的十六套要用獎牌換或抽獎 */
+const WEAR={crown:[4,11,2,39,52,54,60,68],sail:[1,33,44,47,55,65,70,76],gold:[16,22,5,41,51,63,69,71],leaf:[3,23,12,43,46,48,74,78],star:[32,6,18,53,58,62,64,73],bay:[13,14,19,45,49,56,57,75],palm:[24,29,7,21,30,50,59,80],bell:[17,15,27,28,34,42,72,79]},cosZ=i=>COS[i-1][2]*70;
 const WEAR_T=i=>{const t=Object.keys(WEAR).find(t=>WEAR[t].includes(i));return t?TOWN[t].n:''};
 const WHOW={crown:'裁縫師量了量你的肩膀。「廚房的衣服和出門的外套，我這裡都有。」',sail:'店裡掛滿帽子，窗戶開著，有海風的味道。',gold:'老闆把布料一匹一匹攤開，讓你先摸摸看。',leaf:'屋子裡很暖，毛線和乾燥的花掛在一起。',star:'學院的制服都是在這裡訂做的，牆上貼著新生的名單。',bay:'櫃檯後面的人穿得很整齊，連袖口都燙過。',palm:'衣架直接擺在沙灘邊，布料很薄，乾得很快。',bell:'裁縫機一直響，桌上放著半件還沒縫好的外套。'};
-FAC.wear={n:'裁縫店',s:()=>`賣${WEAR[G.at].map(i=>COS[i-1][0]).join('、')}`,who:()=>WHOW[G.at],v(){const h=H(),own=G.cos||[];return WEAR[G.at].map(i=>{const c=COS[i-1],got=own.includes(i),on=cosN()===i,p=cosZ(i);return `<div class="gc"><div class="cardrow">${hero(h.job,h.look%LB+LB*i,'',0)}<div><b>${c[0]}</b><small>${c[1]}</small><small>${fxT(COSF[i-1])}</small>${got?btn(on?'脫下來':'穿上',R(()=>cosPut(on?0:i)),{c:on?'':'pri'}):btn('買這一套',R(()=>{if((G.cos||[]).includes(i)||!pay(p))return;G.cos=[...(G.cos||[]),i];cosPut(i);say(`買了「${c[0]}」，已經穿上了。`,'loot')}),{c:'pri',s:`${fmt(p)} 金幣`,dis:h.z<p})}</div></div></div>`}).join('')+`<p class="sm">每座城賣的不一樣。其他時裝可以用獎牌換，或在抽獎攤抽到。你有 ${own.length} / ${COS.length} 套，每收集五套，生命 +30、幸運 +1。</p><div class="acts">${btn('看全部的時裝',()=>{MT='cos';fnGo('shop')()})}</div>`}};
+let CWV=0;
+FAC.wear={n:'裁縫店',s:()=>`賣${WEAR[G.at].slice(0,2).map(i=>COS[i-1][0]).join('、')}等 ${WEAR[G.at].length} 套`,who:()=>WHOW[G.at],v(){const h=H(),own=G.cos||[],L=WEAR[G.at];if(!L.includes(CWV))CWV=L[0];const i=CWV,c=COS[i-1],got=own.includes(i),on=cosN()===i,p=cosZ(i);return `<div class="cosv"><div class="mecard">${hero(h.job,h.look%LB+LB*i,'',0,'walk')}<div><h1>${c[0]}</h1><p>${c[1]}</p><p>${fxT(COSF[i-1])}</p></div></div><div class="acts">${got?btn(on?'脫下來':'穿上',R(()=>cosPut(on?0:i)),{c:on?'':'pri'}):btn('買這一套',R(()=>{if((G.cos||[]).includes(i)||!pay(p))return;G.cos=[...(G.cos||[]),i];cosPut(i);say(`買了「${c[0]}」，已經穿上了。`,'loot')}),{c:'pri',s:h.z<p?`${fmt(p)} 金幣，還差 ${fmt(p-h.z)}`:`${fmt(p)} 金幣`,dis:h.z<p})}</div></div><div class="cosg w4">${L.map(n=>btn(`${hero(h.job,h.look%LB+LB*n,'',1)}<span>${COS[n-1][0]}</span><small>${cosN()===n?'穿著':own.includes(n)?'有了':fmt(cosZ(n))}</small>`,()=>{CWV=n;MSG=[];render()},{c:CWV===n?'on':'',al:COS[n-1][0]})).join('')}</div><p class="sm">點一套就能先試穿。每座城賣的不一樣，還有 ${COS.length-sum(Object.values(WEAR).map(w=>w.length))} 套只能用獎牌換或在抽獎攤抽到。你有 ${own.length} / ${COS.length} 套，每收集五套，生命 +30、幸運 +1。</p><div class="acts">${btn('看全部的時裝',()=>{MT='cos';fnGo('shop')()})}</div>`}};
 /* ---------- 抽獎攤 ---------- [累積機率,名稱]，畫面上的機率就是這張表 */
 const GCT=[['cos',1.5,'還沒有的時裝'],['leg',1.5,'傳說裝備'],['epic',6,'史詩裝備'],['card',8,'記憶碎片'],['gbox',9,'金寶箱'],['med',12,'獎牌 ×8'],['ore',16,'鋼錠或銀錠 ×3'],['fea',14,'復活羽毛 ×2'],['pot',32,'大治療藥水 ×5']],GCM=60,GCD=30;
 const gcP=()=>{const l=H().bl;return Math.round((1000+l*40+l*l*1.3)*(1-frd('gc')/100)/50)*50},gcLeft=()=>Math.max(0,GCD-(G.dl.gc||0));
