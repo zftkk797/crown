@@ -48,7 +48,7 @@
      &quot;.validate&quot;: &quot;newData.val() === now&quot;
     },
     &quot;b&quot;: {
-     &quot;.validate&quot;: &quot;(($id.matches(/^(crown|sail|gold|leaf|star|bay|palm|bell)_a[1-2]$/) &amp;&amp; newData.val() === 30000) || ($id.matches(/^(crown|sail|gold|leaf|star|bay|palm|bell)_b[1-3]$/) &amp;&amp; newData.val() === 12000) || ($id.matches(/^(crown|sail|gold|leaf|star|bay|palm|bell)_c[1-5]$/) &amp;&amp; newData.val() === 3000) || ($id.matches(/^c_(val|bri|lui|sun|oak|sea)$/) &amp;&amp; newData.val() === 40000) || ($id.matches(/^c_(ice|ash|moon|dus|rav|sky)$/) &amp;&amp; newData.val() === 80000))&quot;
+     &quot;.validate&quot;: &quot;(($id.matches(/^(crown|sail|gold|leaf|star|bay|palm|bell|n0[1-9]|n[1-3][0-9]|n40)_a[1-2]$/) &amp;&amp; newData.val() === 30000) || ($id.matches(/^(crown|sail|gold|leaf|star|bay|palm|bell|n0[1-9]|n[1-3][0-9]|n40)_b[1-3]$/) &amp;&amp; newData.val() === 12000) || ($id.matches(/^(crown|sail|gold|leaf|star|bay|palm|bell|n0[1-9]|n[1-3][0-9]|n40)_c[1-5]$/) &amp;&amp; newData.val() === 3000) || ($id.matches(/^c_(val|bri|lui|sun|oak|sea|n0[0-9])$/) &amp;&amp; newData.val() === 40000) || ($id.matches(/^c_(ice|ash|moon|dus|rav|sky|n1[0-9])$/) &amp;&amp; newData.val() === 80000) || ($id.matches(/^c_n2[0-9]$/) &amp;&amp; newData.val() === 150000))&quot;
     },
     &quot;p&quot;: {
      &quot;.validate&quot;: &quot;newData.isNumber() &amp;&amp; newData.val() &gt;= 1 &amp;&amp; newData.val() &lt;= 1000000000 &amp;&amp; newData.val() % 1 === 0&quot;
