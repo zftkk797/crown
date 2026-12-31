@@ -52,5 +52,6 @@ assert.equal(ctx.simulation.after-ctx.simulation.before,ctx.simulation.report.gr
 assert.equal(ctx.simulation.reservation,1);
 assert(ctx.simulation.report.paid.some(d=>d.n==='白帆烤魚'||d.n==='晶鹽白帆魚'));
 assert.equal(ctx.simulation.route,1);
+assert(run("kjShiftReport(eS()).includes(eS().kjReports[0].stars.toFixed(1)+'</strong>')"));
 run('save();G=load()');assert(run('eS().kjReports.length===1&&G.kj.active.p===1'));
 console.log('PASS: live shift engine, story reservation, payment ledger, settlement, persisted feedback and actual journey progress.');

@@ -91,9 +91,9 @@ function kjShiftLog(S,E,wage){
 function kjShiftReport(E){
   const L=Array.isArray(E.kjReports)?E.kjReports.filter(x=>x&&typeof x==='object'&&Number.isFinite(x.customers)&&Number.isFinite(x.gross)).slice(0,5):[];if(!L.length)return '';
   const r=L[0],p=L[1],fmtN=n=>fmt(Number.isFinite(n)?n:0);
-  const diff=p?r.customers-p.customers:0;
+  const diff=p?r.customers-p.customers:0,stars=n=>Number.isFinite(n)?n.toFixed(1):'0.0';
   const advice=!r.customers?'這一班沒有成交：先檢查菜單、備貨、桌位是否可達。':r.wait>20?'最長等待時間偏長。先試著把爐台移近桌區，或加一位外場；再對比下一班。':r.lost>r.customers*.35?'離席比例較高。先檢查座位數與價錢，不要急著增加廣告。':'這一班服務較順。下一班只改一個變因，例如售價或新菜，再比較結果。';
-  return '<details class="gc"><summary><b>營業回顧｜最近 '+L.length+' 班</b></summary><p>'+advice+'</p><div class="kj-stats"><div><strong>'+fmtN(r.customers)+'</strong><small>成交人數'+(p?'（'+(diff>=0?'+':'')+diff+'）':'')+'</small></div><div><strong>'+fmtN(r.lost)+'</strong><small>未成交</small></div><div><strong>'+fmtN(r.stars)+'</strong><small>平均星等</small></div></div><p>收款（含小費） '+fmtN(r.gross)+'・薪水 −'+fmtN(r.wage)+'・班中補貨 −'+fmtN(r.buy)+'<br><b>班中現金變動 '+fmtN(r.gross-r.wage-r.buy)+'</b><small>（不含班前備貨與原有庫存成本，不是全成本利潤）</small></p><p class="sm">最長待服務時間 '+fmtN(r.wait)+' 秒。</p>'+(Array.isArray(r.paid)&&r.paid.length?'<p>已付款菜色：'+r.paid.filter(d=>d&&typeof d.n==='string').map(d=>esc(d.n)+' ×'+fmtN(d.count)).join('、')+'</p>':'')+(p?'<p class="sm">前一班：成交 '+fmtN(p.customers)+'・未成交 '+fmtN(p.lost)+'・平均 '+fmtN(p.stars)+' 星。</p>':'')+'</details>'
+  return '<details class="gc"><summary><b>營業回顧｜最近 '+L.length+' 班</b></summary><p>'+advice+'</p><div class="kj-stats"><div><strong>'+fmtN(r.customers)+'</strong><small>成交人數'+(p?'（'+(diff>=0?'+':'')+diff+'）':'')+'</small></div><div><strong>'+fmtN(r.lost)+'</strong><small>未成交</small></div><div><strong>'+stars(r.stars)+'</strong><small>平均星等</small></div></div><p>收款（含小費） '+fmtN(r.gross)+'・薪水 −'+fmtN(r.wage)+'・班中補貨 −'+fmtN(r.buy)+'<br><b>班中現金變動 '+fmtN(r.gross-r.wage-r.buy)+'</b><small>（不含班前備貨與原有庫存成本，不是全成本利潤）</small></p><p class="sm">最長待服務時間 '+fmtN(r.wait)+' 秒。</p>'+(Array.isArray(r.paid)&&r.paid.length?'<p>已付款菜色：'+r.paid.filter(d=>d&&typeof d.n==='string').map(d=>esc(d.n)+' ×'+fmtN(d.count)).join('、')+'</p>':'')+(p?'<p class="sm">前一班：成交 '+fmtN(p.customers)+'・未成交 '+fmtN(p.lost)+'・平均 '+stars(p.stars)+' 星。</p>':'')+'</details>'
 }
 function kjRaidLoot(id,df){if(id!=='res')return;const n=KJ.drop(G,2+df);if(n)say('水庫的寶箱還有藍沼晶鹽 ×'+n+'，已收進王國手札。','loot')}
 function kjOpen(){if(!G||!G.h||F||G.dg||G.idle||SR||PT.role==='guest')return;V='now';SUB='';PLAY={k:'journey'};MSG=[];KJ.state(G);save();render();scrollTo(0,0)}
@@ -107,7 +107,14 @@ function kjPanel(){
   const outcome=()=>s.done.length?'<h2>已寫進手札</h2>'+s.done.map((r,i)=>'<div class="gc"><b>'+KJ.chapters[i].title+'：'+KJ.chapters[i].routes[r].name+'</b><p>'+KJ.chapters[i].routes[r].result+'</p></div>').join(''):'';
   let story='';
   if(c){
-    story='<h2>第 '+(s.done.length+1)+' 段：'+c.title+'</h2><p class="lead">'+c.intro+'</p>';
+    const bridge=[
+      [],
+      ['你把晶鹽袋上的印記畫在手札。漁婦看見它，認出海上的舊航線。','漁夫記得你沒有逼他說出秘密，只想替旅人留一口熱食。'],
+      ['吃到魚的客人留了紙條，問這座店下次什麼時候開門。','碼頭上有人把你的魚分給剛到岸的旅人，他們在找一處能坐下的地方。'],
+      ['木匠把一盞燈掛在你經常走過的門口。那裡開始有人等朋友一起吃飯。','有旅商照你的地圖走了一趟，回來時在空白處補上了一個新的歇腳點。']
+    ];
+    const extra=s.done.length?bridge[s.done.length]?.[s.done[s.done.length-1]]:'';
+    story='<h2>第 '+(s.done.length+1)+' 段：'+c.title+'</h2>'+(extra?'<p class="note">'+extra+'</p>':'')+'<p class="lead">'+c.intro+'</p>';
     if(!a)story+='<div class="acts">'+c.routes.map((r,i)=>btn(r.name,act(()=>KJ.choose(G,i)),{c:'pri',s:label(r)})).join('')+'</div><p class="sm">兩條路只需選一條。完成前可以改選，沒有期限。</p>';
     else{const r=c.routes[a.r];story+='<div class="gc"><b>'+r.name+'</b><p>'+r.action+'</p><p>進度 '+a.p+' / '+r.need+'</p>'+bar(a.p,r.need,'mp')+'<div class="acts">'+(a.p===r.need?btn('寫下結果',act(()=>{const q=KJ.finish(G);if(q)say(q.result+' 獲得晶鹽 '+q.salt+'、旅印 '+q.seals+'。','loot')}),{c:'gold'}):here(r))+btn('改走另一條路（重設本段進度）',act(()=>KJ.abandon(G)),{c:'ghost'})+'</div></div>'}
   }else{
