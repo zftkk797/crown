@@ -1,0 +1,56 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto'),path=require('node:path');
+const d=path.resolve(__dirname,'..'),html=fs.readFileSync(d+'/index.html','utf8');
+const script=html.match(/<script>\s*\/\* ================= 資料[\s\S]*?<\/script>/)[0].slice(8,-9);
+const code=script.slice(0,script.indexOf('G=load();if(G){'));
+const nodes=new Map(),kv=new Map();
+const make=()=>({innerHTML:'',innerText:'',value:'',style:{setProperty(){}},dataset:{},classList:{add(){},remove(){},toggle(){}},addEventListener(){},removeEventListener(){},querySelector(){return null},querySelectorAll(){return []},setAttribute(){},focus(){},appendChild(){},getBoundingClientRect(){return {width:390,height:600}}});
+const ctx={console,Date,Math,TextEncoder,TextDecoder,URL,crypto:crypto.webcrypto,performance:{now:()=>0},localStorage:{getItem:k=>kv.get(k)||null,setItem:(k,v)=>kv.set(k,v),removeItem:k=>kv.delete(k)},document:{body:make(),documentElement:make(),hidden:false,getElementById:k=>{if(!nodes.has(k))nodes.set(k,make());return nodes.get(k)},querySelector(){return null},querySelectorAll(){return []},createElement:make,addEventListener(){},removeEventListener(){}},location:{protocol:'http:',href:'http://local/',search:'',hash:'',reload(){}},navigator:{language:'zh-TW',userAgent:'test',clipboard:{}},Image:class{decode(){return Promise.resolve()}},setTimeout(){return 0},clearTimeout(){},setInterval(){return 0},clearInterval(){},addEventListener(){},removeEventListener(){},requestAnimationFrame(){return 0},cancelAnimationFrame(){},scrollTo(){},scrollY:0,innerWidth:390,innerHeight:844,matchMedia:()=>({matches:false,addEventListener(){}}),btoa:s=>Buffer.from(s,'binary').toString('base64'),atob:s=>Buffer.from(s,'base64').toString('binary')};
+ctx.window=ctx;ctx.self=ctx;vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(d+'/journey.js','utf8'),ctx);
+vm.runInContext(code,ctx,{timeout:15000});
+const run=s=>vm.runInContext(s,ctx,{timeout:10000});
+assert(run("vNew().includes('race-bust-v1')"));
+run("NW.shop=1;begin('bell','測試角色',0,0);PLAYV.journey=kjPanel;");
+assert(run("G.h.n==='測試角色'"));
+assert(run("G.eat!=null"));
+run("kjOpen()");
+assert(nodes.get('app').innerHTML.includes('潮聲的來信'));
+run("KJ.choose(G,0);goalAdd('kill',3);KJ.finish(G);save();");
+assert(run("G.kj.salt===3 && G.kj.done.length===1"));
+run("kjRecipe(eS(),KJ.recipes[0]);kjRecipe(eS(),KJ.recipes[1]);kjRecipe(eS(),KJ.recipes[1]);");
+assert(run("eS().menu.filter(KJ.isJourneyFish).length===2"));
+assert(run("ePlan(eS()).every(x=>x[0]!=='藍沼晶鹽')"));
+assert(run("KJ.transfer(G,eS(),eCap(eS())-eHave(eS()))===3"));
+assert(run("eS().ing['藍沼晶鹽']===3"));
+run("const special=eS().menu.find(d=>d.L.includes('藍沼晶鹽'));eS().ing['白魚']=5;eS().ing['香草']=5;KJ.choose(G,0);eUse(eS(),special);kjSale(special);eUse(eS(),special);kjSale(special);");
+assert(run("eS().ing['藍沼晶鹽']===1"));
+assert(run("KJ.finish(G)!==null"));
+run("save();G=load();");
+assert(run("G.kj.done.length===2&&G.eat.ing['藍沼晶鹽']===1"));
+run("PLAY={k:'journey'};render()");
+assert(nodes.get('app').innerHTML.includes('街角亮起一盞燈'));
+assert(run("eVBuy(eS()).includes('藍沼晶鹽')===false")); // never offer limited resource at market
+console.log('PASS: actual game declarations, startup/new-player HTML, restaurant ownership, resource plan, recipe rendering, ingredient consumption, journey progress and actual save/load.');
+
+// Actual game simulation: run complete operating shift, including named story reservation,
+// manual service queue, in-game walk/cook/eat timers, dish payment, settlement and persisted report.
+run(`const Etest=eS();Etest.menu.forEach(d=>d.on=KJ.isJourneyFish(d)?1:0);Etest.ing={'白魚':20,'香草':20,'鹽':20,'藍沼晶鹽':3};Etest.goods={};Etest.au=0;
+  Etest.menu.forEach(d=>{if(d.on)d.p=dV(d)});Etest.rq=3;KJ.choose(G,0);
+  const reservation=rvL(Etest)[3];if(!reservation.kj||!rvChk(Etest,reservation).ok)throw Error('reservation unavailable');
+  const before=Etest.box;srPaint=()=>{};srStart();
+  let started=!!SR,steps=0;while(SR&&steps++<24000){
+   const a=SR.A[0];for(const c of SR.C)if(ACTV(c)&&a.tg!==c.id&&!a.q.includes(c.id))a.q.push(c.id);
+   srStep(.12)
+  }
+  if(!started||SR)throw Error('shift did not end');
+  globalThis.simulation={before,after:Etest.box,report:Etest.kjReports?.[0],route:G.kj.active.p,reservation:rvS(Etest)[3]};
+`);
+console.log('Shift simulation:',ctx.simulation);
+assert(ctx.simulation.report.customers>=3);
+assert(ctx.simulation.report.gross>0);
+assert.equal(ctx.simulation.after-ctx.simulation.before,ctx.simulation.report.gross-ctx.simulation.report.wage-ctx.simulation.report.buy);
+assert.equal(ctx.simulation.reservation,1);
+assert(ctx.simulation.report.paid.some(d=>d.n==='白帆烤魚'||d.n==='晶鹽白帆魚'));
+assert.equal(ctx.simulation.route,1);
+run('save();G=load()');assert(run('eS().kjReports.length===1&&G.kj.active.p===1'));
+console.log('PASS: live shift engine, story reservation, payment ledger, settlement, persisted feedback and actual journey progress.');
