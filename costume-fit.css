@@ -1,0 +1,4 @@
+.cf-stage{display:flex;flex-direction:column;align-items:center;text-align:center;background:radial-gradient(ellipse at 50% 24%,#415d76,#22364d 65%,#1a2a3c);border:1px solid #c3a86b;border-radius:15px;margin:12px 0;padding:16px 9px;color:#f1eee4;overflow:hidden}
+.cf-stage svg.hero2{width:145px;height:205px;max-width:100%;overflow:visible;filter:drop-shadow(0 3px 4px #101a2490)}
+.cf-stage h2{margin:5px 0;color:#fff3db;font-size:21px}.cf-stage h2:before{display:none}.cf-stage p{font-size:14px;margin:6px 0 0;color:#e2e7ed}.cf-stage small{color:#c7d3e2}
+.cf-grid{margin-top:12px}.cf-grid button{min-width:0}.cf-grid span{overflow-wrap:anywhere}.cf .acts.two{grid-template-columns:repeat(2,minmax(0,1fr))}

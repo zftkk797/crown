@@ -4,11 +4,12 @@ const script=html.match(/<script>\s*\/\* ================= 資料[\s\S]*?<\/scri
 const code=script.slice(0,script.indexOf('G=load();if(G){'));
 const nodes=new Map(),kv=new Map();
 const make=()=>({innerHTML:'',innerText:'',value:'',style:{setProperty(){}},dataset:{},classList:{add(){},remove(){},toggle(){}},addEventListener(){},removeEventListener(){},querySelector(){return null},querySelectorAll(){return []},setAttribute(){},focus(){},appendChild(){},getBoundingClientRect(){return {width:390,height:600}}});
-const ctx={console,Date,Math,TextEncoder,TextDecoder,URL,crypto:crypto.webcrypto,performance:{now:()=>0},localStorage:{getItem:k=>kv.get(k)||null,setItem:(k,v)=>kv.set(k,v),removeItem:k=>kv.delete(k)},document:{body:make(),documentElement:make(),hidden:false,getElementById:k=>{if(!nodes.has(k))nodes.set(k,make());return nodes.get(k)},querySelector(){return null},querySelectorAll(){return []},createElement:make,addEventListener(){},removeEventListener(){}},location:{protocol:'http:',href:'http://local/',search:'',hash:'',reload(){}},navigator:{language:'zh-TW',userAgent:'test',clipboard:{}},Image:class{decode(){return Promise.resolve()}},setTimeout(){return 0},clearTimeout(){},setInterval(){return 0},clearInterval(){},addEventListener(){},removeEventListener(){},requestAnimationFrame(){return 0},cancelAnimationFrame(){},scrollTo(){},scrollY:0,innerWidth:390,innerHeight:844,matchMedia:()=>({matches:false,addEventListener(){}}),btoa:s=>Buffer.from(s,'binary').toString('base64'),atob:s=>Buffer.from(s,'base64').toString('binary')};
+const ctx={console,Date,Math,TextEncoder,TextDecoder,URL,crypto:crypto.webcrypto,performance:{now:()=>0},localStorage:{getItem:k=>kv.get(k)||null,setItem:(k,v)=>kv.set(k,v),removeItem:k=>kv.delete(k)},document:{body:make(),documentElement:make(),hidden:false,getElementById:k=>{if(!nodes.has(k))nodes.set(k,make());return nodes.get(k)},querySelector(){return null},querySelectorAll(){return []},createElement:make,addEventListener(){},removeEventListener(){}},location:{protocol:'http:',href:'http://local/',search:'',hash:'',reload(){}},navigator:{language:'zh-TW',userAgent:'test',clipboard:{}},Image:class{decode(){return Promise.resolve()} addEventListener(){}},setTimeout(){return 0},clearTimeout(){},setInterval(){return 0},clearInterval(){},addEventListener(){},removeEventListener(){},requestAnimationFrame(){return 0},cancelAnimationFrame(){},scrollTo(){},scrollY:0,innerWidth:390,innerHeight:844,matchMedia:()=>({matches:false,addEventListener(){}}),btoa:s=>Buffer.from(s,'binary').toString('base64'),atob:s=>Buffer.from(s,'base64').toString('binary')};
 ctx.window=ctx;ctx.self=ctx;vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(d+'/journey.js','utf8'),ctx);
 vm.runInContext(fs.readFileSync(d+'/polish.js','utf8'),ctx);
 vm.runInContext(fs.readFileSync(d+'/living.js','utf8'),ctx);
+vm.runInContext(fs.readFileSync(d+'/costume-fit.js','utf8'),ctx);
 vm.runInContext(code,ctx,{timeout:15000});
 const run=s=>vm.runInContext(s,ctx,{timeout:10000});
 assert(run("vNew().includes('race-bust-v1')"));
@@ -101,3 +102,10 @@ console.log('Regional dishes:',run("Object.entries(LWorld.towns).map(([k,d])=>[k
 run(`G.at='crown';G.stall.t='sail';LWorld.choose(G,'sail',1);const off=eS();off.menu=[{id:'offfish',n:'海味鮮湯',m:'煮',L:['白魚','貝肉','魚露','鹽'],p:1,on:1,x:0}];off.menu[0].p=dV(off.menu[0]);off.ing={'白魚':15,'貝肉':15,'魚露':15,'鹽':15};off.goods={};off.cr=['tim'];off.open=1;off.au=0;off.last=Date.now()-6*36e5;eatTick1();`);
 assert(run("LWorld.town(G,'sail').a.p===3&&G.at==='crown'"));
 console.log('PASS: actual offline shop sales advance the correct town while player is elsewhere.');
+
+// Fitting room does not alter character data.
+run("G.at='crown';const fittedSave=JSON.stringify(G);V='now';SUB='wear';PLAY=null;cosFitOpen(120)");
+assert(nodes.get('app').innerHTML.includes('王國試衣間')&&nodes.get('app').innerHTML.includes('原初聖者'));
+run("CFIT.race=6;CFIT.sex=1;CFIT.variant=2;CFIT.pose='atk';CFIT.dye=4;CFIT.weapon=true;render();cosFitBack()");
+assert(run("CFIT===null&&V==='now'&&SUB==='wear'&&JSON.stringify(G)===fittedSave"));
+console.log('PASS: fitting room no save changes, return to original view.');
