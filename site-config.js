@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   let remaining=2; const finish=()=>document.documentElement.classList.remove('art-pending');
   setTimeout(finish,7000); // 網路或裝置異常時仍可使用原來的遊戲
   for(const f of ['hero.js','create.js']){
-    const s=document.createElement('script');s.src=f+'?v=costume2';s.async=false;
+    const s=document.createElement('script');s.src=f+'?v=redraw1';s.async=false;
     s.onload=s.onerror=()=>{if(--remaining===0)finish()};document.body.append(s)
   }
 });
