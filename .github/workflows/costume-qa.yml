@@ -1,0 +1,30 @@
+name: Costume mobile QA
+on:
+  pull_request:
+    paths:
+      - 'hero.js'
+      - 'costume-drawn-data.js'
+      - 'costume-art.js'
+      - 'n/b-cost-*.webp'
+      - 'n/drawn-*.webp'
+      - 'tools/test_redraw_mobile.cjs'
+      - '.github/workflows/costume-qa.yml'
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tools/test_redraw_mobile.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: costume-mobile-review
+          path: /tmp/redraw-mobile-*.png
