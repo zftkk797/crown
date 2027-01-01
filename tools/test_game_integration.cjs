@@ -7,6 +7,7 @@ const make=()=>({innerHTML:'',innerText:'',value:'',style:{setProperty(){}},data
 const ctx={console,Date,Math,TextEncoder,TextDecoder,URL,crypto:crypto.webcrypto,performance:{now:()=>0},localStorage:{getItem:k=>kv.get(k)||null,setItem:(k,v)=>kv.set(k,v),removeItem:k=>kv.delete(k)},document:{body:make(),documentElement:make(),hidden:false,getElementById:k=>{if(!nodes.has(k))nodes.set(k,make());return nodes.get(k)},querySelector(){return null},querySelectorAll(){return []},createElement:make,addEventListener(){},removeEventListener(){}},location:{protocol:'http:',href:'http://local/',search:'',hash:'',reload(){}},navigator:{language:'zh-TW',userAgent:'test',clipboard:{}},Image:class{decode(){return Promise.resolve()}},setTimeout(){return 0},clearTimeout(){},setInterval(){return 0},clearInterval(){},addEventListener(){},removeEventListener(){},requestAnimationFrame(){return 0},cancelAnimationFrame(){},scrollTo(){},scrollY:0,innerWidth:390,innerHeight:844,matchMedia:()=>({matches:false,addEventListener(){}}),btoa:s=>Buffer.from(s,'binary').toString('base64'),atob:s=>Buffer.from(s,'base64').toString('binary')};
 ctx.window=ctx;ctx.self=ctx;vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(d+'/journey.js','utf8'),ctx);
+vm.runInContext(fs.readFileSync(d+'/polish.js','utf8'),ctx);
 vm.runInContext(code,ctx,{timeout:15000});
 const run=s=>vm.runInContext(s,ctx,{timeout:10000});
 assert(run("vNew().includes('race-bust-v1')"));
@@ -55,3 +56,13 @@ assert.equal(ctx.simulation.route,1);
 assert(run("kjShiftReport(eS()).includes(eS().kjReports[0].stars.toFixed(1)+'</strong>')"));
 run('save();G=load()');assert(run('eS().kjReports.length===1&&G.kj.active.p===1'));
 console.log('PASS: live shift engine, story reservation, payment ledger, settlement, persisted feedback and actual journey progress.');
+
+// Actual event hooks feed life journal, and one-time materials survive a save/reload.
+run("goalAdd('walk',3);goalAdd('talk',2);const prevSeal=KJ.state(G).seals;kmClaim(2);save();G=load()");
+assert(run("KM.state(G).tiers[2]===1 && KJ.state(G).seals===prevSeal+1"));
+run("kmClaim(2);");assert(run("KJ.state(G).seals===prevSeal+1"));
+assert(run("KM.state(G).count.cook>0 && KM.state(G).count.shift>=1"));
+assert(run("kmPanel().includes('王國生活誌') && kmPanel().includes('旅行記錄者')"));
+assert(run("lkP(plPeace(lkMk(24,{w:6,t:2,s:1})).l).w===0 && lkP(plPeace(lkMk(24,{w:6,t:2,s:1})).l).t===2"));
+assert(run("['till','stove','seat','cloth','sofa','shelf','glass','ice','rug','plant','lamp','book','range','fire'].every(k=>furSvg(k).includes('<rect'))"));
+console.log('PASS: event hooks, life journal reward and save, peace-mode look, furniture render.');

@@ -17,7 +17,7 @@ const HAND={m:{stand:[115,161,161,158,118,161,161,157],walk:[102,150,166,136,121
 f:{stand:[121,160,150,158,121,160,150,158],walk:[106,149,162,137,122,155,150,152,105,149,157,138,114,156,150,156],slash:[111,152,154,149,112,96,158,138,166,168,104,160,127,145,149,145],thrust:[116,141,149,145,108,141,148,145,179,124,116,141,121,142,154,141],shoot:[109,124,174,132,109,126,162,133,124,119,180,124,121,144,157,143],cast:[133,135,151,135,104,117,155,116,139,127,165,126,106,157,145,155],strum:[133,138,151,125,129,139,147,127,122,130,145,136,117,146,138,143]}};
 const SHOOTC={m:[105,116,159,110,105,116,159,110,126,127,168,122,88,130,175,122],f:[106,118,171,124,106,118,171,124,124,125,171,124,90,132,169,132]};
 /* 武器的角度：0 朝右、逆時針。站和走用 idle */
-const ANG={slash:[165,125,-28,200],thrust:[8,8,0,8],cast:[80,100,38,95],shoot:[0,0,0,0],strum:[0,0,0,0]},IDLE={'匕':205,'劍':205,'巨劍':215,'矛':96,'杖':96,'鈍':210,'斧':215,'通':96,'腕刃':-60};
+const ANG={slash:[165,125,-28,200],thrust:[8,8,0,8],cast:[80,100,38,95],shoot:[0,0,0,0],strum:[0,0,0,0]},IDLE={'匕':220,'劍':232,'巨劍':217,'矛':72,'杖':72,'鈍':245,'斧':235,'通':96,'腕刃':-60};
 const img={},trim=()=>{const L=Object.keys(img).filter(k=>/^[bh]-/.test(k));for(const k of L.slice(0,-12)){const u=img[k].u;if(u)URL.revokeObjectURL(u);delete img[k]}},load=f=>img[f]||(img[f]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>{delete img[f];no(new Error(f))};const u=N_+f+'.webp'+Q;/* 先抓成 blob，畫布才讀得到像素（試玩版的網頁框裡直接用圖會被擋） */fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{i.src=URL.createObjectURL(b);if(img[f])img[f].u=i.src}).catch(()=>{i.src=u})}));
 /* iPhone 的畫布總量有上限（約 384 MB），而且丟掉的畫布不會馬上還回去，所以畫布一律重複用，疊完一個人就全部收回 */
 let pool=[],used=[];const cv=(w,h)=>{const c=pool.pop()||document.createElement('canvas');c.width=w;c.height=h;used.push(c);return c},own=c=>{used=used.filter(x=>x!==c);return c},free=()=>{pool.push(...used);used=[];while(pool.length>120){const c=pool.pop();c.width=c.height=0}},cx=c=>c.getContext('2d',{willReadFrequently:true});
@@ -29,6 +29,17 @@ const crisp=c=>{const g=cx(c),d=g.getImageData(0,0,c.width,c.height),a=d.data;fo
 const acc={};async function item(sh,r){const k=sh+r[0]+'_'+r[1];if(!acc[k]){const im=await load(sh);acc[k]=own(put(up2(up2(px(im,r[0],r[1],r[2],r[3])))));const L=Object.keys(acc);if(L.length>24){const c=acc[L[0]];delete acc[L[0]];c.width=c.height=0}}const c=acc[k];delete acc[k];return acc[k]=c/* 剛用過的排到最後，才不會丟掉正在用的 */}
 /* 把一件東西畫到 256 的格子上：抓點 gx,gy（原圖座標）放在 x,y，轉 deg 度 */
 function stamp(im,gx,gy,x,y,s,deg){const c=cv(256,256),g=cx(c);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.translate(x,y);g.rotate(-deg*Math.PI/180);g.scale(s/4,s/4);g.drawImage(im,-gx*4,-gy*4);return crisp(c)}
+/* Weapons were drawn as tiny inventory-sized art. Normalize the actual
+   silhouette to the character hand scale, then add a crisp dark pixel edge.
+   No change to the equipment ID, stats, or source artwork. */
+function weaponScale(W,dw){const type=W[7],size=Math.max(W[2],W[3]);
+ const limits={'匕':[48,57],'劍':[55,81],'巨劍':[76,101],'矛':[100,127],'杖':[96,125],'弓':[64,105],'斧':[66,101],'鈍':[50,88],'銃':[42,85],'琴':[50,86],'書':[29,56],'拳套':[18,32],'腕刃':[25,45],'通':[42,90]}[type]||[36,96];
+ const target=Math.max(limits[0],Math.min(limits[1],size*1.7));return target/Math.max(1,size)*(dw?.86:1)}
+function stampWeapon(im,gx,gy,x,y,s,deg){const c=stamp(im,gx,gy,x,y,s,deg),g=cx(c),d=g.getImageData(0,0,256,256),a=d.data,o=new ImageData(256,256),v=o.data;
+ for(let y=1;y<255;y++)for(let x=1;x<255;x++){const i=(y*256+x)*4;if(a[i+3])continue;let found=false;
+  for(const k of [-256,-1,1,256,-257,-255,255,257])if(a[i+k*4+3]){found=true;break}
+  if(found){v[i]=35;v[i+1]=30;v[i+2]=39;v[i+3]=255}}
+ const r=put(o);cx(r).drawImage(c,0,0);return r}
 const hue=(r,g,b,deg)=>{const m=Math.max(r,g,b),n=Math.min(r,g,b),c=m-n;if(c<14)return null;let h=m===r?((g-b)/c+6)%6:m===g?(b-r)/c+2:(r-g)/c+4;h=(h+deg/60+12)%6;const x=c*(1-Math.abs(h%2-1)),i=Math.floor(h),t=[[c,x,0],[x,c,0],[0,c,x],[0,x,c],[x,0,c],[c,0,x]][i];return [t[0]+n,t[1]+n,t[2]+n]};
 const LUM=(252*.3+212*.6+168*.1);
 /* 本來就有翅膀的時裝 */
@@ -67,27 +78,30 @@ async function build(o,one){
   /* 頭飾 */
   if(ti){const r=D.T[o.t-1],ty_=cY-hd.t,lion=LT[o.t-1]==='獅鬃頭套',s=(dw?Math.min(1.75,(hd.t+2)/30):(hd.t+2)/30)*(lion?1.12:1),tc=stamp(ti,61-r[4],23-r[5],cX-(lion?3:10),lion?cY-47:ty_+(big?12:2),s,ph==='slash'&&q===2||k===4?-10:ph==='down'?-14:0);if(lion){const z=cx(tc);z.setTransform(1,0,0,1,0,0);z.globalCompositeOperation='destination-out';z.beginPath();z.ellipse(cX-3,cY-13.5,16.2,15.3,0,0,7);z.fill()}if(dyd&&LT[o.t-1]==='c'+o.co){const z=cx(tc),d=z.getImageData(0,0,256,256);paint(d.data,null,dyd);z.putImageData(d,0,0)}g.drawImage(tc,0,0)}
   /* 武器，再把手蓋回去 */
-  if(ph!=='down'){const T=bd.k==='c'&&ph==='shoot'?SHOOTC[o.s]:HA[ph],[ax,ay]=fit(T[q*4],T[q*4+1]),[fx,fy]=fit(T[q*4+2],T[q*4+3]),ws=(dw?1.4:1.65)*(ty==='匕'?1.35:1),hand=(x,y,r=9)=>{/* 只蓋手（離中心最近的那塊皮膚和它的黑邊），不能連旁邊的衣服一起蓋，不然刀柄會不見。戴手套的找不到皮膚，就蓋小一點的圓 */
+  if(ph!=='down'){const T=bd.k==='c'&&ph==='shoot'?SHOOTC[o.s]:HA[ph],baseBody=D.B['salt-'+o.s],dx=bd.n[f*2]-baseBody.n[f*2],dy=bd.n[f*2+1]-baseBody.n[f*2+1],[ax,ay]=fit(T[q*4]+dx,T[q*4+1]+dy),[fx,fy]=fit(T[q*4+2]+dx,T[q*4+3]+dy),ws=W?weaponScale(W,dw):(dw?1.4:1.65),hand=(x,y,r=9)=>{/* 只蓋手（離中心最近的那塊皮膚和它的黑邊），不能連旁邊的衣服一起蓋，不然刀柄會不見。戴手套的找不到皮膚，就蓋小一點的圓 */
     x=Math.round(x);y=Math.round(y);const S=sm.data,A=b.data,inn=(X,Y,q)=>(X-x)**2+(Y-y)**2<=q*q;let bx=-1,bd=99;for(let Y=y-r;Y<=y+r;Y++)for(let X=x-r;X<=x+r;X++){const e=(X-x)**2+(Y-y)**2;if(e<bd&&S[(Y*256+X)*4+3]){bd=e;bx=Y*256+X}}
     const o=new ImageData(256,256),O=o.data,cp=i=>{for(let e=0;e<4;e++)O[i*4+e]=A[i*4+e]};let n=0;if(bx>=0){const Z=[bx],V=new Set(Z);while(Z.length){const i=Z.pop();n++;for(const e of [1,-1,256,-256]){const j=i+e,X=j&255,Y=j>>8;if(V.has(j)||!inn(X,Y,r))continue;if(S[j*4+3]){V.add(j);Z.push(j)}else if(A[j*4]+A[j*4+1]+A[j*4+2]<200)cp(j)}cp(i)}}
     if(n<18)for(let Y=y-6;Y<=y+6;Y++)for(let X=x-6;X<=x+6;X++)if(inn(X,Y,5.5))cp(Y*256+X);g.drawImage(put(o),0,0)};
-   if(si&&!(ph==='slash'&&q===2)){const r=D.S[o.sh-1];g.drawImage(stamp(si,r[2]/2,r[3]/2,fx+2,fy-4,ws,0),0,0)}
+   if(si&&!(ph==='slash'&&q===2)){const r=D.S[o.sh-1];g.drawImage(stamp(si,r[2]/2,r[3]/2,fx+2,fy-4,dw?1.4:1.65,0),0,0)}
    if(wi){const inA=ph!=='stand'&&ph!=='walk';
-    if(ty==='弓'){const a=inA&&ph==='shoot',x=a?fx:ax,y=a?fy:ay;g.drawImage(stamp(wi,W[4],W[5],x,y,ws,a?0:-18),0,0);hand(x,y,7)}
-    else if(ty==='銃'){const a=inA;g.drawImage(stamp(wi,W[4],W[5],a?(ax*2+fx)/3:ax,a?(ay*2+fy)/3+2:ay,ws,a?Math.atan2(ay-fy,fx-ax)*57.3*.5:-62),0,0);hand(ax,ay,8);if(a)hand(fx,fy,7)}
-    else if(ty==='琴'){const a=ph==='strum';g.drawImage(stamp(wi,W[4],W[5],a?nx+3:nx-13,a?ny+44:ny+40,ws*1.05,a?0:60),0,0);if(a){hand(ax,ay,9);hand(fx,fy,9)}}
-    else if(ty==='書'){g.drawImage(stamp(wi,W[4],W[5],inA?fx+2:ax,inA?fy-9:ay-3,ws*1.1,0),0,0);hand(inA?fx:ax,inA?fy+2:ay+3,7)}
-    else if(ty==='拳套'||ty==='腕刃'){const d=ty==='腕刃'?(inA?(ph==='thrust'?0:ANG[act][q]):-60)-W[6]:0;for(const [x,y] of [[ax,ay],[fx,fy]])g.drawImage(stamp(wi,W[4],W[5],x,y,ws,d),0,0)}
-    else{const a=inA?(ACTOF[ty]!==ph&&ph==='cast'?[80,100,38,95]:ANG[ph])[q]:IDLE[ty]??96;g.drawImage(stamp(wi,W[4],W[5],ax,ay,ws,a-W[6]),0,0);hand(ax,ay)}}}
+    if(ty==='弓'){const a=inA&&ph==='shoot',x=fx,y=fy;g.drawImage(stampWeapon(wi,W[4],W[5],x,y,ws,a?0:-18),0,0);hand(x,y,7)}
+    else if(ty==='銃'){const a=inA;g.drawImage(stampWeapon(wi,W[4],W[5],a?(ax*2+fx)/3:ax,a?(ay*2+fy)/3+2:ay,ws,a?Math.atan2(ay-fy,fx-ax)*57.3*.5:-62),0,0);hand(ax,ay,8);if(a)hand(fx,fy,7)}
+    else if(ty==='琴'){const a=ph==='strum';g.drawImage(stampWeapon(wi,W[4],W[5],a?nx+3:nx-13,a?ny+44:ny+40,ws*1.05,a?0:60),0,0);if(a){hand(ax,ay,9);hand(fx,fy,9)}}
+    else if(ty==='書'){g.drawImage(stampWeapon(wi,W[4],W[5],fx+2,fy-9,ws*1.1,0),0,0);hand(fx,fy+2,7)}
+    else if(ty==='拳套'||ty==='腕刃'){const d=ty==='腕刃'?(inA?(ph==='thrust'?0:ANG[act][q]):-60)-W[6]:0;for(const [x,y] of [[ax,ay],[fx,fy]])g.drawImage(stampWeapon(wi,W[4],W[5],x,y,ws,d),0,0)}
+    else{const a=inA?(ACTOF[ty]!==ph&&ph==='cast'?[80,100,38,95]:ANG[ph])[q]:IDLE[ty]??96;const pole=!inA&&['矛','杖','通'].includes(ty),x=pole?fx:ax,y=pole?fy:ay;g.drawImage(stampWeapon(wi,W[4],W[5],x,y,ws,a-W[6]),0,0);hand(x,y,ty==='匕'?6:8)}}}
   og.save();og.translate(n*256+256,0);og.scale(-1,1);og.drawImage(res,0,0);og.restore();
   if(n%3===2)await new Promise(r=>setTimeout(r))}
  return out}
 /* ---------- 佇列：一次疊一個，疊好就把畫面上等著的補上 ---------- */
 const done={},raw={},bad={},wait=[],seen={};let busy=0;window.HERO_ERR=[];
+function pruneFinished(){const keys=Object.keys(done);if(keys.length<=72)return;const visible=new Set([...document.querySelectorAll('image[href]')].map(e=>e.getAttribute('href')));
+ for(const k of keys){if(Object.keys(done).length<=64)break;const u=done[k];if(visible.has(u)||wait.some(w=>w[0]===k))continue;
+ if(u.startsWith('blob:'))URL.revokeObjectURL(u);delete done[k];delete raw[k];delete seen[k];delete bad[k];delete okU[u]}}
 const fill=k=>{setTimeout(()=>probe(done[k]));document.querySelectorAll(`image[data-hk="${k}"]`).forEach(e=>{e.setAttribute('href',done[k]);if(e.dataset.w){e.setAttribute('width',e.dataset.w);e.setAttribute('class',e.dataset.c)}e.removeAttribute('data-hk')});
  /* 整套還沒好，先放一格站著的 */
  if(k.endsWith('_b'))document.querySelectorAll(`image[data-hk="${k.slice(0,-2)}"]:not([href])`).forEach(e=>{e.setAttribute('href',done[k]);e.setAttribute('width',FW);e.setAttribute('class','')})};
-async function pump(){if(busy)return;busy=1;while(wait.length){const [k,o,one]=wait.shift();try{const c=await build(o,one);let b=await new Promise(r=>c.toBlob(r));if(b)raw[k]=b;done[k]=b?URL.createObjectURL(b):c.toDataURL();fill(k)}catch(e){if((bad[k]=(bad[k]||0)+1)>2)HERO_ERR.push(k+' '+(e&&e.message||e));else{(window.HERO_RETRY=window.HERO_RETRY||[]).push(k+' '+(e&&e.message||e));pool.concat(used).forEach(c=>c.width=c.height=0);pool=[];used=[];await new Promise(r=>setTimeout(r,300));wait.push([k,o,one])}}free();trim()}busy=0}
+async function pump(){if(busy)return;busy=1;while(wait.length){const [k,o,one]=wait.shift();try{const c=await build(o,one);let b=await new Promise(r=>c.toBlob(r));if(b)raw[k]=b;done[k]=b?URL.createObjectURL(b):c.toDataURL();fill(k)}catch(e){if((bad[k]=(bad[k]||0)+1)>2)HERO_ERR.push(k+' '+(e&&e.message||e));else{(window.HERO_RETRY=window.HERO_RETRY||[]).push(k+' '+(e&&e.message||e));pool.concat(used).forEach(c=>c.width=c.height=0);pool=[];used=[];await new Promise(r=>setTimeout(r,300));wait.push([k,o,one])}}free();trim();pruneFinished()}busy=0}
 /* blob 網址在有些網頁框裡會被擋，擋了就改用 data 網址 */
 document.addEventListener('error',e=>{const t=e.target,h=t&&t.getAttribute&&t.getAttribute('href');if(!h||!h.startsWith('blob:'))return;const k=Object.keys(raw).find(k=>done[k]===h);if(!k)return;const f=new FileReader();f.onload=()=>{done[k]=f.result;document.querySelectorAll('image').forEach(i=>{if(i.getAttribute('href')===h)i.setAttribute('href',f.result)});probe(f.result);HERO_ERR.push('blob 被擋，改用 data')};f.readAsDataURL(raw[k])},true);
 /* 只露臉的只疊一格，省時間 */
@@ -106,6 +120,6 @@ hero=function(job,look,cls,bust,act){const j=has(JOB,job)?job:'nv',l=cleanLk(loo
  if(bust){const nx=D.B[o.bk].n[0],ny=D.B[o.bk].n[1],y0=o.sq?216+(ny-216)*.76:ny,cxp=256-(nx-2);const s=104;return `<svg class="mon hero2 bust ${cls||''}" viewBox="0 0 ${s} ${s}" aria-hidden="true">${okImg&&u?'':`<g class="n3f" transform="translate(${256-(cxp-s/2)} ${-(y0-hd.t-20)}) scale(-1 1)">${plain(o)}</g>`}<image ${u?`href="${u}"`:`data-hk="${k}"`} x="${-(cxp-s/2)}" y="${-(y0-hd.t-20)}" width="${k.endsWith('_b')?256:256*11}" height="256" preserveAspectRatio="none"/></svg>`}
  const d=(act||'').match(/ d(\d)/),dl=d?`animation-delay:${d[1]*.12}s,${.55+d[1]*.12}s`:'';
  return `<svg class="mon hero2 hero3 ${cls||''}" viewBox="20 0 88 126" aria-hidden="true">${shadow(62,120,dn?34:22)}${o.t3?`<ellipse class="n3g" cx="63" cy="119" rx="31" ry="7" fill="none" stroke="${T3[o.j][1]}" stroke-width="2.5"/>`:''}<svg x="${OX}" y="${OY}" width="${FW}" height="${FW}" viewBox="0 0 ${FW} ${FW}">${okImg&&(u||b1)?'':`<g class="n3f" transform="translate(${FW} 0) scale(${-U} ${U})">${plain(o,dn)}</g>`}${dn?im('',`transform:translateX(${-6*FW}px)`):im(at?'n3a':wk?'n3w':'n3i',dl)}</svg>${cosFX(l,dx,act)}</svg>`};
-window.HERO3={free,build,spec,D,keyOf,done};
+window.HERO3={free,build,spec,D,keyOf,done,weaponScale};
 if(typeof render==='function'&&typeof G!=='undefined')try{render()}catch(e){}
 })();

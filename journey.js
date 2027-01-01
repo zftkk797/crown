@@ -70,7 +70,7 @@ const KJ = (() => {
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=KJ;
 /* 這些 adapter 在主遊戲初始化後被呼叫；既有存檔格式未改。 */
-function kjRecord(key,n=1){if(typeof G!=='undefined'&&G)KJ.record(G,key,n)}
+function kjRecord(key,n=1){if(typeof G!=='undefined'&&G){KJ.record(G,key,n);if(typeof KM!=='undefined')KM.record(G,key,n)}}
 function kjSale(d){if(KJ.isJourneyFish(d))kjRecord('fishSale')}
 function kjPaid(d){kjSale(d);if(d&&SR){const m=SR.kjPaid=SR.kjPaid||{};const k=d.id||d.n;const a=m[k]||(m[k]={n:d.n,count:0});a.count++}}
 function kjReservations(E){
