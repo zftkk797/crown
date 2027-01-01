@@ -1,0 +1,4 @@
+/* 旅程資訊在手機上一眼可讀，不只靠顏色表示進度。 */
+.kj-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.kj-stats>div{border:1px solid var(--line);border-radius:12px;padding:12px 5px;text-align:center;background:var(--pan2)}
+.kj-stats strong,.kj-stats small{display:block}.kj-stats strong{font-size:20px}.kj-stats small{font-size:12px}
