@@ -7,6 +7,8 @@ const make=()=>({innerHTML:'',innerText:'',value:'',style:{setProperty(){}},data
 const ctx={console,Date,Math,TextEncoder,TextDecoder,URL,crypto:crypto.webcrypto,performance:{now:()=>0},localStorage:{getItem:k=>kv.get(k)||null,setItem:(k,v)=>kv.set(k,v),removeItem:k=>kv.delete(k)},document:{body:make(),documentElement:make(),hidden:false,getElementById:k=>{if(!nodes.has(k))nodes.set(k,make());return nodes.get(k)},querySelector(){return null},querySelectorAll(){return []},createElement:make,addEventListener(){},removeEventListener(){}},location:{protocol:'http:',href:'http://local/',search:'',hash:'',reload(){}},navigator:{language:'zh-TW',userAgent:'test',clipboard:{}},Image:class{decode(){return Promise.resolve()}},setTimeout(){return 0},clearTimeout(){},setInterval(){return 0},clearInterval(){},addEventListener(){},removeEventListener(){},requestAnimationFrame(){return 0},cancelAnimationFrame(){},scrollTo(){},scrollY:0,innerWidth:390,innerHeight:844,matchMedia:()=>({matches:false,addEventListener(){}}),btoa:s=>Buffer.from(s,'binary').toString('base64'),atob:s=>Buffer.from(s,'base64').toString('binary')};
 ctx.window=ctx;ctx.self=ctx;vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(d+'/journey.js','utf8'),ctx);
+vm.runInContext(fs.readFileSync(d+'/polish.js','utf8'),ctx);
+vm.runInContext(fs.readFileSync(d+'/living.js','utf8'),ctx);
 vm.runInContext(code,ctx,{timeout:15000});
 const run=s=>vm.runInContext(s,ctx,{timeout:10000});
 assert(run("vNew().includes('race-bust-v1')"));
@@ -55,3 +57,47 @@ assert.equal(ctx.simulation.route,1);
 assert(run("kjShiftReport(eS()).includes(eS().kjReports[0].stars.toFixed(1)+'</strong>')"));
 run('save();G=load()');assert(run('eS().kjReports.length===1&&G.kj.active.p===1'));
 console.log('PASS: live shift engine, story reservation, payment ledger, settlement, persisted feedback and actual journey progress.');
+
+// Actual event hooks feed life journal, and one-time materials survive a save/reload.
+run("goalAdd('walk',3);goalAdd('talk',2);const prevSeal=KJ.state(G).seals;kmClaim(2);save();G=load()");
+assert(run("KM.state(G).tiers[2]===1 && KJ.state(G).seals===prevSeal+1"));
+run("kmClaim(2);");assert(run("KJ.state(G).seals===prevSeal+1"));
+assert(run("KM.state(G).count.cook>0 && KM.state(G).count.shift>=1"));
+assert(run("kmPanel().includes('王國生活誌') && kmPanel().includes('旅行記錄者')"));
+assert(run("lkP(plPeace(lkMk(24,{w:6,t:2,s:1})).l).w===0 && lkP(plPeace(lkMk(24,{w:6,t:2,s:1})).l).t===2"));
+assert(run("['till','stove','seat','cloth','sofa','shelf','glass','ice','rug','plant','lamp','book','range','fire'].every(k=>furSvg(k).includes('<rect'))"));
+console.log('PASS: event hooks, life journal reward and save, peace-mode look, furniture render.');
+
+// Living-world end-to-end integration on actual game engine; retain old save fields and existing main story.
+run(`G.at='crown';G.stall.t='crown';LW_TAB='crown';lwOpen('crown');`);
+assert(nodes.get('app').innerHTML.includes('空掉的麵包籃'));
+assert(run("Object.entries(LWorld.towns).every(([k,d])=>TOWN[k]&&FOLK[k].some(f=>f.n===d.npc)&&lwNear(k).length>0&&d.recipe[2].every(x=>ING[x])&&ING[d.rare].limited&&dJ({m:d.recipe[1],L:d.recipe[2]}).st>=3&&[d.fl,d.alt].includes(dJ({m:d.recipe[1],L:d.recipe[2]}).top[0]))"));
+run(`LWorld.choose(G,'crown',0);reward(['slime'],{map:'orchard'});reward(['slime'],{map:'orchard',idle:true});`);
+assert(run("LWorld.town(G,'crown').a.p===1")); // actual kill, not offline
+run("reward(['slime','slime'],{map:'orchard'});lwFinish('crown')");
+assert(run("LWorld.town(G,'crown').done[0]===0&&LWorld.town(G,'crown').stock===3"));
+run("LWorld.choose(G,'crown',0);talk('crown',0);talk('crown',0);");
+assert(run("LWorld.town(G,'crown').a.p===1"));
+run("talk('crown',2);lwFinish('crown');");
+assert(run("LWorld.town(G,'crown').done.length===2"));
+run("talk('crown',1)");
+assert(nodes.get('app').innerHTML.includes('地方故事・銀冠城'));
+run("lwOpen('crown');lwRecipe(eS(),'crown');LWorld.transfer(G,'crown',eS(),eCap(eS())-eHave(eS()));");
+assert(run("eS().menu.some(d=>d.n==='金麥香菇焗餅') && !ePlan(eS()).some(x=>x[0]==='王都金麥粉')"));
+assert(run("eVBuy(eS()).includes('王都金麥粉')===false"));
+run("LWorld.choose(G,'crown',1);const Y=eS();Y.menu.forEach(d=>d.on=d.n==='金麥香菇焗餅'?1:0);Y.ing={'麵粉':20,'蘑菇':20,'起司':20,'王都金麥粉':10};Y.goods={};Y.cr=['tim'];Y.lwTheme='local';Y.au=0;delete Y.rq;srStart();let lwSteps=0;while(SR&&lwSteps++<24000){const a=SR.A[0];for(const c of SR.C)if(ACTV(c)&&a.tg!==c.id&&!a.q.includes(c.id))a.q.push(c.id);srStep(.12)}");
+assert(run("!SR&&eS().lwReports[0].n>=3&&eS().lwReports[0].cost>0&&eS().lwReports[0].gain===eS().lwReports[0].gross-eS().lwReports[0].cost-eS().lwReports[0].wage"));
+assert(run("LWorld.town(G,'crown').a.p===1&&LWorld.state(G).training.tim===1"));
+run("lwFinish('crown');save();G=load()");
+assert(run("LWorld.town(G,'crown').done.length===3&&eS().lwTheme==='local'&&eS().lwReports[0].dishes[0].name==='金麥香菇焗餅'&&LWorld.state(G).training.tim===1"));
+assert(run("lwManager(eS()).includes('經營分析')&&lwManager(eS()).includes('經營策略')&&lwBranch(eS()).includes('各店策略')&&eVCrew(eS()).includes('實務訓練')"));
+run("lwOpen('crown')");
+assert(nodes.get('app').innerHTML.includes('後續地方委託'));
+run("LWorld.commission(G,'crown',0);G.at='orchard';lwField('ev','orchard');lwField('ev','orchard');lwField('ev','orchard');lwField('ev','orchard');");
+assert(run("LWorld.town(G,'crown').co.p===4"));
+console.log('PASS: real combat, talk deduplication, linked recipe/ingredient, manual operating shift, financial accounting, employee training, story persistence, and ongoing commissions.');
+console.log('Regional dishes:',run("Object.entries(LWorld.towns).map(([k,d])=>[k,d.recipe[0],dJ({m:d.recipe[1],L:d.recipe[2]}).top[0],dJ({m:d.recipe[1],L:d.recipe[2]}).st])"));
+// Check actual offline engine: a different place's cook cannot advance the current-town story.
+run(`G.at='crown';G.stall.t='sail';LWorld.choose(G,'sail',1);const off=eS();off.menu=[{id:'offfish',n:'海味鮮湯',m:'煮',L:['白魚','貝肉','魚露','鹽'],p:1,on:1,x:0}];off.menu[0].p=dV(off.menu[0]);off.ing={'白魚':15,'貝肉':15,'魚露':15,'鹽':15};off.goods={};off.cr=['tim'];off.open=1;off.au=0;off.last=Date.now()-6*36e5;eatTick1();`);
+assert(run("LWorld.town(G,'sail').a.p===3&&G.at==='crown'"));
+console.log('PASS: actual offline shop sales advance the correct town while player is elsewhere.');
