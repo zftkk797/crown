@@ -23,7 +23,7 @@ const server=http.createServer((req,res)=>{const rel=decodeURIComponent(new URL(
  hold=false;release();
  const ready=async()=>{await page.waitForFunction(()=>{const e=document.querySelector('.cf-stage svg.hero3 > svg > image');return e&&/^blob:|^data:/.test(e.getAttribute('href')||'')},null,{timeout:90000});await page.waitForTimeout(300)};
  await ready();await page.screenshot({path:'/tmp/redraw-mobile-fit-loaded.png'});
- for(const [label,key] of [['走路','walk'],['攻擊','atk'],['倒地','down']]){await page.getByRole('button',{name:label,exact:true}).click();await ready();await page.locator('.cf-stage').screenshot({path:'/tmp/redraw-mobile-ice-'+key+'.png'});}
+ for(const [label,key] of [['走路','walk'],['攻擊','atk'],['倒地','down']]){await page.getByRole('button',{name:new RegExp('^'+label)}).click();await ready();await page.locator('.cf-stage').screenshot({path:'/tmp/redraw-mobile-ice-'+key+'.png'});}
  await page.getByRole('button',{name:'站立',exact:true}).click();await page.getByRole('button',{name:'男版',exact:true}).click();await ready();await page.locator('.cf-stage').screenshot({path:'/tmp/redraw-mobile-ice-male.png'});
  // Horned race and winged race use actual heads. Case selection through real UI.
  const races=await page.evaluate(()=>[RC.horn.n,RC.fin.n]);for(const [i,name] of races.entries()){await page.getByRole('button',{name,exact:true}).click();await ready();await page.locator('.cf-stage').screenshot({path:'/tmp/redraw-mobile-race-'+i+'.png'})}
